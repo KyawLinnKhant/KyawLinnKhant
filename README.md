@@ -10,7 +10,6 @@ From implementing SLAM algorithms from scratch to training quadruped walking pol
 
 | Area | Projects |
 |------|----------|
-| **SLAM / Perception** | EKF SLAM (TurtleBot3), 2D LiDAR landmark detection, Taubin circle fitting |
 | **Reinforcement Learning** | Sim2Real quadruped (Isaac Lab → hardware), self-balancing robot (MuJoCo → TFLite MCU) |
 | **Multi-Agent Systems** | MAPF with CBS + MARL (transformer communication, CBS-bootstrapped curriculum) |
 | **Swarm Robotics** | Camera+lidar unknown-maze mapping, then cooperative tetromino transport (MuJoCo) |
@@ -38,9 +37,6 @@ Multi-agent path finding: optimal CBS baseline + MAPPO with transformer attentio
 
 ### [Sim2Real Quadruped](https://github.com/KyawLinnKhant/sim2real-quad)
 12-joint walking robot trained in NVIDIA Isaac Lab via PPO, deployed on 3D-printed hardware through ROS 2 + Arduino. No hand-coded gaits.
-
-### [EKF SLAM — TurtleBot3](https://github.com/KyawLinnKhant/slam_turtlebot_ros)
-Full SLAM stack from scratch: Taubin circle fitting for landmark detection, Mahalanobis-gated data association, EKF predict/correct loop. ROS 2 · C++.
 
 ### [Self-Balancing Robot RL](https://github.com/KyawLinnKhant/IMP_MJC_RL)
 MuJoCo simulation → PPO → ONNX → TFLite int8 → Teensy 4.1. Full sim-to-real pipeline with 5-algorithm comparison.
