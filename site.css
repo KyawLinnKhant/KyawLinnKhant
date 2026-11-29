@@ -1,8 +1,8 @@
 /* Notion-style light portfolio. One stylesheet for index.html and project.html. */
 :root {
-  --bg: #f5f5f7;
-  --panel: #ffffff;
-  --panel-2: #fbfbfd;
+  --bg: #fcfefc;
+  --panel: #f5f5f7;
+  --panel-2: #ececef;
   --line: #a1a1a6;
   --line-2: #d2d2d7;
   --ink: #1d1d1f;
@@ -61,7 +61,7 @@ a:hover { text-decoration-color: currentColor; }
 }
 .hero__media { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
 .hero__media img { width: 100%; height: auto; border-radius: var(--radius); background: var(--panel-2); }
-.hero__media .gif { aspect-ratio: 2 / 1; object-fit: cover; object-position: center bottom; }
+.hero__media .gif { aspect-ratio: 2 / 1; object-fit: cover; object-position: center bottom; background: transparent; border-radius: 0; mix-blend-mode: multiply; }
 .hero__media .portrait { flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
 .hero__side { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
 .intro__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -137,7 +137,7 @@ a.skill:hover { border-color: #6e6e73; }
 .card__title .thumb { width: 20px; height: 20px; border-radius: 4px; object-fit: cover; flex: none; margin-top: 1px; font-size: 16px; line-height: 20px; text-align: center; }
 .card__text { margin: 0; font-size: .9rem; color: #5f5e5b; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
-.tag { font-size: .75rem; color: #37352f; background: #efefed; border-radius: 4px; padding: 1px 7px; }
+.tag { font-size: .75rem; color: #1d1d1f; background: #ffffff; border-radius: 4px; padding: 1px 7px; }
 
 /* Entries with a logo: experience, education, activities */
 .entries { display: grid; gap: 12px; }
