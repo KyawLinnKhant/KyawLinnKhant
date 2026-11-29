@@ -184,7 +184,7 @@
       const dot = Math.max(1.2, (Math.min(devicePixelRatio || 1, 2)) * 1.25);
       for (let k = 0; k < d.n; k++) {
         const i = d.order[k], f = 0.45 + 0.55 * (0.5 - 0.5 * d.depth[i] / d.r);
-        ctx.fillStyle = d.m[i] ? `rgba(212,56,62,${0.55 + 0.45 * f})` : `rgba(${150 - 110 * f | 0},${150 - 108 * f | 0},${155 - 105 * f | 0},${0.3 + 0.65 * f})`;
+        ctx.fillStyle = d.m[i] ? `rgba(0,113,227,${0.55 + 0.45 * f})` : `rgba(${150 - 110 * f | 0},${150 - 108 * f | 0},${155 - 105 * f | 0},${0.3 + 0.65 * f})`;
         ctx.fillRect(d.px[i], d.py[i], dot, dot);
       }
     }
