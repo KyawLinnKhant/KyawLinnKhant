@@ -29,6 +29,10 @@ FRAMES = 72             # animation keyframes per turn
 CX, CY, RX, RY = 500, 300, 402, 204   # centre and radii of the elliptical orbit
 W, H, BOTTOM = 1000, 760, 80
 AVATAR = None  # data: URI of the profile picture, set in main()
+# Title font: Orbitron ExtraBold (SIL Open Font License), cut down to the letters of "PLANET HOTLINE" and
+# embedded, because a README image can't load web fonts. Re-run pyftsubset if the title text changes.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "orbitron-title.woff2"), "rb") as _f:
+    TITLE_FONT = base64.b64encode(_f.read()).decode()
 
 LANG_COLORS = {
     "Python": "#3776ab", "Jupyter Notebook": "#f37626", "JavaScript": "#f1e05a",
@@ -474,11 +478,13 @@ def render(nodes, edges, shares):
 <radialGradient id="bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#0a0e14"/></radialGradient>
 </defs>
 <style>
+@font-face{font-family:"PH Title";src:url(data:font/woff2;base64,""" + TITLE_FONT + """) format("woff2")}
 @keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
 </style>""")
     o.append(f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>')
-    o.append('<text x="28" y="54" fill="#e6edf3" font-size="18" font-weight="700" font-family="system-ui,sans-serif">PLANET HOTLINE</text>')
+    o.append('<text x="28" y="54" fill="#e6edf3" font-size="20" font-weight="800" letter-spacing="2" '
+             'font-family="PH Title, system-ui, sans-serif">PLANET HOTLINE</text>')
     for k, (a, b, _, kind) in enumerate(edges):
         color = nodes[b]["color"] if kind == "hub" else nodes[a]["color"]
         op = {"hub": 0.55, "repo": 0.4, "topic": 0.45}[kind]
