@@ -211,3 +211,9 @@ footer.foot { color: var(--muted); font-size: .85rem; padding: 0 var(--gutter) 4
 .mono { width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; font-size: .7rem; font-weight: 600; color: var(--muted); background: #efefed; line-height: 1; }
 .entry .mono { width: 24px; height: 24px; border-radius: 5px; font-size: .8rem; }
 .entry .ico img.thumb { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; }
+
+/* Custom icons */
+.glyph { width: 20px; height: 20px; display: grid; place-items: center; color: #55534e; }
+.glyph svg { width: 20px; height: 20px; }
+.glyph--flag svg { width: 20px; height: 14px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.entry .glyph, .entry .glyph svg { width: 24px; height: 24px; }

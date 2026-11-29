@@ -4,8 +4,13 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const logo = (domain) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
-  /* Logo when there is one, otherwise a plain letter tile (no emoji) */
-  const icon = (o, name) => o.logo ? `<img src="${logo(o.logo)}" alt="" loading="lazy">` : `<span class="mono" aria-hidden="true">${esc((name || '?').trim().charAt(0).toUpperCase())}</span>`;
+  /* Official logo, else a custom icon (assets/icons.js), else a letter tile */
+  const icon = (o, name) => {
+    if (o.logo) return `<img src="${logo(o.logo)}" alt="" loading="lazy">`;
+    const svg = window.ICONS && ICONS.get(name);
+    if (svg) return `<span class="glyph${ICONS.flag(name) ? ' glyph--flag' : ''}">${svg}</span>`;
+    return `<span class="mono" aria-hidden="true">${esc((name || '?').trim().charAt(0).toUpperCase())}</span>`;
+  };
   $('year').textContent = new Date().getFullYear();
 
   /* Tabs helper: a row of buttons that switches what a render function shows */
