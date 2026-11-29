@@ -22,6 +22,7 @@ from icons import ICONS
 USER = os.environ.get("GH_USER", "KyawLinnKhant")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = os.environ.get("OUT", "assets/network.svg")
+SPIN = 120              # seconds for one full turn of the map
 MAX_LANGS = 12          # languages beyond this are merged into "Other"
 W, H, BOTTOM = 1000, 760, 80
 AVATAR = None  # data: URI of the profile picture, set in main()
@@ -256,7 +257,7 @@ def layout(nodes, edges):
 CLEAR = 14  # minimum gap between a line and any node (or label) it does not connect
 
 
-def curve(nodes, a, b, bend, steps=48):
+def curve(nodes, a, b, bend, steps=32):
     """Control point and sample points of the quadratic curve from node a to node b."""
     na, nb = nodes[a], nodes[b]
     dx, dy = nb["x"] - na["x"], nb["y"] - na["y"]
@@ -286,6 +287,15 @@ def gap(n, px, py):
     return best
 
 
+def nearest(n, pts):
+    """Closest approach of a line to a node; far-away nodes are skipped cheaply."""
+    reach = max(n["r"], len(n["label"]) * 3.7) + n["r"] + 20 + CLEAR
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    if n["x"] < min(xs) - reach or n["x"] > max(xs) + reach or n["y"] < min(ys) - reach or n["y"] > max(ys) + reach:
+        return (CLEAR, 0, 0)
+    return min(gap(n, x, y) for x, y in pts)
+
+
 def choose_bends(nodes, edges):
     """Give each line the curvature that stays furthest from unrelated nodes."""
     bends = []
@@ -298,7 +308,7 @@ def choose_bends(nodes, edges):
             for i, n in enumerate(nodes):
                 if i in (a, b):
                     continue
-                g = min(gap(n, x, y)[0] for x, y in pts)
+                g = nearest(n, pts)[0]
                 c += max(0, CLEAR - g) ** 2
             c += sum(100 for x, y in pts if not (10 < x < W - 10 and 90 < y < H - BOTTOM + 15))
             return c
@@ -307,7 +317,7 @@ def choose_bends(nodes, edges):
     return bends
 
 
-def clear_lines(nodes, edges, rounds=150):
+def clear_lines(nodes, edges, rounds=60):
     """Nudge nodes off lines they don't belong to, re-curving the lines as they move."""
     for _ in range(rounds):
         bends = choose_bends(nodes, edges)
@@ -317,7 +327,7 @@ def clear_lines(nodes, edges, rounds=150):
             for i, n in enumerate(nodes):
                 if i in (a, b) or n["kind"] == "me":
                     continue
-                g, ux, uy = min(gap(n, x, y) for x, y in pts)
+                g, ux, uy = nearest(n, pts)
                 if g < CLEAR:
                     step = min(6, (CLEAR - g) * 0.5)
                     n["x"] = max(60, min(W - 60, n["x"] + ux * step))
@@ -357,18 +367,34 @@ def glyph(n):
 
 
 def render(nodes, edges, shares, bends):
+    global H
+    # The map turns around the avatar: size the canvas so every angle stays in frame.
+    me = nodes[0]
+    reach = max(math.hypot(n["x"] - me["x"], n["y"] - me["y"])
+                + max(n["r"] + 20, len(n["label"]) * (3.1 if n["kind"] == "repo" else 3.7)) for n in nodes)
+    scale = min(1.0, (W / 2 - 12) / reach)
+    mid = 100 + reach * scale
+    H = int(mid + reach * scale + BOTTOM + 10)
+
+    def turn(x, y, start, end):
+        return (f'<animateTransform attributeName="transform" type="rotate" from="{start} {x:.1f} {y:.1f}" '
+                f'to="{end} {x:.1f} {y:.1f}" dur="{SPIN}s" repeatCount="indefinite"/>')
+
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">']
     o.append("""<defs>
 <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#0a0e14"/></radialGradient>
 </defs>
 <style>
+g g text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
 @keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
 .pulse{animation:pulse 3s ease-in-out infinite}
 </style>""")
     o.append(f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>')
     o.append('<text x="40" y="48" fill="#58a6ff" font-size="12" letter-spacing="3">PROJECT MAP</text>')
     o.append('<text x="40" y="76" fill="#e6edf3" font-size="26" font-weight="700" font-family="system-ui,sans-serif">Everything I build, and how it connects</text>')
+    o.append(f'<g transform="translate({W / 2},{mid:.1f}) scale({scale:.3f}) translate({-me["x"]:.1f},{-me["y"]:.1f})"><g>')
+    o.append(turn(me["x"], me["y"], 0, 360))
     for k, (a, b, _, kind) in enumerate(edges):
         na, nb = nodes[a], nodes[b]
         color = nb["color"] if kind == "hub" else na["color"]
@@ -382,6 +408,7 @@ def render(nodes, edges, shares, bends):
         o.append(f'<circle r="{2.6 if kind == "hub" else 2}" fill="#ffffff" filter="url(#glow)" opacity="0"><animateMotion dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite" path="{path}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/></circle>')
     for n in nodes:
         x, y, r = n["x"], n["y"], n["r"]
+        o.append("<g>" + turn(x, y, 360, 0))  # counter-turn so icons and labels stay upright
         o.append(f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)" style="animation-delay:{random.random() * 3:.1f}s"/>')
         if n["kind"] == "me":
             if AVATAR:
@@ -396,6 +423,8 @@ def render(nodes, edges, shares, bends):
             o.append(f'<text x="{x:.1f}" y="{y + r + 14:.1f}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">{escape(n["label"])}</text>')
         else:
             o.append(f'<text x="{x:.1f}" y="{y + r + 12:.1f}" text-anchor="middle" fill="#9fb0c3" font-size="10">{escape(n["label"])}</text>')
+        o.append("</g>")
+    o.append("</g></g>")
     for x, row, txt, color in legend_rows(shares):
         y = H - BOTTOM + 38 + row * 22
         o.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"/>')
