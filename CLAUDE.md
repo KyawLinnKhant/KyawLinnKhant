@@ -6,10 +6,11 @@
 - Don't publish anything from internal or confidential documents (appointment letter, SIT internal files,
   project data). Public sources only, such as the public job posting, in my own words.
 
-## README.md: do not touch
-- README.md is the GitHub profile page (GitSkins "Solar System" template). Do not overwrite, regenerate
-  or edit it, and don't let scripts or Actions write to it.
-- To change it, clone the repo and edit README.md by hand, then commit and push.
+## README.md: hand-edited, except one generated section
+- README.md is the GitHub profile page (GitSkins "Solar System" template). Do not overwrite or regenerate it.
+- The only automated writer is tools/readme_projects.py (run by .github/workflows/update-network.yml). It
+  replaces only the text between <!-- PROJECTS:START --> and <!-- PROJECTS:END -->. Nothing else may write to it.
+- To change anything outside those markers, edit README.md by hand, then commit and push.
 
 ## Design: do NOT use (AI design slop list)
 1. Arrows on every button

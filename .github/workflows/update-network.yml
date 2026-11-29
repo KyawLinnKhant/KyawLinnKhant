@@ -1,12 +1,22 @@
+# Redraws the profile from live GitHub data, so new, renamed or newly public repos show up on their own:
+#   assets/network.svg  - the animated repo and language map (language shares recomputed every run)
+#   README.md           - only the section between <!-- PROJECTS:START --> and <!-- PROJECTS:END -->
 name: Update project network
 
 on:
   schedule:
-    - cron: "0 0 * * *"
-  workflow_dispatch:
+    - cron: "11 */6 * * *"   # every 6 hours
+  workflow_dispatch:         # "Run workflow" button in the Actions tab
   push:
     paths:
       - scripts/**
+      - tools/readme_projects.py
+      - assets/data.js
+      - .github/workflows/update-network.yml
+
+concurrency:
+  group: update-network
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -24,10 +34,16 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_network.py
+      - name: Update the README projects section
+        env:
+          README_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/readme_projects.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/network.svg
-          git diff --cached --quiet || git commit -m "chore: update project network"
+          git add assets/network.svg README.md
+          git diff --cached --quiet || git commit -m "chore: update project network and README projects"
+          git pull --rebase -q origin main
           git push
