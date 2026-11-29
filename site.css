@@ -218,3 +218,16 @@ footer.foot { color: var(--muted); font-size: .85rem; padding: 0 var(--gutter) 4
 .glyph svg { width: 20px; height: 20px; }
 .glyph--flag svg { width: 20px; height: 14px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
 .entry .glyph, .entry .glyph svg { width: 24px; height: 24px; }
+
+/* Card surface adapted from Uiverse.io by javierBarroso (MIT licence):
+   shaded at the top inside edge, fading to white at the bottom, 1px light and dark rim. */
+.panel, .card, .entry, .skill, .socials a, .chips button:not([aria-pressed="true"]), .btn {
+  background: rgb(223, 225, 235);
+  border: 0;
+}
+.panel { border-radius: 20px; box-shadow: inset 0 56px 40px #2222, inset 0 -56px 40px #fff, 1px 1px 2px #fff, -1px -1px 2px #4442; }
+.card, .entry { border-radius: 18px; box-shadow: inset 0 30px 26px #2222, inset 0 -30px 26px #fff, 1px 1px 2px #fff, -1px -1px 2px #4442; }
+.skill, .socials a, .chips button:not([aria-pressed="true"]), .btn { border-radius: 12px; box-shadow: inset 0 10px 10px #2222, inset 0 -10px 10px #fff, 1px 1px 2px #fff, -1px -1px 2px #4442; }
+.card:hover, a.skill:hover, .socials a:hover, .btn:hover { box-shadow: inset 0 10px 10px #2233, inset 0 -10px 10px #fff, 1px 1px 2px #fff, -1px -1px 2px #4444; }
+.card__img { border-radius: 18px 18px 0 0; }
+.panel > hr, .rule, .tabs { border-color: rgba(0, 0, 0, .1); }
