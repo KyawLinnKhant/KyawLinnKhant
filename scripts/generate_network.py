@@ -1,7 +1,8 @@
 """Generate assets/network.svg: an animated neural-network map of a GitHub user's repos and languages.
 
 Fully automatic, nothing to edit:
-  * language neurons are sized by how many bytes of code you have in each language (all repos combined)
+  * language neurons are sized by share of repos: each repo counts once, split by its own language mix;
+    labels also give how many repos have that language as their main one
   * repos hang off the languages they use, sized by stars
   * repos that share topics are joined by extra curves
   * canvas height and spacing adapt to how many repos/languages you have
@@ -90,16 +91,34 @@ def fetch_languages(name):
 
 
 # ---------------------------------------------------------------- graph
+def share_label(lang, share, n_main):
+    """e.g. "Python 47.3%, 12 repos": share of all repos (weighted), and repos where it is the main language."""
+    txt = f"{lang} {share * 100:.1f}%"
+    if n_main:
+        txt += f", {n_main} repo{'s' if n_main != 1 else ''}"
+    return txt
+
+
 def build_graph(repos):
-    totals = Counter()
+    # Each repo counts once, split across its languages by its own byte mix (a 70% Python / 30% C++
+    # repo adds 0.7 to Python and 0.3 to C++), so one large notebook can't outweigh many small repos.
+    weights = {}
     for r in repos:
-        totals.update(r["langs"])
+        tot = sum(r["langs"].values())
+        weights[r["name"]] = {l: b / tot for l, b in r["langs"].items()} if tot else {}
+    totals = Counter()
+    for w in weights.values():
+        totals.update(w)
     ranked = totals.most_common()
     keep = [l for l, _ in ranked[:MAX_LANGS]]
     hub_of = {l: (l if l in keep else "Other") for l, _ in ranked}
-    hub_bytes = Counter()
+    hub_bytes = Counter()  # summed repo weights per hub (name kept for the rest of the script)
     for l, b in ranked:
         hub_bytes[hub_of[l]] += b
+    main_count = Counter()  # repos whose largest language is this hub
+    for w in weights.values():
+        if w:
+            main_count[hub_of[max(w, key=w.get)]] += 1
     total = sum(hub_bytes.values()) or 1
     top = max(hub_bytes.values()) if hub_bytes else 1
 
@@ -107,8 +126,9 @@ def build_graph(repos):
     shares = []
     for lang, b in hub_bytes.most_common():
         share = b / total
-        shares.append((lang, share, lang_color(lang)))
-        nodes.append({"id": f"L:{lang}", "kind": "lang", "label": f"{lang} · {share * 100:.1f}%",
+        label = share_label(lang, share, main_count[lang])
+        shares.append((label, lang_color(lang)))
+        nodes.append({"id": f"L:{lang}", "kind": "lang", "label": label,
                       "r": 12 + 31 * math.sqrt(b / top), "color": lang_color(lang), "lang": lang})
     idx = {n["id"]: i for i, n in enumerate(nodes)}
 
@@ -344,8 +364,7 @@ def clear_lines(nodes, edges, rounds=60):
 # ---------------------------------------------------------------- render
 def legend_rows(shares):
     items, x, row = [], 40, 0
-    for lang, share, color in shares:
-        txt = f"{lang} {share * 100:.1f}%"
+    for txt, color in shares:
         w = 26 + len(txt) * 6.8
         if x + w > W - 30:
             x, row = 40, row + 1
