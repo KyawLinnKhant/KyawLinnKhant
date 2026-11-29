@@ -98,6 +98,8 @@
   const canvas = $('cloud');
   const ctx = canvas.getContext('2d');
   const cache = {};
+  let slide = 0, elapsed = 0, shown = -1;
+  const SLIDE_MS = 8000;
   let cur = null, yaw = 0.6, pitch = 0.42, drag = null, idle = 2000, last = performance.now(), visible = true;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -122,6 +124,7 @@
     return cache[key];
   }
   function pick(i) {
+    slide = i; elapsed = 0;
     [...$('cloud-pick').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     canvas.setAttribute('aria-label', `Point cloud of the ${robots[i][1]}, rebuilt from its CAD. Drag to turn it.`);
     load(robots[i][0]).then((d) => { cur = d; });
@@ -151,6 +154,14 @@
     const dt = Math.min(t - last, 50); last = t; idle += dt;
     if (visible && cur) {
       if (!drag && !still && idle > 1500) yaw += dt * 0.00035;
+      /* Slideshow: a click jumps to that robot and restarts the countdown; dragging only pauses it */
+      if (!still && !drag && !document.hidden) {
+        elapsed += dt;
+        if (elapsed >= SLIDE_MS) pick((slide + 1) % robots.length);
+      }
+      $('cloud-progress').style.width = `${(100 * elapsed / SLIDE_MS).toFixed(2)}%`;
+      const left = Math.max(1, Math.ceil((SLIDE_MS - elapsed) / 1000));
+      if (left !== shown && !still) { shown = left; $('cloud-next').textContent = `Next: ${robots[(slide + 1) % robots.length][1]} in ${left} s.`; }
       const d = cur, W = canvas.width, H = canvas.height;
       const sc = Math.min(W, H) * 0.46 / d.r, cx = W / 2, cy = H / 2;
       const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -163,7 +174,7 @@
       const dot = Math.max(1.2, (Math.min(devicePixelRatio || 1, 2)) * 1.25);
       for (let k = 0; k < d.n; k++) {
         const i = d.order[k], f = 0.45 + 0.55 * (0.5 - 0.5 * d.depth[i] / d.r);
-        ctx.fillStyle = d.m[i] ? `rgba(229,72,77,${0.55 + 0.45 * f})` : `rgba(${150 + 80 * f | 0},${155 + 80 * f | 0},${165 + 75 * f | 0},${0.3 + 0.65 * f})`;
+        ctx.fillStyle = d.m[i] ? `rgba(212,56,62,${0.55 + 0.45 * f})` : `rgba(${150 - 110 * f | 0},${150 - 108 * f | 0},${155 - 105 * f | 0},${0.3 + 0.65 * f})`;
         ctx.fillRect(d.px[i], d.py[i], dot, dot);
       }
     }
