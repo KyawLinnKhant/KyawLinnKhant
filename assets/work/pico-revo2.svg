@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#0f151b"/>
+  <g font-family="Geologica, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hand skeleton (WebXR joints) -->
+    <g stroke="#8d99a6" stroke-width="5">
+      <path d="M300 640 L250 540 L215 470 L195 420"/>
+      <path d="M300 640 L300 500 L300 410 L300 350 L300 305"/>
+      <path d="M300 640 L345 505 L360 410 L368 345 L372 300"/>
+      <path d="M300 640 L385 520 L410 440 L425 385 L432 345"/>
+      <path d="M300 640 L415 555 L450 495 L470 455 L482 425"/>
+    </g>
+    <g fill="#c8ef5a">
+      <circle cx="300" cy="640" r="11"/>
+      <circle cx="250" cy="540" r="8"/><circle cx="215" cy="470" r="8"/><circle cx="195" cy="420" r="8"/>
+      <circle cx="300" cy="500" r="8"/><circle cx="300" cy="410" r="8"/><circle cx="300" cy="350" r="8"/><circle cx="300" cy="305" r="8"/>
+      <circle cx="345" cy="505" r="8"/><circle cx="360" cy="410" r="8"/><circle cx="368" cy="345" r="8"/><circle cx="372" cy="300" r="8"/>
+      <circle cx="385" cy="520" r="8"/><circle cx="410" cy="440" r="8"/><circle cx="425" cy="385" r="8"/><circle cx="432" cy="345" r="8"/>
+      <circle cx="415" cy="555" r="8"/><circle cx="450" cy="495" r="8"/><circle cx="470" cy="455" r="8"/><circle cx="482" cy="425" r="8"/>
+    </g>
+    <text x="330" y="740" fill="#8d99a6" font-size="30" text-anchor="middle" stroke="none">25 WebXR hand joints</text>
+    <!-- link -->
+    <path d="M560 470 H700" stroke="#3a4652" stroke-width="4" stroke-dasharray="10 12"/>
+    <!-- six values -->
+    <g stroke="none" font-size="28" fill="#c9d2db">
+      <text x="730" y="330">thumb flex</text><text x="730" y="398">thumb rot</text><text x="730" y="466">index</text>
+      <text x="730" y="534">middle</text><text x="730" y="602">ring</text><text x="730" y="670">pinky</text>
+    </g>
+    <g stroke="#2a333c" stroke-width="14">
+      <path d="M900 320 H1100"/><path d="M900 388 H1100"/><path d="M900 456 H1100"/>
+      <path d="M900 524 H1100"/><path d="M900 592 H1100"/><path d="M900 660 H1100"/>
+    </g>
+    <g stroke="#c8ef5a" stroke-width="14">
+      <path d="M900 320 H1010"/><path d="M900 388 H960"/><path d="M900 456 H1060"/>
+      <path d="M900 524 H1075"/><path d="M900 592 H1045"/><path d="M900 660 H1020"/>
+    </g>
+    <text x="1000" y="740" fill="#8d99a6" font-size="30" text-anchor="middle" stroke="none">6 drive values, 0 open to 1 bent</text>
+    <path d="M1140 470 H1260" stroke="#3a4652" stroke-width="4" stroke-dasharray="10 12"/>
+    <!-- Revo2 hand block -->
+    <g stroke="#c9d2db" stroke-width="5">
+      <rect x="1290" y="470" width="190" height="200" rx="34"/>
+      <path d="M1310 470 V360"/><path d="M1355 470 V320"/><path d="M1400 470 V325"/><path d="M1445 470 V355"/>
+      <path d="M1290 560 L1235 500"/>
+    </g>
+    <text x="1385" y="740" fill="#8d99a6" font-size="30" text-anchor="middle" stroke="none">Revo 2 over DDS</text>
+  </g>
+</svg>

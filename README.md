@@ -1,8 +1,10 @@
 # Hi, I'm Kyaw Linn Khant
 
-**Robotics & AI Engineer** — I build systems that move, perceive, and decide.
+**Research Engineer, Embodied AI Systems Integration** at the Singapore Institute of Technology. I build robots that move, perceive and decide, from simulation to working hardware.
 
-From implementing SLAM algorithms from scratch to training quadruped walking policies via sim-to-real transfer, I work across the full stack: state estimation, reinforcement learning, multi-agent systems, and edge deployment.
+From implementing SLAM algorithms from scratch to training quadruped walking policies with sim-to-real transfer, I work across the full stack: state estimation, reinforcement learning, multi-agent systems, teleoperation and edge deployment.
+
+**Portfolio:** [kyawlinnkhant.github.io/KyawLinnKhant](https://kyawlinnkhant.github.io/KyawLinnKhant/) (built from this repository)
 
 ---
 
@@ -12,7 +14,8 @@ From implementing SLAM algorithms from scratch to training quadruped walking pol
 |------|----------|
 | **Reinforcement Learning** | Sim2Real quadruped (Isaac Lab → hardware), self-balancing robot (MuJoCo → TFLite MCU) |
 | **Multi-Agent Systems** | MAPF with CBS + MARL (transformer communication, CBS-bootstrapped curriculum) |
-| **Swarm Robotics** | Camera+lidar unknown-maze mapping, then cooperative tetromino transport (MuJoCo) |
+| **Swarm Robotics** | Camera and lidar unknown-maze mapping, then cooperative tetromino transport (MuJoCo) |
+| **Teleoperation** | Pico VR hand tracking driving BrainCo Revo 2 dexterous hands over ROS 2 |
 | **Edge AI** | YOLO on Raspberry Pi, ONNX → TFLite int8 on Teensy 4.1 |
 | **Autonomous Agents** | LangGraph SRE agent for self-healing Kubernetes clusters |
 
@@ -33,7 +36,7 @@ From implementing SLAM algorithms from scratch to training quadruped walking pol
 ## Featured projects
 
 ### [MAPF-CBS + MARL](https://github.com/KyawLinnKhant/mapf-cbs)
-Multi-agent path finding: optimal CBS baseline + MAPPO with transformer attention, CBS-bootstrapped curriculum, and lifelong goals. Pure Python · No ROS · Mac-native.
+Multi-agent path finding: optimal CBS baseline + MAPPO with transformer attention, CBS-bootstrapped curriculum, and lifelong goals. Pure Python, no ROS, runs natively on a Mac.
 
 ### [Sim2Real Quadruped](https://github.com/KyawLinnKhant/sim2real-quad)
 12-joint walking robot trained in NVIDIA Isaac Lab via PPO, deployed on 3D-printed hardware through ROS 2 + Arduino. No hand-coded gaits.
@@ -41,8 +44,11 @@ Multi-agent path finding: optimal CBS baseline + MAPPO with transformer attentio
 ### [Self-Balancing Robot RL](https://github.com/KyawLinnKhant/IMP_MJC_RL)
 MuJoCo simulation → PPO → ONNX → TFLite int8 → Teensy 4.1. Full sim-to-real pipeline with 5-algorithm comparison.
 
-### [TetraSwarm — Maze Mapping & Transport](https://github.com/KyawLinnKhant/TetraSwarm_Drones_MJC)
-A drone swarm maps an unknown maze with camera + lidar fusion, then cooperatively carries Tetris payloads to the furthest reachable corner. MuJoCo · Python.
+### [TetraSwarm: Maze Mapping & Transport](https://github.com/KyawLinnKhant/TetraSwarm_Drones_MJC)
+A drone swarm maps an unknown maze with camera + lidar fusion, then cooperatively carries Tetris payloads to the furthest reachable corner. Built with MuJoCo and Python.
+
+### [Pico VR Hand Teleoperation for BrainCo Revo 2](https://kyawlinnkhant.github.io/KyawLinnKhant/project.html?id=pico-revo2)
+WebXR hand tracking from a Pico 4 Ultra, streamed to a Jetson Thor, retargeted from 25 hand joints to the 6 values that drive a Revo 2 hand, with safety limits built in.
 
 ### [Chameleon-SRE](https://github.com/KyawLinnKhant/Chameleon_SRE)
 Autonomous AI agent that monitors, diagnoses, and self-heals Kubernetes clusters using LangGraph + local LLM (Ollama). 100% local, zero cloud cost.
@@ -51,10 +57,8 @@ Autonomous AI agent that monitors, diagnoses, and self-heals Kubernetes clusters
 
 ## Currently
 
-Building MAPF-CBS + MARL: CBS-bootstrapped curriculum where an optimal planner teaches RL agents to coordinate, then phases itself out. Agents learn emergent collision avoidance via transformer attention — no hand-coded rules.
-
-Open to **Robotics Engineer / Research Engineer / Applied AI** roles in **Singapore, Australia, New Zealand, Thailand**.
+Integrating robotic manipulation, perception, simulation and teleoperation into embodied AI demonstrators at SIT. On the side: Pico VR hand teleoperation for dexterous hands, and MAPF-CBS + MARL, where an optimal planner teaches RL agents to coordinate and then phases itself out.
 
 ---
 
-[Portfolio](https://kyawlinnkhant.github.io/my_portfolio/) · [LinkedIn](https://www.linkedin.com/in/kyawlinnkhant)
+[Portfolio](https://kyawlinnkhant.github.io/KyawLinnKhant/) | [LinkedIn](https://www.linkedin.com/in/kyawlinnkhant) | [Email](mailto:klkhant707@gmail.com)

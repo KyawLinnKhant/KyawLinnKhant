@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyaw Linn Khant, Embodied AI &amp; Robotics Research Engineer</title>
+  <meta name="theme-color" content="#06090c">
+  <meta name="description" content="Portfolio of Kyaw Linn Khant, Embodied AI &amp; Robotics Research Engineer at the Singapore Institute of Technology: sim-to-real RL, drone swarms, edge AI and embedded hardware.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kyaw Linn Khant, Embodied AI &amp; Robotics Research Engineer">
+  <meta property="og:description" content="Sim2Real RL, drone swarms, edge AI and embedded hardware, from simulation to working robots.">
+  <meta property="og:image" content="https://kyawlinnkhant.github.io/KyawLinnKhant/assets/work/tetraswarm.jpg">
+  <meta property="og:url" content="https://kyawlinnkhant.github.io/KyawLinnKhant/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@200..500,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container">
+      <div class="nav__bar">
+        <a class="wordmark" href="#main" aria-label="Kyaw Linn Khant, back to top">Kyaw Linn Khant</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menu
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#about" data-target="about">About</a></li>
+          <li><a href="#skills" data-target="skills">Skills</a></li>
+          <li><a href="#projects" data-target="projects">Projects</a></li>
+          <li><a href="#experience" data-target="experience">Experience</a></li>
+          <li><a href="#education" data-target="education">Education</a></li>
+          <li><a href="#certifications" data-target="certifications">Certificates</a></li>
+          <li><a href="#co-curricular" data-target="co-curricular">Activities</a></li>
+          <li><a class="btn btn--line btn--sm" href="mailto:klkhant707@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the swarm's own map -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <div class="hero__name">
+            <figure class="hero__me" data-slot="portrait" data-alt="Kyaw Linn Khant, head and shoulders">
+              <img src="assets/work/portrait.jpg" width="800" height="1066" alt="" fetchpriority="high">
+            </figure>
+            <div class="hero__id">
+              <h1 id="hero-title">Kyaw Linn Khant</h1>
+              <p class="lead">Embodied AI &amp; Robotics Research Engineer<br>Singapore Institute of Technology</p>
+            </div>
+          </div>
+          <p class="hero__focus">Robot learning, sim-to-real and robotic systems, from simulation to working hardware.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:klkhant707@gmail.com">Email me</a>
+            <a class="btn btn--line" href="https://www.linkedin.com/in/kyawlinnkhant/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <figure class="frame" data-loop aria-describedby="frame-caption">
+          <div class="frame__view ticks">
+            <canvas id="cloud" role="img" tabindex="0" aria-label="Point cloud of the maze occupancy map built by four TetraSwarm drones, with the far corner where they delivered the payloads marked in lime. Drag or use the arrow keys to spin it."></canvas>
+            <img class="cloud-still" fetchpriority="high" src="assets/work/tetraswarm.jpg" width="1400" height="700" alt="The MuJoCo maze beside the occupancy map the swarm built">
+            <div class="callout callout--found" data-anchor="found"><span>Far corner</span><b class="num">5 blocks</b></div>
+            <div class="callout" data-anchor="mapped"><span>Mapped</span><b class="num">~98% in ~80<span class="u">s</span></b></div>
+          </div>
+          <figcaption class="frame__foot">
+            <p id="frame-caption">Occupancy map from one TetraSwarm run: 4 scouts, 9,654 cells mapped. Drag to spin it any way.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About and the stack -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="statement">I care about systems that actually work outside the lab.</h2>
+        <div class="about__cols">
+          <p>I’m a <strong>Research Engineer at the Singapore Institute of Technology (SIT)</strong>, working where embodied AI, robotics and intelligent robotic systems meet. I hold a BEng (Hons) in Robotics and Artificial Intelligence from the <a class="link" href="https://www.herts.ac.uk/" target="_blank" rel="noopener">University of Hertfordshire</a>.</p>
+          <p>Before SIT I designed and delivered 10+ end-to-end robotic systems across legged robots, manipulators, UAVs and mobile robots. I’m interested in how robots perceive, learn, reason and act in the physical world, and in closing the gap between simulation and reliable deployment.</p>
+        </div>
+        <p class="about__links"><a class="link" href="https://github.com/KyawLinnKhant" target="_blank" rel="noopener">GitHub</a><a class="link" href="https://www.linkedin.com/in/kyawlinnkhant/" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="https://www.kaggle.com/kyawlinnkhant" target="_blank" rel="noopener">Kaggle</a></p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="skills-title">The stack, end to end.</h2>
+          <p class="lead">75 tools and methods, each linked to where it lives.</p>
+          <ul class="legend" aria-label="How to read the colours">
+            <li><span class="chip chip--expert">Expert</span> shipped in several projects</li>
+            <li><span class="chip chip--proficient">Proficient</span> used in a project or role</li>
+            <li><span class="chip chip--familiar">Familiar</span> studied or prototyped</li>
+          </ul>
+        </div>
+        <div class="skills">
+          <article class="skill ticks skill--wide">
+            <header class="skill__head"><h3>AI and machine learning</h3><span class="skill__n num">24</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://opencv.org/" target="_blank" rel="noopener">OpenCV<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://spinningup.openai.com/en/latest/" target="_blank" rel="noopener">Reinforcement Learning<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Computer_vision" target="_blank" rel="noopener">Computer Vision<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Prompt_engineering" target="_blank" rel="noopener">Prompt Engineering<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://onnx.ai/" target="_blank" rel="noopener">ONNX / TFLite / TensorRT<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://jupyter.org/" target="_blank" rel="noopener">Jupyter<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Sensor_fusion" target="_blank" rel="noopener">Sensor Fusion / SLAM<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://developer.nvidia.com/deepstream-sdk" target="_blank" rel="noopener">Edge AI Deployment<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Domain_adaptation" target="_blank" rel="noopener">Domain Randomisation<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://www.tensorflow.org/" target="_blank" rel="noopener">TensorFlow<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener">Foundation Models (VLA/SLM)<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://www.langchain.com/langgraph" target="_blank" rel="noopener">LangGraph Agentic AI<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://www.langchain.com/" target="_blank" rel="noopener">LangChain<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://ollama.com/" target="_blank" rel="noopener">Ollama<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank" rel="noopener">RAG Systems<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://www.trychroma.com/" target="_blank" rel="noopener">ChromaDB<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://scikit-learn.org/" target="_blank" rel="noopener">Scikit-learn<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://pandas.pydata.org/" target="_blank" rel="noopener">Pandas<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/Multi-agent_reinforcement_learning" target="_blank" rel="noopener">Multi-Agent RL (MARL)<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--familiar" href="https://en.wikipedia.org/wiki/Imitation_learning" target="_blank" rel="noopener">Imitation Learning<span class="visually-hidden">, familiar</span></a></li><li><a class="chip chip--familiar" href="https://en.wikipedia.org/wiki/Continual_learning" target="_blank" rel="noopener">Continual Learning<span class="visually-hidden">, familiar</span></a></li><li><a class="chip chip--familiar" href="https://en.wikipedia.org/wiki/Multi-modal_learning" target="_blank" rel="noopener">Multi-Modal AI<span class="visually-hidden">, familiar</span></a></li></ul>
+          </article>
+          <article class="skill ticks">
+            <header class="skill__head"><h3>Simulation</h3><span class="skill__n num">10</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://isaac-sim.github.io/IsaacLab/" target="_blank" rel="noopener">IsaacLab<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://mujoco.org/" target="_blank" rel="noopener">MuJoCo<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://www.coppeliarobotics.com/" target="_blank" rel="noopener">CoppeliaSim<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://developer.nvidia.com/isaac-sim" target="_blank" rel="noopener">Isaac Sim<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://stable-baselines3.readthedocs.io/" target="_blank" rel="noopener">Stable Baselines3<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://gazebosim.org/" target="_blank" rel="noopener">Gazebo<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://pybullet.org/" target="_blank" rel="noopener">PyBullet<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--familiar" href="https://cyberbotics.com/" target="_blank" rel="noopener">Webots<span class="visually-hidden">, familiar</span></a></li><li><a class="chip chip--familiar" href="https://unity.com/" target="_blank" rel="noopener">Unity<span class="visually-hidden">, familiar</span></a></li><li><a class="chip chip--familiar" href="https://aihabitat.org/" target="_blank" rel="noopener">Habitat<span class="visually-hidden">, familiar</span></a></li></ul>
+          </article>
+          <article class="skill ticks skill--wide">
+            <header class="skill__head"><h3>Robotics</h3><span class="skill__n num">14</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://www.ros.org/" target="_blank" rel="noopener">ROS<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://www.ros.org/" target="_blank" rel="noopener">ROS2<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Sensor_fusion" target="_blank" rel="noopener">Sensor Fusion<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping" target="_blank" rel="noopener">SLAM<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Sim-to-real_transfer" target="_blank" rel="noopener">Sim2Real Transfer<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Extended_Kalman_filter" target="_blank" rel="noopener">EKF / State Estimation<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://navigation.ros.org/" target="_blank" rel="noopener">ROS2 Nav2<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/Motion_planning" target="_blank" rel="noopener">Motion Planning<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/Swarm_robotics" target="_blank" rel="noopener">Swarm Autonomy<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle" target="_blank" rel="noopener">UAV / Drone Control<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://mediapipe.dev/" target="_blank" rel="noopener">MediaPipe<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://www.riverbankcomputing.com/software/pyqt/" target="_blank" rel="noopener">PyQt5<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--familiar" href="https://www.mathworks.com/products/matlab.html" target="_blank" rel="noopener">Matlab<span class="visually-hidden">, familiar</span></a></li><li><a class="chip chip--familiar" href="https://www.mathworks.com/products/simulink.html" target="_blank" rel="noopener">Simulink<span class="visually-hidden">, familiar</span></a></li></ul>
+          </article>
+          <article class="skill ticks">
+            <header class="skill__head"><h3>Embedded and hardware</h3><span class="skill__n num">8</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://www.raspberrypi.com/" target="_blank" rel="noopener">Raspberry Pi<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://www.st.com/en/evaluation-tools/stm32-nucleo-boards.html" target="_blank" rel="noopener">STM32<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://www.pjrc.com/teensy/" target="_blank" rel="noopener">Teensy 4.1<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://www.arduino.cc/" target="_blank" rel="noopener">Arduino<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" target="_blank" rel="noopener">NVIDIA Jetson<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://os.mbed.com/" target="_blank" rel="noopener">Mbed / Keil Studio<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://developer.nvidia.com/cuda-toolkit" target="_blank" rel="noopener">CUDA and GPUs<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://www.digi.com/lp/xbee" target="_blank" rel="noopener">Zigbee<span class="visually-hidden">, proficient</span></a></li></ul>
+          </article>
+          <article class="skill ticks">
+            <header class="skill__head"><h3>Languages</h3><span class="skill__n num">7</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://www.python.org/" target="_blank" rel="noopener">Python<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://isocpp.org/" target="_blank" rel="noopener">C++<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener">Bash<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">HTML and CSS<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">JavaScript<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--familiar" href="https://docs.microsoft.com/en-us/dotnet/csharp/" target="_blank" rel="noopener">C#<span class="visually-hidden">, familiar</span></a></li><li><a class="chip chip--familiar" href="https://www.lua.org/" target="_blank" rel="noopener">Lua<span class="visually-hidden">, familiar</span></a></li></ul>
+          </article>
+          <article class="skill ticks">
+            <header class="skill__head"><h3>DevOps and tools</h3><span class="skill__n num">7</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://git-scm.com/" target="_blank" rel="noopener">Git &amp; GitHub<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://www.linux.org/" target="_blank" rel="noopener">Linux<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://www.docker.com/" target="_blank" rel="noopener">Docker<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://kubernetes.io/" target="_blank" rel="noopener">Kubernetes<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://en.wikipedia.org/wiki/MLOps" target="_blank" rel="noopener">MLOps<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--proficient" href="https://github.com/features/copilot" target="_blank" rel="noopener">GitHub Copilot<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--familiar" href="https://github.com/features/actions" target="_blank" rel="noopener">CI/CD<span class="visually-hidden">, familiar</span></a></li></ul>
+          </article>
+          <article class="skill ticks">
+            <header class="skill__head"><h3>Design and fabrication</h3><span class="skill__n num">5</span></header>
+            <ul class="chips"><li><a class="chip chip--expert" href="https://www.autodesk.com/products/fusion-360" target="_blank" rel="noopener">Fusion 360<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/3D_printing" target="_blank" rel="noopener">3D Printing (FDM)<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--expert" href="https://en.wikipedia.org/wiki/Rapid_prototyping" target="_blank" rel="noopener">Rapid Prototyping<span class="visually-hidden">, expert</span></a></li><li><a class="chip chip--proficient" href="https://www.siemens.com/global/en/products/automation/industry-software/plm/nx.html" target="_blank" rel="noopener">Siemens NX<span class="visually-hidden">, proficient</span></a></li><li><a class="chip chip--familiar" href="https://www.kicad.org/" target="_blank" rel="noopener">KiCad<span class="visually-hidden">, familiar</span></a></li></ul>
+          </article>
+          <article class="skill ticks skill--wide">
+            <header class="skill__head"><h3>Ways of working</h3><span class="skill__n num">9</span></header>
+            <ul class="chips"><li><span class="chip chip--plain">Project Management</span></li><li><span class="chip chip--plain">Systems Thinking</span></li><li><span class="chip chip--plain">Rapid Iteration</span></li><li><span class="chip chip--plain">Client Delivery</span></li><li><span class="chip chip--plain">Technical Communication</span></li><li><span class="chip chip--plain">Cross-Functional Collaboration</span></li><li><span class="chip chip--plain">Stakeholder Reporting</span></li><li><span class="chip chip--plain">Problem Decomposition</span></li><li><span class="chip chip--plain">Precision and Reliability</span></li></ul>
+          </article>
+          <article class="skill ticks">
+            <header class="skill__head"><h3>Spoken languages</h3><span class="skill__n num">3</span></header>
+            <ul class="chips"><li><span class="chip chip--plain">Burmese <span class="chip__lvl">native</span></span></li><li><span class="chip chip--plain">English <span class="chip__lvl">professional</span></span></li><li><span class="chip chip--plain">Japanese <span class="chip__lvl">beginner</span></span></li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Every project, as a card -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="projects-title">Eighteen builds, most of them with motors.</h2>
+          <p class="lead">Robot learning, swarms, perception, embedded control and a few experiments.</p>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Filter projects by area" hidden>
+          <button type="button" class="filter" aria-pressed="true" data-filter="all">All<span class="num">18</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="learning">Robot learning<span class="num">3</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="swarms">Swarms<span class="num">2</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="perception">Perception<span class="num">4</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="embedded">Embedded<span class="num">4</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="manipulation">Manipulation<span class="num">3</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="agents">AI agents and data<span class="num">2</span></button>
+        </div>
+        <div class="groups" id="projects-grid" aria-live="polite">
+        <div class="cat" id="cat-learning" data-cat="learning">
+          <div class="cat__head"><h3>Robot learning and sim-to-real</h3><p>Policies trained in simulation, then run on physical robots.</p></div>
+          <div class="wall">
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/balance.jpg" width="1400" height="1400" alt="The self-balancing robot on a desk" loading="eager" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="AI Self-Balancing Robot" href="project.html?id=rl-balance">AI Self-Balancing Robot</a></h4>
+              <p>PPO policy trained in MuJoCo, quantised to int8 TFLite and run on a Teensy 4.1.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Sim2Real</li><li>PPO</li><li>Teensy 4.1</li></ul><span class="card__acts"><a class="card__code" href="#model-balance" data-model="balance" aria-label="View the self-balancing robot in 3D">3D</a><a class="card__code" href="https://github.com/KyawLinnKhant/IMP_MJC_RL" target="_blank" rel="noopener" aria-label="AI Self-Balancing Robot code on GitHub">Code</a></span></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/quadruped.jpg" width="1400" height="1162" alt="The 3D-printed quadruped standing on a workbench" loading="eager" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Sim2Real Quadruped" href="project.html?id=sim2real-quad">Sim2Real Quadruped</a></h4>
+              <p>A 3D-printed 12-joint walker trained in Isaac Lab with PPO, deployed through ROS 2 and Arduino.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Isaac Lab</li><li>PPO</li><li>ROS 2</li></ul><span class="card__acts"><a class="card__code" href="#model-quadruped" data-model="quadruped" aria-label="View the Sim2Real quadruped in 3D">3D</a><a class="card__code" href="https://github.com/KyawLinnKhant/sim2real-quad" target="_blank" rel="noopener" aria-label="Sim2Real Quadruped code on GitHub">Code</a></span></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/so-arm.jpg" width="1280" height="720" alt="Parallel Isaac Lab environments training the SO-ARM" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="IsaacLab SO-ARM100/101" href="project.html?id=isaaclab-so-arm">IsaacLab SO-ARM100/101</a></h4>
+              <p>GPU-accelerated RL for SO-ARM100/101 reach and lift in Isaac Lab, transferred to the physical arm.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Isaac Lab</li><li>PPO</li><li>Sim2Real</li></ul><span class="card__acts"><a class="card__code" href="#model-so-arm" data-model="so-arm" aria-label="View the SO-ARM100 in 3D">3D</a><a class="card__code" href="https://github.com/KyawLinnKhant/IsaacLab_SO-ARM100-101" target="_blank" rel="noopener" aria-label="IsaacLab SO-ARM100/101 code on GitHub">Code</a></span></div>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="cat" id="cat-swarms" data-cat="swarms">
+          <div class="cat__head"><h3>Swarms and multi-robot</h3><p>Several robots, one shared job.</p></div>
+          <div class="wall">
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/tetraswarm.jpg" width="1400" height="700" alt="The MuJoCo maze beside the occupancy map the swarm built" loading="eager" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="TetraSwarm — Maze Mapping &amp; Cooperative Transport" href="project.html?id=drone-swarm">TetraSwarm maze mapping and transport</a></h4>
+              <p>Four drones map a maze they have never seen with camera and lidar fusion, then carry five Tetris blocks to the far corner.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>MuJoCo</li><li>Multi-UAV</li><li>Occupancy mapping</li><li>Path planning</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/TetraSwarm_Drones_MJC" target="_blank" rel="noopener" aria-label="TetraSwarm maze mapping and transport code on GitHub">Code</a></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/rescue.jpg" width="1000" height="772" alt="A quadcopter and ground robot in the CoppeliaSim flood scene" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Search and Rescue Operation" href="project.html?id=searchrescue">Search and Rescue Operation</a></h4>
+              <p>Coordinated quadcopter and ground robot system for flood recovery missions.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>ROS 2</li><li>CoppeliaSim</li><li>PyQt5</li></ul></div>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="cat" id="cat-perception" data-cat="perception">
+          <div class="cat__head"><h3>Perception and autonomy</h3><p>Seeing, mapping and deciding on the robot itself.</p></div>
+          <div class="wall">
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/turtlebot.jpg" width="1000" height="1000" alt="The TurtleBot3 Burger and its Raspberry Pi 4" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="SLAM TurtleBot ROS" href="project.html?id=slam-turtlebot-ros">ROS 2 EKF SLAM on TurtleBot3</a></h4>
+              <p>EKF SLAM from scratch on a TurtleBot3 Burger: landmark detection, data association, real-time pose.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>ROS 2</li><li>EKF</li><li>C++</li></ul><span class="card__acts"><a class="card__code" href="#model-turtlebot" data-model="turtlebot" aria-label="View the TurtleBot3 Burger in 3D">3D</a><a class="card__code" href="https://github.com/KyawLinnKhant/slam_turtlebot_ros" target="_blank" rel="noopener" aria-label="ROS 2 EKF SLAM on TurtleBot3 code on GitHub">Code</a></span></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/picar.jpg" width="1400" height="1000" alt="3D model of the PiCar-X" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="PiCar-X F1 Autonomous Racing" href="project.html?id=picar-x-f1">PiCar-X F1 autonomous racing</a></h4>
+              <p>F1-style autonomous racing: lane detection, corner-speed control and obstacle handling on a Raspberry Pi.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Raspberry Pi</li><li>YOLO</li><li>Digital twin</li></ul></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/waste.jpg" width="1400" height="870" alt="The round sorting bin with its Raspberry Pi" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Smart Waste Sorting System" href="project.html?id=smart-waste">Smart Waste Sorting System</a></h4>
+              <p>A PyTorch CNN, converted to ONNX, sorts paper, plastic and metal into a servo-driven round bin.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>PyTorch</li><li>ONNX</li><li>Edge AI</li></ul></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/handsign.jpg" width="1000" height="1327" alt="A chart of Naruto hand signs" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Naruto Jutsu Detection with Facial Recognition" href="project.html?id=handsign">Naruto jutsu detection</a></h4>
+              <p>Face and hand-gesture fusion that triggers jutsu actions in a PyQt5 desktop app.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>MediaPipe</li><li>CNN</li><li>PyQt5</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/Naruto_HandSigns" target="_blank" rel="noopener" aria-label="Naruto jutsu detection code on GitHub">Code</a></div>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="cat" id="cat-embedded" data-cat="embedded">
+          <div class="cat__head"><h3>Embedded systems</h3><p>Microcontrollers, sensors and radios, close to the metal.</p></div>
+          <div class="wall">
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/vehicle.jpg" width="1000" height="1000" alt="The autonomous vehicle with its wiring and sensors" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Autonomous Microcontroller Vehicle" href="project.html?id=esd">Autonomous Microcontroller Vehicle</a></h4>
+              <p>An autonomous vehicle built from embedded systems and sensor integration.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>STM32</li><li>Ultrasonic</li><li>Embedded C</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/esd" target="_blank" rel="noopener" aria-label="Autonomous Microcontroller Vehicle code on GitHub">Code</a></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/zigbee.jpg" width="1000" height="1000" alt="Two STM32 boards wired to Zigbee modules" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Wireless Zigbee Communication" href="project.html?id=zigbee-communication">Wireless Zigbee Communication</a></h4>
+              <p>Secure wireless links between STM32 microcontrollers over Zigbee, encrypted with AES-128.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>STM32</li><li>Zigbee</li><li>AES-128</li></ul></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/sensor.jpg" width="1000" height="1000" alt="A Raspberry Pi wired to sensors and a servo on a breadboard" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Sensor and Signal Processing" href="project.html?id=sensor-signal-processing">Sensor and Signal Processing</a></h4>
+              <p>A Raspberry Pi system that turns sensor inputs into real-time actuator control.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Raspberry Pi</li><li>MCP3008</li><li>ADC</li></ul></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/shibuya.jpg" width="1000" height="549" alt="An STM32 board driving a breadboard of traffic lights" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Shibuya Traffic Light System" href="project.html?id=shibuya-traffic-light">Shibuya Traffic Light System</a></h4>
+              <p>The Shibuya Crossing traffic lights, simulated on a microcontroller with a state machine.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>STM32</li><li>State machine</li></ul></div>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="cat" id="cat-manipulation" data-cat="manipulation">
+          <div class="cat__head"><h3>Manipulation</h3><p>Arms and hands that pick, place and build.</p></div>
+          <div class="wall">
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/dobot.jpg" width="1000" height="653" alt="The Dobot Magician pick-and-place scene in CoppeliaSim" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Dobot Magician Pick and Place Simulation" href="project.html?id=dobot-pickplace">Dobot Magician pick and place</a></h4>
+              <p>Automated pick-and-place with the Dobot Magician arm, simulated in CoppeliaSim.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>CoppeliaSim</li><li>Kinematics</li></ul></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/alphamini.jpg" width="1000" height="1000" alt="The AlphaMini robot holding a brick" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="AlphaMini Bricklaying Robot" href="project.html?id=alphamini-bricklaying">AlphaMini Bricklaying Robot</a></h4>
+              <p>A voice-controlled bricklaying robot prototype with precise manipulation.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Voice control</li><li>Fusion 360</li><li>CAD</li></ul></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/pico-revo2.svg" width="1600" height="900" alt="Diagram: 25 tracked hand joints reduced to 6 finger values that drive the Revo 2 hand" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Pico VR Hand Teleoperation for BrainCo Revo 2" href="project.html?id=pico-revo2">Pico VR hand teleoperation for BrainCo Revo 2</a></h4>
+              <p>Hand tracking from a Pico headset drives two dexterous hands through ROS 2, with safety limits built in.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>WebXR</li><li>ROS 2</li><li>Jetson Thor</li></ul></div>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="cat" id="cat-agents" data-cat="agents">
+          <div class="cat__head"><h3>AI agents and data</h3><p>Language agents and machine learning off the robot.</p></div>
+          <div class="wall">
+            <article class="card">
+            <figure class="card__pic card__pic--diagram"><ol class="loop diagram" aria-label="Chameleon-SRE agent loop from its README: think, retrieve, act, observe, then retry until resolved"><li><b>Think</b><span>Llama 3.2 reasons about the alert</span></li><li><b>Retrieve</b><span>RAG over ChromaDB runbooks</span></li><li><b>Act</b><span>kubectl on the cluster</span></li><li><b>Observe</b><span>resolved, or retry with a new hypothesis</span></li></ol></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Chameleon-SRE" href="project.html?id=chameleon-sre">Chameleon-SRE</a></h4>
+              <p>An agent that monitors, diagnoses and self-heals Kubernetes clusters with LangGraph and a local Llama 3.2.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>LangGraph</li><li>Ollama</li><li>RAG</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/Chameleon_SRE" target="_blank" rel="noopener" aria-label="Chameleon-SRE code on GitHub">Code</a></div>
+            </div>
+          </article>
+            <article class="card">
+            <figure class="card__pic"><img src="assets/work/fcb.jpg" width="1000" height="1000" alt="The FC Barcelona crest" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="FC Barcelona Match Prediction" href="project.html?id=fcb-prediction">FC Barcelona match prediction</a></h4>
+              <p>ML pipeline predicting La Liga outcomes across 6 seasons (2019 to 2025) with multi-model comparison.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>Scikit-learn</li><li>EDA</li><li>Python</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/FC-Barcelona-Matches-Prediction-ML" target="_blank" rel="noopener" aria-label="FC Barcelona match prediction code on GitHub">Code</a></div>
+            </div>
+          </article>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The robots in 3D, from their own CAD -->
+    <section id="models" class="models" aria-labelledby="models-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="models-title">Four robots, rebuilt from their own CAD.</h2>
+          <p class="lead">Point clouds sampled from the STL, URDF and MuJoCo files in each repo. Drag to spin them any way.</p>
+        </div>
+        <div class="models__grid">
+          <figure class="frame models__stage" data-loop>
+            <div class="frame__view ticks">
+              <div class="models__tabs" role="tablist" aria-label="Robot">
+                <button type="button" role="tab" id="model-quadruped" aria-selected="true" aria-controls="model-panel" data-model="quadruped"><span>Sim2Real Quadruped</span><span class="models__tick" aria-hidden="true"></span></button>
+                <button type="button" role="tab" id="model-so-arm" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="so-arm"><span>Robot arm</span><span class="models__tick" aria-hidden="true"></span></button>
+                <button type="button" role="tab" id="model-balance" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="balance"><span>Self-balancing robot</span><span class="models__tick" aria-hidden="true"></span></button>
+                <button type="button" role="tab" id="model-turtlebot" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="turtlebot"><span>TurtleBot3 Burger</span><span class="models__tick" aria-hidden="true"></span></button>
+              </div>
+              <canvas id="model-canvas" role="img" aria-label="Point cloud of the Sim2Real quadruped, assembled from its STL parts"></canvas>
+              <img class="cloud-still" id="model-still" src="assets/clouds/quadruped.png" width="1200" height="900" alt="Point cloud of the Sim2Real quadruped">
+            </div>
+            <figcaption class="frame__foot">
+              <p id="model-caption">Lime marks where the four feet meet the ground.</p>
+            </figcaption>
+          </figure>
+          <div class="models__side">
+            <div id="model-panel" role="tabpanel" aria-labelledby="model-quadruped" tabindex="0">
+              <dl class="facts">
+                <div><dt>Size</dt><dd class="num" id="model-size">385 × 236 × 280<span class="u">mm</span></dd></div>
+                <div><dt>Moving parts</dt><dd id="model-joints">12 revolute joints, three per leg</dd></div>
+                <div><dt>Built from</dt><dd id="model-source">13 STL parts in sim2real-quad/hardware</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn--line" id="model-link" href="project.html?id=sim2real-quad">Read the write-up</a>
+                <a class="link" id="model-code" href="https://github.com/KyawLinnKhant/sim2real-quad" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="exp-title">From a Yangon workshop to research at SIT.</h2>
+        </div>
+          <article class="entry">
+            <div>
+              <h3>Research Engineer, Embodied AI Systems Integration</h3>
+              <p class="org">Singapore Institute of Technology, Singapore</p>
+              <p class="when">Nov 2026 to present</p>
+            </div>
+            <ul>
+              <li>Coordinate a research project building embodied AI and robotic systems for aircraft cargo loading, across research work packages, industry partners and vendors.</li>
+              <li>Support the PI and Co-PIs with project planning, milestone and deliverable tracking, project reviews and reports.</li>
+              <li>Integrate manipulators, mobile robots, perception, sensors and control software into one end-to-end demonstrator, and test it in the lab and in representative cargo environments.</li>
+              <li>Build and test teleoperation, simulation, data-collection and robot-learning workflows with ROS 2, Isaac Sim, Isaac Lab, Gazebo and MuJoCo.</li>
+              <li>Collect, process and analyse experiment data, and write up the findings for reports, presentations and publications.</li>
+              <li>Run schedules, procurement, equipment delivery and technical documentation, and work through integration issues with the teams involved.</li>
+              <li>Maintain lab risk assessments and WSH compliance, keep research equipment running, and co-supervise student projects.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>Robotics AI Trainer</h3>
+              <p class="org">Alignerr</p>
+              <p class="when">Oct 2025 to Sep 2026</p>
+            </div>
+            <ul>
+              <li>Evaluated and improved AI model outputs across robotics, AI/ML and technical reasoning tasks, with structured feedback to improve accuracy and reliability.</li>
+              <li>Reviewed complex technical responses on robotics, machine learning, computer vision, control and engineering for correctness and consistency.</li>
+              <li>Designed and assessed challenging prompts and scenarios to test AI systems’ reasoning, problem-solving and technical knowledge.</li>
+              <li>Applied engineering expertise to find hallucinations, technical inconsistencies and incorrect assumptions in AI-generated solutions.</li>
+              <li>Contributed to developing and evaluating AI systems through detailed annotations, comparative assessments and expert-level feedback.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>Robotics Systems Engineer (R&amp;D)</h3>
+              <p class="org">Freelance, self-employed</p>
+              <p class="when">Jan 2024 to Dec 2025</p>
+            </div>
+            <ul>
+              <li>Conceptualised, designed and delivered 10+ end-to-end robotic systems from prototype to deployment, spanning legged robots, manipulators, UAV swarms and mobile robots.</li>
+              <li>Developed and deployed sim-to-real RL policies using Isaac Lab PPO on a 12-joint quadruped, integrating ROS 2 closed-loop control and reaching 85% sim-to-real transfer efficiency.</li>
+              <li>Designed manned-unmanned teaming architectures for search and rescue, coordinating UAVs and ground robots through a PyQt5 GCS and teleoperation.</li>
+              <li>Optimised AI models for edge deployment (ONNX to INT8 TFLite) on NVIDIA Jetson, STM32 and Teensy 4.1, reaching &lt;10&nbsp;ms real-time inference.</li>
+              <li>Produced system architectures, technical documentation, engineering drawings and handover materials across robotics R&amp;D projects.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>Workshop Technician</h3>
+              <p class="org">U Thein Han Car Workshop, Yangon, Myanmar</p>
+              <p class="when">Jun 2021 to Aug 2021</p>
+            </div>
+            <ul>
+              <li>Fabricated custom mechanical assemblies and vehicle modifications using welding, drilling and grinding tools: hands-on hardware build experience that carries straight into robot prototyping.</li>
+              <li>Performed component-level diagnostics on complex electrical systems with multimeters and oscilloscopes, the foundation of electronics debugging and fault isolation.</li>
+              <li>Assembled and wired electromechanical systems from technical drawings and verbal specifications, translating design intent into physical hardware.</li>
+            </ul>
+          </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="edu-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="edu-title">Robotics and AI, First Class Honours.</h2>
+        </div>
+          <article class="entry">
+            <div><h3>BEng (Hons) in Robotics and Artificial Intelligence</h3></div>
+            <div>
+              <p><a class="link" href="https://www.herts.ac.uk/" target="_blank" rel="noopener">University of Hertfordshire</a>, UK and Singapore</p>
+              <p class="when">Sep 2023 to Oct 2025, First Class Honours</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div><h3>Diploma in InfoComm Technology</h3></div>
+            <div><p><a class="link" href="https://www.psb-academy.edu.sg/" target="_blank" rel="noopener">PSB Academy</a>, Singapore</p><p class="when">2022 to 2023</p></div>
+          </article>
+          <article class="entry">
+            <div><h3>Foundation in Business Management</h3></div>
+            <div><p><a class="link" href="https://strategyfirst.edu.mm" target="_blank" rel="noopener">Strategy First University (SFU)</a>, Yangon, Myanmar</p><p class="when">Oct 2020 to Jan 2021</p></div>
+          </article>
+      </div>
+    </section>
+
+    <section id="certifications" aria-labelledby="cert-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="cert-title">Certificates, each one verifiable.</h2>
+        </div>
+        <table class="table table--certs" role="table">
+          <thead><tr role="row"><th role="columnheader" scope="col">Certificate</th><th role="columnheader" scope="col">Issuer</th><th role="columnheader" scope="col">Date</th><th role="columnheader" scope="col"><span class="visually-hidden">Verify</span></th></tr></thead>
+          <tbody>
+            <tr role="row"><td role="cell"><span class="t">Self-Driving Cars Specialization</span><span class="sub">State estimation, visual perception, vehicle control, autonomous systems</span></td><td role="cell">Packt</td><td role="cell">Apr 2026</td><td role="cell"><a class="link" href="https://coursera.org/share/3b024e851e11f0f529ce750f9f65add8" target="_blank" rel="noopener" aria-label="Verify Self-Driving Cars Specialization on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">Robotics in High-Tech Manufacturing</span><span class="sub">Industrial robotics, automation, manufacturing systems, robot programming</span></td><td role="cell">Coursera</td><td role="cell">Apr 2026</td><td role="cell"><a class="link" href="https://coursera.org/share/d5487230620eb76ed67ac1f00026889e" target="_blank" rel="noopener" aria-label="Verify Robotics in High-Tech Manufacturing on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">Introduction to Embedded Machine Learning</span><span class="sub">TinyML, on-device inference, Edge Impulse, microcontroller deployment</span></td><td role="cell">Edge Impulse</td><td role="cell">Feb 2026</td><td role="cell"><a class="link" href="https://coursera.org/share/2ec0369d239e46c126c5c35bd73cf0f7" target="_blank" rel="noopener" aria-label="Verify Introduction to Embedded Machine Learning on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">IBM Machine Learning</span><span class="sub">Specialization of 6 courses: EDA, supervised and unsupervised ML, deep learning, RL, capstone</span></td><td role="cell">IBM</td><td role="cell">Jan 2026</td><td role="cell"><a class="link" href="https://coursera.org/share/38373e5c7ebd1494f4434439b3967690" target="_blank" rel="noopener" aria-label="Verify IBM Machine Learning on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">Rapid Prototyping Materials and Tooling</span><span class="sub">3D printing, manufacturing methods, materials selection, tooling design</span></td><td role="cell">Arizona State University</td><td role="cell">Jan 2026</td><td role="cell"><a class="link" href="https://coursera.org/share/2ee481fa2a2f2caebec78c95dea2bc81" target="_blank" rel="noopener" aria-label="Verify Rapid Prototyping Materials and Tooling on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">Siemens NX Mastery: Advanced Design &amp; Applications</span><span class="sub">Mechanical design, technical drawing, CAD, engineering analysis, simulation</span></td><td role="cell">Siemens</td><td role="cell">Jan 2026</td><td role="cell"><a class="link" href="https://coursera.org/share/26933ee3cb4fc0b260198ce06af1c3a4" target="_blank" rel="noopener" aria-label="Verify Siemens NX Mastery on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">Introduction to Thermodynamics</span><span class="sub">Energy transfer, thermodynamic systems, engineering thermodynamics</span></td><td role="cell">University of Michigan</td><td role="cell">Dec 2025</td><td role="cell"><a class="link" href="https://coursera.org/share/d2528fa3671769fba760b62291c58ac9" target="_blank" rel="noopener" aria-label="Verify Introduction to Thermodynamics on Coursera">Verify</a></td></tr>
+            <tr role="row"><td role="cell"><span class="t">Applied Computational Fluid Dynamics</span><span class="sub">Mathematical modelling, engineering analysis, numerical methods, scientific visualisation</span></td><td role="cell">Siemens</td><td role="cell">Dec 2025</td><td role="cell"><a class="link" href="https://coursera.org/share/2a11f126815124f9ea2d5f427a59faaf" target="_blank" rel="noopener" aria-label="Verify Applied Computational Fluid Dynamics on Coursera">Verify</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="co-curricular" aria-labelledby="act-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="act-title">Beyond the lab.</h2>
+        </div>
+          <article class="entry">
+            <div>
+              <h3><a class="link" href="https://www.ies.org.sg/" target="_blank" rel="noopener">IES-PSBA Student Chapter</a></h3>
+              <p class="org">Vice President</p>
+              <p class="when">Jan 2024 to Dec 2024</p>
+            </div>
+            <ul>
+              <li>Provided strategic leadership for the chapter, overseeing operations, member engagement and event planning in line with Institution of Engineers Singapore (IES) objectives.</li>
+              <li>Organised professional development workshops, technical talks and networking events connecting students with industry engineers.</li>
+              <li>Led a cross-functional team of student leaders to drive member participation and a culture of collaboration and continuous learning.</li>
+              <li>Coordinated with IES and PSB Academy management to promote academic-industry partnerships and deliver chapter initiatives.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>Peer Support Leader</h3>
+              <p class="org">Mental Health and Peer Support Programme</p>
+              <p class="when">Jun 2024 to Dec 2024</p>
+            </div>
+            <ul>
+              <li>Provided peer-to-peer emotional support and mental wellness resources to fellow students in a structured programme.</li>
+              <li>Developed active listening, empathy and crisis-referral skills through formal peer support training.</li>
+            </ul>
+          </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__line">Based in Singapore. Email is the fastest way to reach me.</p>
+      <ul class="channels">
+        <li><a href="mailto:klkhant707@gmail.com"><span class="k">Email</span><span class="v">klkhant707@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/kyawlinnkhant/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/kyawlinnkhant</span></a></li>
+        <li><a href="https://github.com/KyawLinnKhant" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">KyawLinnKhant</span></a></li>
+        <li><a href="https://www.kaggle.com/kyawlinnkhant" target="_blank" rel="noopener"><span class="k">Kaggle</span><span class="v">kyawlinnkhant</span></a></li>
+      </ul>
+      <div class="footer__meta">
+        <p>© <span id="y">2026</span> Kyaw Linn Khant</p>
+        <ul class="footer__links">
+          <li><a href="https://github.com/KyawLinnKhant" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/kyawlinnkhant/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.kaggle.com/kyawlinnkhant" target="_blank" rel="noopener">Kaggle</a></li>
+          <li><a href="mailto:klkhant707@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="assets/maze.js"></script>
+  <script src="assets/cloud.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>
