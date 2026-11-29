@@ -8,8 +8,7 @@
 text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
 </style>
 <rect width="1000" height="563" rx="16" fill="url(#bg)"/>
-<text x="28" y="32" fill="#58a6ff" font-size="10" letter-spacing="3">PROJECT MAP</text>
-<text x="28" y="54" fill="#e6edf3" font-size="18" font-weight="700" font-family="system-ui,sans-serif">Everything I build, and how it connects</text>
+<text x="28" y="54" fill="#e6edf3" font-size="18" font-weight="700" font-family="system-ui,sans-serif">PLANET HOTLINE</text>
 <ellipse cx="500" cy="300" rx="161" ry="82" fill="none" stroke="#8b9bb4" stroke-opacity="0.13" stroke-dasharray="3 5"/>
 <ellipse cx="500" cy="300" rx="281" ry="143" fill="none" stroke="#8b9bb4" stroke-opacity="0.13" stroke-dasharray="3 5"/>
 <ellipse cx="500" cy="300" rx="402" ry="204" fill="none" stroke="#8b9bb4" stroke-opacity="0.13" stroke-dasharray="3 5"/>
