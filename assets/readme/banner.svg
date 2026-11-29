@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Kyaw Linn Khant, Research Engineer, Embodied AI Systems Integration">
+  <rect width="1200" height="300" fill="#0e141b"/>
+  <!-- CAD grid -->
+  <defs>
+    <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#bff4ee" stroke-opacity="0.05"/></pattern>
+    <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#bff4ee" stroke-opacity="0.1"/></pattern>
+  </defs>
+  <rect width="1200" height="300" fill="url(#minor)"/>
+  <rect width="1200" height="300" fill="url(#major)"/>
+  <!-- corner ticks -->
+  <g stroke="#3b4a5c" stroke-width="1.5" fill="none">
+    <path d="M24 40V24H40"/><path d="M1160 24H1176V40"/><path d="M24 260V276H40"/><path d="M1160 276H1176V260"/>
+  </g>
+  <!-- name and role -->
+  <text x="64" y="132" fill="#eef3f4" font-family="Futura, Jost, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="300" letter-spacing="-0.5">Kyaw Linn Khant</text>
+  <text x="66" y="176" fill="#c4ccd0" font-family="Futura, Jost, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="300">Research Engineer, Embodied AI Systems Integration</text>
+  <text x="66" y="206" fill="#8a959c" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="1.2">ROBOT LEARNING  /  SIM-TO-REAL  /  TELEOPERATION  /  EDGE AI</text>
+  <!-- neon floor line with end ticks -->
+  <g fill="#dff7f4">
+    <rect x="64" y="236" width="6" height="2"/><rect x="74" y="236" width="852" height="2"/><rect x="930" y="236" width="6" height="2"/>
+  </g>
+  <!-- a small hand of points on the right, in silver with red fingertip marks -->
+  <g fill="#9fb0b8">
+    <circle cx="1040" cy="200" r="2"/><circle cx="1050" cy="196" r="2"/><circle cx="1060" cy="194" r="2"/><circle cx="1070" cy="196" r="2"/><circle cx="1080" cy="200" r="2"/>
+    <circle cx="1036" cy="186" r="2"/><circle cx="1084" cy="186" r="2"/><circle cx="1040" cy="214" r="2"/><circle cx="1060" cy="214" r="2"/><circle cx="1080" cy="214" r="2"/>
+    <circle cx="1046" cy="176" r="2"/><circle cx="1046" cy="158" r="2"/><circle cx="1046" cy="140" r="2"/>
+    <circle cx="1060" cy="172" r="2"/><circle cx="1060" cy="152" r="2"/><circle cx="1060" cy="132" r="2"/>
+    <circle cx="1074" cy="174" r="2"/><circle cx="1074" cy="156" r="2"/><circle cx="1074" cy="138" r="2"/>
+    <circle cx="1088" cy="180" r="2"/><circle cx="1090" cy="166" r="2"/><circle cx="1092" cy="152" r="2"/>
+    <circle cx="1026" cy="204" r="2"/><circle cx="1014" cy="196" r="2"/><circle cx="1004" cy="186" r="2"/>
+  </g>
+  <g fill="#e0474c">
+    <circle cx="1046" cy="124" r="2.5"/><circle cx="1060" cy="116" r="2.5"/><circle cx="1074" cy="122" r="2.5"/><circle cx="1093" cy="138" r="2.5"/><circle cx="996" cy="176" r="2.5"/>
+  </g>
+</svg>

@@ -1417,7 +1417,7 @@ uv run play --task SO-ARM100-Lift-Cube-Play-v0</code></pre>
 window.PROJECTS["pico-revo2"] = {
   title: "Pico VR Hand Teleoperation for BrainCo Revo 2",
   status: "In progress",
-  cover: "https://i.ytimg.com/vi/BJqevdXMw_E/hqdefault.jpg",
+  cover: "assets/work/pico-revo2.jpg",
   tags: ["WebXR", "Pico 4 Ultra", "ROS 2 Jazzy", "Jetson Thor", "Unitree SDK2", "CycloneDDS", "Python", "Teleoperation"],
   desc: "Hand tracking from a Pico 4 Ultra headset drives a pair of BrainCo Revo 2 dexterous hands. A WebXR page in the headset browser streams poses to a Jetson Thor, which retargets 25 hand joints to the hand's 6 drive values and commands it over DDS, with safety limits built in from the start.",
 

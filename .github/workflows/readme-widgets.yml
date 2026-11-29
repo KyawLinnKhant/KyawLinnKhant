@@ -1,0 +1,47 @@
+# Redraws the README widgets (stats strip, project map, active-repos sheet) from public GitHub data.
+# Free: uses the workflow's own token, standard-library Python, and only commits when an SVG changed.
+name: README widgets
+
+on:
+  schedule:
+    - cron: "17 22 * * *"   # daily, 06:17 Singapore time
+  workflow_dispatch:         # "Run workflow" button in the Actions tab
+  push:
+    paths:
+      - tools/readme_widgets.py
+      - .github/workflows/readme-widgets.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-widgets
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Draw the widgets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          README_USER: ${{ github.repository_owner }}
+        run: python3 tools/readme_widgets.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "readme-widgets[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/readme/stats.svg assets/readme/map.svg assets/readme/projects.svg
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Redraw README widgets"
+            git push
+          fi

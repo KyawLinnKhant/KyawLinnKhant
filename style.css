@@ -558,3 +558,28 @@ main > section.hero { background: #030a0e;
 .titleblock dt { color: var(--color-muted); margin-bottom: 4px; }
 .titleblock dd { margin: 0; color: var(--color-ink); font-size: 0.875rem; }
 @media (max-width: 40rem) { .titleblock { grid-template-columns: 1fr 1fr; } .titleblock > div:nth-child(odd):not(.tb--wide) { border-right: 0; } }
+
+/* ══ Slate, silver and neon-white palette (overrides the navy/cyan block) ══ */
+:root { --cta: #bff4ee; --grid-minor: rgb(191 244 238 / 0.04); --grid-major: rgb(191 244 238 / 0.09); --neon: #dff7f4; }
+.nav { background: #0e141b; box-shadow: inset 0 -1px 0 var(--color-rule); }
+.strip { background: #1e3a44; }
+main > section.hero { background: #0e141b;
+  --color-paper: #0e141b; --color-ink: #eef3f4; --color-ink-2: #c4ccd0; --color-muted: #8a959c; --color-rule: #2a3646; --color-rule-2: #3b4a5c;
+  --point-lo: #4a5a6c; --point-mid: #9fb0b8; --point-hi: #f2f8f8; }
+.hero .callout { background: rgb(14 20 27 / 0.88); }
+.btn:active { background: #9fe6de; }
+.footer { background: #0e141b; }
+.wall .card__body { background: linear-gradient(to top, rgb(14 20 27 / 0.94) 55%, rgb(14 20 27 / 0)); }
+.dim b { background: var(--color-paper); }
+
+/* End of section: a crisp light line with end ticks and a small label, like the floor rings */
+main > section[data-end] { position: relative; padding-bottom: var(--space-3xl); }
+main > section[data-end]::after {
+  content: attr(data-end); display: block; box-sizing: border-box;
+  width: min(100% - 2 * var(--gutter), var(--container) - 2 * var(--gutter)); margin: var(--space-3xl) auto 0;
+  padding: 0 0 var(--space-xs); text-align: right;
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted);
+  border-bottom: 2px solid var(--neon);
+  border-image: linear-gradient(90deg, var(--neon) 0 6px, transparent 6px 10px, var(--neon) 10px calc(100% - 10px), transparent calc(100% - 10px) calc(100% - 6px), var(--neon) calc(100% - 6px)) 1;
+}
+main > section[data-end] + section { padding-top: var(--space-3xl); }
