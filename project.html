@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project, Kyaw Linn Khant</title>
-  <meta name="theme-color" content="#06090c">
+  <meta name="theme-color" content="#030a0e">
   <meta name="description" content="A robotics and embodied AI project by Kyaw Linn Khant: what was built, how it works and what it measured.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -14,7 +14,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@200..500,0..100&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -108,7 +108,7 @@
       document.querySelectorAll('#p-sections img, #p-media img').forEach(function (im) { if (!im.loading) im.loading = 'lazy'; im.decoding = 'async'; });
       document.querySelectorAll('#p-sections iframe:not([title])').forEach(function (f) { var hd = f.closest('.p-section') && f.closest('.p-section').querySelector('h3'); f.title = 'Embedded media: ' + (hd ? hd.textContent : 'project'); f.removeAttribute('frameborder'); });
       // the robots built from their own CAD get their point cloud above the cover
-      var MODEL = { 'sim2real-quad': ['quadruped', 'Lime marks where the four feet meet the ground.'], 'isaaclab-so-arm': ['so-arm', 'Lime marks the gripper jaws. Assembled from so_arm100.urdf at its zero pose.'], 'rl-balance': ['balance', 'Lime marks the two wheels it balances on, placed as the MuJoCo model places them.'], 'slam-turtlebot-ros': ['turtlebot', 'Lime marks the LDS 360° lidar the EKF SLAM reads.'] };
+      var MODEL = { 'pico-revo2': ['revo2', 'Orange marks the fingertip touch pads. Assembled from BrainCo\'s open revo2_description URDF (Apache-2.0).'], 'sim2real-quad': ['quadruped', 'Orange marks where the four feet meet the ground.'], 'isaaclab-so-arm': ['so-arm', 'Orange marks the gripper jaws. Assembled from so_arm100.urdf at its zero pose.'], 'rl-balance': ['balance', 'Orange marks the two wheels it balances on, placed as the MuJoCo model places them.'], 'slam-turtlebot-ros': ['turtlebot', 'Orange marks the LDS 360° lidar the EKF SLAM reads.'] };
       var pid = new URLSearchParams(location.search).get('id') || 'rl-balance';
       if (MODEL[pid] && window.PointCloud) {
         var key = MODEL[pid][0];

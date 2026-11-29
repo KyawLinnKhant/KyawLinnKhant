@@ -33,10 +33,11 @@
 
   /* ── The robots in 3D: one stage, four models ── */
   const MODELS = {
-    quadruped: { name: 'Sim2Real quadruped', size: '385 × 236 × 280', joints: '12 revolute joints, three per leg', source: '13 STL parts in sim2real-quad/hardware', caption: 'Lime marks where the four feet meet the ground.', id: 'sim2real-quad', code: 'sim2real-quad', pitch: 0.38 },
-    'so-arm': { name: 'SO-ARM100 arm', size: '111 × 304 × 170', joints: 'SO-ARM100, 6 revolute joints from pan to gripper, at its URDF zero pose', source: 'so_arm100.urdf and its 13 STL meshes in IsaacLab_SO-ARM100-101', caption: 'Lime marks the gripper jaws.', id: 'isaaclab-so-arm', code: 'IsaacLab_SO-ARM100-101', pitch: 0.42 },
-    balance: { name: 'self-balancing robot', size: '285 × 80 × 167', joints: '2 driven wheels on one axle', source: 'robot_body.stl and two wheel meshes, placed by robot.xml in IMP_MJC_RL', caption: 'Lime marks the two wheels it balances on, placed as the MuJoCo model places them.', id: 'rl-balance', code: 'IMP_MJC_RL', pitch: 0.3 },
-    turtlebot: { name: 'TurtleBot3 Burger', size: '138 × 178 × 191', joints: '2 wheels, 160 mm track width', source: 'burger_base, lds and tire STLs, placed by the URDF in slam_turtlebot_ros', caption: 'Lime marks the LDS 360° lidar the EKF SLAM reads.', id: 'slam-turtlebot-ros', code: 'slam_turtlebot_ros', pitch: 0.36 }
+    quadruped: { name: 'Sim2Real quadruped', size: '385 × 236 × 280', joints: '12 revolute joints, three per leg', source: '13 STL parts in sim2real-quad/hardware', caption: 'Orange marks where the four feet meet the ground.', id: 'sim2real-quad', code: 'sim2real-quad', pitch: 0.38 },
+    'so-arm': { name: 'SO-ARM100 arm', size: '111 × 304 × 170', joints: 'SO-ARM100, 6 revolute joints from pan to gripper, at its URDF zero pose', source: 'so_arm100.urdf and its 13 STL meshes in IsaacLab_SO-ARM100-101', caption: 'Orange marks the gripper jaws.', id: 'isaaclab-so-arm', code: 'IsaacLab_SO-ARM100-101', pitch: 0.42 },
+    balance: { name: 'self-balancing robot', size: '285 × 80 × 167', joints: '2 driven wheels on one axle', source: 'robot_body.stl and two wheel meshes, placed by robot.xml in IMP_MJC_RL', caption: 'Orange marks the two wheels it balances on, placed as the MuJoCo model places them.', id: 'rl-balance', code: 'IMP_MJC_RL', pitch: 0.3 },
+    turtlebot: { name: 'TurtleBot3 Burger', size: '138 × 178 × 191', joints: '2 wheels, 160 mm track width', source: 'burger_base, lds and tire STLs, placed by the URDF in slam_turtlebot_ros', caption: 'Orange marks the LDS 360° lidar the EKF SLAM reads.', id: 'slam-turtlebot-ros', code: 'slam_turtlebot_ros', pitch: 0.36 },
+    revo2: { name: 'BrainCo Revo 2 hand', size: '100 × 100 × 155', joints: '6 actuated joints driving 11, thumb swung out, fingers open', source: 'revo2_right_hand.urdf and its STL meshes in BrainCoTech/revo2_description (Apache-2.0)', caption: 'Orange marks the fingertip touch pads.', id: 'pico-revo2', href: 'https://github.com/BrainCoTech/revo2_description', label: 'CAD source', pitch: 0.2 }
   };
   const mCanvas = document.getElementById('model-canvas');
   if (mCanvas && window.PointCloud && mCanvas.getContext) {
@@ -55,7 +56,7 @@
       $('model-source').textContent = m.source;
       $('model-caption').textContent = m.caption;
       $('model-link').href = 'project.html?id=' + m.id;
-      $('model-code').href = 'https://github.com/KyawLinnKhant/' + m.code;
+      $('model-code').href = m.href || ('https://github.com/KyawLinnKhant/' + m.code); $('model-code').textContent = m.label || 'Code';
       mCanvas.setAttribute('aria-label', 'Point cloud of the ' + m.name + ', assembled from its own CAD files. Drag or use the arrow keys to spin it.');
       still.src = 'assets/clouds/' + key + '.png'; still.alt = 'Point cloud of the ' + m.name;
       const swap = !reduce.matches && mCanvas.dataset.ready === '1';
@@ -129,7 +130,7 @@
   // the palette: point-lo to point-hi in steps, read from the tokens
   const probe = document.createElement('span');
   probe.style.display = 'none';
-  document.body.appendChild(probe);
+  (canvas.closest('section') || document.body).appendChild(probe); // read the hero's own point colours
   const STEPS = 12;
   const pal = [];
   for (let i = 0; i < STEPS; i++) {
@@ -138,7 +139,7 @@
     probe.style.color = mid;
     pal.push(getComputedStyle(probe).color);
   }
-  probe.style.color = 'var(--color-accent)';
+  probe.style.color = 'var(--cloud-mark, var(--color-accent))';
   const lime = getComputedStyle(probe).color;
   probe.remove();
 
@@ -210,7 +211,7 @@
       const [sx, sy2, d] = project(p, cy, sy, cp, sp, scale, ox, oy);
       if (sx < -4 || sx > W + 4 || sy2 < -4 || sy2 > H + 4) continue;
       const lift = Math.max(0, 1 - Math.abs(p.x - sweep) / 6);
-      const s = Math.max(1, (p.y > 0 ? 1.3 : 1.1) * d * (scale / 3.2));
+      const s = Math.max(1, (p.y > 0 ? 1.6 : 1.35) * d * (scale / 3.2));
       if (p.f) { found.push(sx, sy2, s * 1.4); continue; }
       const k = Math.min(STEPS - 1, Math.round((p.lvl + lift * 0.55) * (STEPS - 1)));
       buckets[k].push(sx, sy2, s);

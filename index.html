@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kyaw Linn Khant, Embodied AI &amp; Robotics Research Engineer</title>
-  <meta name="theme-color" content="#06090c">
+  <meta name="theme-color" content="#030a0e">
   <meta name="description" content="Portfolio of Kyaw Linn Khant, Embodied AI &amp; Robotics Research Engineer at the Singapore Institute of Technology: sim-to-real RL, drone swarms, edge AI and embedded hardware.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@200..500,0..100&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,6 +35,7 @@
           <li><a href="#skills" data-target="skills">Skills</a></li>
           <li><a href="#projects" data-target="projects">Projects</a></li>
           <li><a href="#experience" data-target="experience">Experience</a></li>
+          <li><a href="#papers" data-target="papers">Papers</a></li>
           <li><a href="#education" data-target="education">Education</a></li>
           <li><a href="#certifications" data-target="certifications">Certificates</a></li>
           <li><a href="#co-curricular" data-target="co-curricular">Activities</a></li>
@@ -45,6 +46,7 @@
   </header>
 
   <main id="main">
+    <a class="strip" href="#papers">New preprint: CBS-Bootstrapped MAPPO for multi-agent path finding. Read it in Papers.</a>
     <!-- Hero: the swarm's own map -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
@@ -67,7 +69,7 @@
 
         <figure class="frame" data-loop aria-describedby="frame-caption">
           <div class="frame__view ticks">
-            <canvas id="cloud" role="img" tabindex="0" aria-label="Point cloud of the maze occupancy map built by four TetraSwarm drones, with the far corner where they delivered the payloads marked in lime. Drag or use the arrow keys to spin it."></canvas>
+            <canvas id="cloud" role="img" tabindex="0" aria-label="Point cloud of the maze occupancy map built by four TetraSwarm drones, with the far corner where they delivered the payloads marked in orange. Drag or use the arrow keys to spin it."></canvas>
             <img class="cloud-still" fetchpriority="high" src="assets/work/tetraswarm.jpg" width="1400" height="700" alt="The MuJoCo maze beside the occupancy map the swarm built">
             <div class="callout callout--found" data-anchor="found"><span>Far corner</span><b class="num">5 blocks</b></div>
             <div class="callout" data-anchor="mapped"><span>Mapped</span><b class="num">~98% in ~80<span class="u">s</span></b></div>
@@ -148,14 +150,14 @@
     <section id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="head">
-          <h2 id="projects-title">Eighteen builds, most of them with motors.</h2>
+          <h2 id="projects-title">Nineteen builds, most of them with motors.</h2>
           <p class="lead">Robot learning, swarms, perception, embedded control and a few experiments.</p>
         </div>
         <div class="filters" role="toolbar" aria-label="Filter projects by area" hidden>
-          <button type="button" class="filter" aria-pressed="true" data-filter="all">All<span class="num">18</span></button>
+          <button type="button" class="filter" aria-pressed="true" data-filter="all">All<span class="num">19</span></button>
           <button type="button" class="filter" aria-pressed="false" data-filter="learning">Robot learning<span class="num">3</span></button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="swarms">Swarms<span class="num">2</span></button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="perception">Perception<span class="num">4</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="swarms">Swarms<span class="num">3</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="perception">Perception<span class="num">5</span></button>
           <button type="button" class="filter" aria-pressed="false" data-filter="embedded">Embedded<span class="num">4</span></button>
           <button type="button" class="filter" aria-pressed="false" data-filter="manipulation">Manipulation<span class="num">3</span></button>
           <button type="button" class="filter" aria-pressed="false" data-filter="agents">AI agents and data<span class="num">2</span></button>
@@ -193,6 +195,14 @@
         <div class="cat" id="cat-swarms" data-cat="swarms">
           <div class="cat__head"><h3>Swarms and multi-robot</h3><p>Several robots, one shared job.</p></div>
           <div class="wall">
+          <article class="card">
+            <figure class="card__pic"><img src="assets/work/mapf.jpg" width="1000" height="1000" alt="Eight numbered agents on a warehouse grid, each trailing the path it took to its goal" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="MAPF-CBS + MARL" href="project.html?id=mapf-cbs">MAPF-CBS + MARL warehouse navigation</a></h4>
+              <p>An optimal planner teaches a multi-agent RL policy to share aisles, then steps aside.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>MAPPO</li><li>CBS</li><li>PyTorch</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/mapf-cbs" target="_blank" rel="noopener">Code</a></div>
+            </div>
+          </article>
             <article class="card">
             <figure class="card__pic"><img src="assets/work/tetraswarm.jpg" width="1400" height="700" alt="The MuJoCo maze beside the occupancy map the swarm built" loading="eager" decoding="async"></figure>
             <div class="card__body">
@@ -244,6 +254,14 @@
               <h4><a class="card__link proj" data-title="Naruto Jutsu Detection with Facial Recognition" href="project.html?id=handsign">Naruto jutsu detection</a></h4>
               <p>Face and hand-gesture fusion that triggers jutsu actions in a PyQt5 desktop app.</p>
               <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>MediaPipe</li><li>CNN</li><li>PyQt5</li></ul><a class="card__code" href="https://github.com/KyawLinnKhant/Naruto_HandSigns" target="_blank" rel="noopener" aria-label="Naruto jutsu detection code on GitHub">Code</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card__pic"><img src="https://i.ytimg.com/vi/BJqevdXMw_E/hqdefault.jpg" width="480" height="360" alt="Video still of Pico VR hand tracking driving the BrainCo Revo 2 hand" loading="lazy" decoding="async"></figure>
+            <div class="card__body">
+              <h4><a class="card__link proj" data-title="Pico VR Hand Teleoperation for BrainCo Revo 2" href="project.html?id=pico-revo2">Pico VR hand teleoperation for BrainCo Revo 2</a></h4>
+              <p>Hand tracking from a Pico headset drives two dexterous hands through ROS 2, with safety limits built in.</p>
+              <div class="card__foot"><ul class="card__tags" aria-label="Built with"><li>WebXR</li><li>ROS 2</li><li>Jetson Thor</li></ul></div>
             </div>
           </article>
           </div>
@@ -305,7 +323,7 @@
             </div>
           </article>
             <article class="card">
-            <figure class="card__pic"><img src="assets/work/pico-revo2.svg" width="1600" height="900" alt="Diagram: 25 tracked hand joints reduced to 6 finger values that drive the Revo 2 hand" loading="lazy" decoding="async"></figure>
+            <figure class="card__pic"><img src="https://i.ytimg.com/vi/BJqevdXMw_E/hqdefault.jpg" width="480" height="360" alt="Video still of Pico VR hand tracking driving the BrainCo Revo 2 hand" loading="lazy" decoding="async"></figure>
             <div class="card__body">
               <h4><a class="card__link proj" data-title="Pico VR Hand Teleoperation for BrainCo Revo 2" href="project.html?id=pico-revo2">Pico VR hand teleoperation for BrainCo Revo 2</a></h4>
               <p>Hand tracking from a Pico headset drives two dexterous hands through ROS 2, with safety limits built in.</p>
@@ -343,7 +361,7 @@
     <section id="models" class="models" aria-labelledby="models-title">
       <div class="container">
         <div class="head">
-          <h2 id="models-title">Four robots, rebuilt from their own CAD.</h2>
+          <h2 id="models-title">Five robots, rebuilt from their own CAD.</h2>
           <p class="lead">Point clouds sampled from the STL, URDF and MuJoCo files in each repo. Drag to spin them any way.</p>
         </div>
         <div class="models__grid">
@@ -354,12 +372,13 @@
                 <button type="button" role="tab" id="model-so-arm" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="so-arm"><span>Robot arm</span><span class="models__tick" aria-hidden="true"></span></button>
                 <button type="button" role="tab" id="model-balance" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="balance"><span>Self-balancing robot</span><span class="models__tick" aria-hidden="true"></span></button>
                 <button type="button" role="tab" id="model-turtlebot" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="turtlebot"><span>TurtleBot3 Burger</span><span class="models__tick" aria-hidden="true"></span></button>
+                <button type="button" role="tab" id="model-revo2" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="revo2"><span>Revo 2 hand</span><span class="models__tick" aria-hidden="true"></span></button>
               </div>
               <canvas id="model-canvas" role="img" aria-label="Point cloud of the Sim2Real quadruped, assembled from its STL parts"></canvas>
               <img class="cloud-still" id="model-still" src="assets/clouds/quadruped.png" width="1200" height="900" alt="Point cloud of the Sim2Real quadruped">
             </div>
             <figcaption class="frame__foot">
-              <p id="model-caption">Lime marks where the four feet meet the ground.</p>
+              <p id="model-caption">Orange marks where the four feet meet the ground.</p>
             </figcaption>
           </figure>
           <div class="models__side">
@@ -391,13 +410,11 @@
               <p class="when">Nov 2026 to present</p>
             </div>
             <ul>
-              <li>Coordinate a research project building embodied AI and robotic systems for aircraft cargo loading, across research work packages, industry partners and vendors.</li>
-              <li>Support the PI and Co-PIs with project planning, milestone and deliverable tracking, project reviews and reports.</li>
-              <li>Integrate manipulators, mobile robots, perception, sensors and control software into one end-to-end demonstrator, and test it in the lab and in representative cargo environments.</li>
-              <li>Build and test teleoperation, simulation, data-collection and robot-learning workflows with ROS 2, Isaac Sim, Isaac Lab, Gazebo and MuJoCo.</li>
-              <li>Collect, process and analyse experiment data, and write up the findings for reports, presentations and publications.</li>
-              <li>Run schedules, procurement, equipment delivery and technical documentation, and work through integration issues with the teams involved.</li>
-              <li>Maintain lab risk assessments and WSH compliance, keep research equipment running, and co-supervise student projects.</li>
+              <li>Architect end-to-end robotic systems, defining technical requirements, hardware-software interfaces and safety-critical operating constraints for embodied AI automation.</li>
+              <li>Integrate and debug ROS 2 control pipelines across robotic manipulators, mobile platforms, custom end-effectors and multimodal perception (RGB-D, 3D LiDAR).</li>
+              <li>Build NVIDIA Isaac Sim digital-twin environments and physical teleoperation workflows for demonstration data collection, robot-learning policy training and sim-to-real transfer.</li>
+              <li>Lead hardware-software bring-up, sensor-to-actuator troubleshooting and closed-loop validation in laboratory and representative physical testbeds.</li>
+              <li>Align technical interfaces and system integration across manipulation, perception, navigation and external engineering teams to deliver working robotic demonstrators.</li>
             </ul>
           </article>
           <article class="entry">
@@ -443,6 +460,39 @@
       </div>
     </section>
 
+    <section id="papers" aria-labelledby="papers-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="papers-title">Papers and preprints.</h2>
+        </div>
+          <article class="entry">
+            <div>
+              <h3>CBS-Bootstrapped MAPPO: Scalable Multi-Agent Path Finding Under Dynamic Obstacles and Natural Language Control</h3>
+              <p class="org">Kyaw Linn Khant</p>
+              <p class="when">2026, preprint in preparation (cs.MA, cs.LG, cs.RO)</p>
+            </div>
+            <ul>
+              <li>A three-phase curriculum that uses Conflict-Based Search as a decaying reward signal, not imitation, to bootstrap a transformer-based MAPPO policy for warehouse path finding with lifelong goals.</li>
+              <li>On static maps from 7&times;7 to 20&times;20 with 2 to 12 agents, the learned policy beats CBS at every difficulty level (per-agent success 71% to 95%, against 0% to 61% for CBS).</li>
+              <li>Adds dynamic obstacles that invalidate CBS plans, and a local LLM interface that turns operator commands into zone targets.</li>
+              <li><a class="link" href="project.html?id=mapf-cbs">Project write-up</a> <a class="link" href="https://github.com/KyawLinnKhant/mapf-cbs" target="_blank" rel="noopener">Code</a> <a class="link" href="https://doi.org/10.5281/zenodo.20028633" target="_blank" rel="noopener">Zenodo archive</a></li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>TetraSwarm: Cooperative Aerial Transport of Tetromino Payloads through Unknown Mazes with Onboard Multi-Drone Mapping</h3>
+              <p class="org">Kyaw Linn Khant</p>
+              <p class="when">2026, technical report in preparation</p>
+            </div>
+            <ul>
+              <li>A MuJoCo testbed where a quadrotor swarm carries arbitrarily shaped payloads through an unknown maze using only onboard sensing, with no overhead camera.</li>
+              <li>Scouts build a shared occupancy map with lidar; couriers lift a payload of unknown mass, estimate it online with an adaptive controller, and rotate bulky shapes through doorways narrower than the payload.</li>
+              <li>An LLM commander turns natural-language formation commands into swarm behaviour.</li>
+              <li><a class="link" href="project.html?id=drone-swarm">Project write-up</a> <a class="link" href="https://github.com/KyawLinnKhant/TetraSwarm_Drones_MJC" target="_blank" rel="noopener">Code and paper source</a></li>
+            </ul>
+          </article>
+      </div>
+    </section>
     <section id="education" aria-labelledby="edu-title">
       <div class="container">
         <div class="head">

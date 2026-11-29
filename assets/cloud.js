@@ -19,7 +19,7 @@
         : `color-mix(in oklch, var(--point-hi) ${Math.round((t - 0.5) * 200)}%, var(--point-mid))`;
       steps.push(getComputedStyle(probe).color);
     }
-    probe.style.color = 'var(--color-accent)';
+    probe.style.color = 'var(--cloud-mark, var(--color-accent))';
     const lime = getComputedStyle(probe).color;
     probe.remove();
     palette = { steps, lime };
@@ -49,7 +49,7 @@
 
   /* canvas: the element; opts: { pitch, yaw0, period (ms per turn), fill (share of the frame), lift, drag, onFrame } */
   function PointCloud(canvas, opts) {
-    const o = Object.assign({ pitch: 0.42, yaw0: 0.6, period: 70000, fill: 1.0, size: 1.25, drag: true, sweep: 7000 }, opts || {});
+    const o = Object.assign({ pitch: 0.42, yaw0: 0.6, period: 70000, fill: 1.0, size: 1.6, drag: true, sweep: 7000 }, opts || {});
     const ctx = canvas.getContext('2d');
     let data = null, zMin = 0, zMax = 1, span = 1, W = 0, H = 0, dpr = 1;
     let yaw = o.yaw0, pitch = o.pitch, dragging = false, lastX = 0, lastY = 0, raf = 0, last = 0, t0 = 0, clock = 0, vy = 0, vp = 0;

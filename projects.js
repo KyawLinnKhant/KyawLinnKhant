@@ -1417,11 +1417,16 @@ uv run play --task SO-ARM100-Lift-Cube-Play-v0</code></pre>
 window.PROJECTS["pico-revo2"] = {
   title: "Pico VR Hand Teleoperation for BrainCo Revo 2",
   status: "In progress",
-  cover: "assets/work/pico-revo2.svg",
+  cover: "https://i.ytimg.com/vi/BJqevdXMw_E/hqdefault.jpg",
   tags: ["WebXR", "Pico 4 Ultra", "ROS 2 Jazzy", "Jetson Thor", "Unitree SDK2", "CycloneDDS", "Python", "Teleoperation"],
   desc: "Hand tracking from a Pico 4 Ultra headset drives a pair of BrainCo Revo 2 dexterous hands. A WebXR page in the headset browser streams poses to a Jetson Thor, which retargets 25 hand joints to the hand's 6 drive values and commands it over DDS, with safety limits built in from the start.",
 
   sections: [
+    {
+      heading: "Demo",
+      video: "https://www.youtube.com/embed/BJqevdXMw_E",
+      content: ``
+    },
     {
       heading: "Project Overview",
       content: `
@@ -1473,6 +1478,82 @@ ROS 2 hand values     →  Revo 2 bridge  →  DDS  →  BrainCo Revo 2 hands</c
           Unitree's default DDS configuration crashed CycloneDDS 0.10.2 on Ubuntu 24.04 while printing its
           tracing settings. The bridge strips that block from the configuration at start-up, which keeps the
           stock SDK usable on the newer toolchain.
+        </p>
+      `
+    }
+  ]
+};
+
+/* ─────────────────────────────────────────────────────────
+   MAPF-CBS + MARL
+───────────────────────────────────────────────────────── */
+window.PROJECTS["mapf-cbs"] = {
+  title: "MAPF-CBS + MARL: CBS-Bootstrapped Multi-Agent Navigation",
+  status: "In progress (paper draft)",
+  cover: "assets/work/mapf.jpg",
+  tags: ["Multi-Agent RL", "MAPPO", "Conflict-Based Search", "Transformers", "PyTorch", "Ollama", "Python"],
+  desc: "Warehouse robots that learn to share narrow aisles. An optimal Conflict-Based Search planner teaches a MAPPO policy with transformer communication through a curriculum, then phases itself out, so the learned policy keeps working where the planner can't: crowded maps, lifelong goals and moving obstacles.",
+
+  sections: [
+    {
+      heading: "Demo",
+      content: `
+        <div style="text-align:center; margin-bottom: 16px;">
+          <img src="src/mapf/demo.gif" alt="Eight agents navigating a warehouse grid to their goals without collisions" loading="lazy"
+               style="width:100%; max-width:640px; border-radius:8px;">
+        </div>
+      `
+    },
+    {
+      heading: "Project Overview",
+      content: `
+        <p>
+          Multi-agent path finding asks many robots to reach their goals on a shared map without colliding.
+          Conflict-Based Search (CBS) finds optimal plans but scales badly and breaks as soon as something moves.
+          Reinforcement learning scales, but learning coordination from scratch is slow. This project uses CBS as a
+          teacher: its plans shape the reward early in training, their weight is annealed to zero, and the policy
+          finishes on its own.
+        </p>
+      `
+    },
+    {
+      heading: "How it works",
+      content: `
+        <ul>
+          <li><strong>Teacher:</strong> CBS over space-time A* with vertex and edge constraints.</li>
+          <li><strong>Student:</strong> MAPPO with a shared actor, a centralised critic and a transformer that lets any number of agents attend to each other.</li>
+          <li><strong>Curriculum:</strong> three phases (CBS-guided, annealed, pure RL) across procedurally generated maze, room-corridor and scatter maps from easy to expert.</li>
+          <li><strong>Lifelong goals:</strong> agents get a new goal as soon as they reach one.</li>
+          <li><strong>Dynamic obstacles:</strong> random-walk and patrol obstacles the planner never sees, to test what CBS can't handle.</li>
+          <li><strong>Language:</strong> a local LLM (Ollama) turns plain-language commands into zone assignments for the agents, with a rule-based fallback.</li>
+        </ul>
+      `
+    },
+    {
+      heading: "Results so far",
+      content: `
+        <p>Per-agent success rate on static maps, 200 episodes per level (from <code>results/eval_static.csv</code>):</p>
+        <table style="width:100%; border-collapse:collapse; margin-top:12px; font-size:0.92em;">
+          <thead><tr><th style="text-align:left; padding:8px 12px;">Level</th><th style="text-align:left; padding:8px 12px;">Learned policy</th><th style="text-align:left; padding:8px 12px;">CBS</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:8px 12px;">Easy</td><td style="padding:8px 12px;">0.710</td><td style="padding:8px 12px;">0.605</td></tr>
+            <tr><td style="padding:8px 12px;">Medium</td><td style="padding:8px 12px;">0.953</td><td style="padding:8px 12px;">0.570</td></tr>
+            <tr><td style="padding:8px 12px;">Hard</td><td style="padding:8px 12px;">0.917</td><td style="padding:8px 12px;">0.570</td></tr>
+            <tr><td style="padding:8px 12px;">Expert</td><td style="padding:8px 12px;">0.806</td><td style="padding:8px 12px;">0.000</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px;">
+          CBS runs with a 10,000-node search cap and solves none of the expert maps within it. Multi-seed dynamic-obstacle
+          results and a no-CBS ablation are still running before the paper goes out.
+        </p>
+      `
+    },
+    {
+      heading: "Code and archive",
+      content: `
+        <p>
+          <a href="https://github.com/KyawLinnKhant/mapf-cbs" target="_blank" rel="noopener">github.com/KyawLinnKhant/mapf-cbs</a><br>
+          <a href="https://doi.org/10.5281/zenodo.20028633" target="_blank" rel="noopener">Zenodo: 10.5281/zenodo.20028633</a>
         </p>
       `
     }
