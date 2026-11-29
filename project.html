@@ -4,137 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project, Kyaw Linn Khant</title>
-  <meta name="theme-color" content="#0e141b">
   <meta name="description" content="A robotics and embodied AI project by Kyaw Linn Khant: what was built, how it works and what it measured.">
+  <meta name="theme-color" content="#191919">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="A project by Kyaw Linn Khant">
-  <meta property="og:image" content="https://kyawlinnkhant.github.io/KyawLinnKhant/assets/work/tetraswarm.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202611291917">
+  <meta property="og:image" content="https://kyawlinnkhant.github.io/KyawLinnKhant/assets/cards/drone-swarm.jpg">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav">
-    <div class="container">
-      <div class="nav__bar">
-        <a class="wordmark" href="index.html" aria-label="Kyaw Linn Khant, home">Kyaw Linn Khant</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          Menu
-        </button>
-        <ul class="nav__links" id="nav-links">
-          <li><a href="index.html#projects">All projects</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a class="btn btn--line btn--sm" href="mailto:klkhant707@gmail.com">Email</a></li>
-        </ul>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" class="project-detail">
-    <section class="p-head">
-      <div class="container">
-        <h1 id="p-title">Project</h1>
-        <div class="p-meta">
-          <span id="p-status" class="p-status" hidden></span>
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <img id="p-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="" class="p-hero" fetchpriority="high" decoding="async" hidden>
-      <div class="p-body">
-        <div class="p-main">
-          <p id="p-desc" class="p-desc"></p>
-          <h2 class="visually-hidden">Write-up</h2>
-          <div id="p-sections"></div>
-          <div id="p-media" class="media" hidden></div>
-        </div>
-        <aside class="p-aside">
-          <div class="p-facts">
-            <p class="p-facts__title">Built with</p>
-            <div id="p-tags" class="tagrow"></div>
-            <a class="btn btn--line" href="index.html#projects">Back to all projects</a>
-            <a class="link p-next" id="p-next" href="index.html#projects" hidden>Next project</a>
-            <p>Questions about this build? <a class="link" href="mailto:klkhant707@gmail.com">Email me</a>.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
+  <main id="main" class="page" style="max-width:1100px">
+    <a class="back" href="index.html#projects">All projects</a>
+    <img class="p-cover" id="pg-cover" alt="" hidden>
+    <h1 class="p-title" id="pg-title">Project</h1>
+    <div class="p-meta" id="pg-meta"></div>
+    <div class="panel" style="margin-top:18px"><p class="p-desc" id="pg-desc"></p></div>
+    <div class="p-links" id="pg-links"></div>
+    <article class="prose" id="pg-body"></article>
   </main>
+  <footer class="foot">© <span id="year">2026</span> Kyaw Linn Khant</footer>
 
-  <footer class="footer">
-    <div class="container">
-      <p class="footer__line">Trained in simulation, proven on hardware.</p>
-      <div class="footer__meta">
-        <p>© <span id="y">2026</span> Kyaw Linn Khant</p>
-        <ul class="footer__links">
-          <li><a href="https://github.com/KyawLinnKhant" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/kyawlinnkhant/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="mailto:klkhant707@gmail.com">Email</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
-  <script src="assets/colors.js?v=202611291917"></script>
-
-  <script src="projects.js?v=202611291917"></script>
-  <script src="assets/cloud.js?v=202611291917"></script>
+  <script src="projects.js"></script>
+  <script src="projects-extra.js"></script>
+  <script src="assets/data.js"></script>
   <script>
-    (function () {
-      // projects.js shows elements by inline style; hand them to the hidden attribute instead
-      ['p-status', 'p-img', 'p-media'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el && el.style.display && el.style.display !== 'none') { el.hidden = false; el.style.removeProperty('display'); }
-      });
-      // videos load on request: a thumbnail button stands in for each YouTube frame
-      document.querySelectorAll('.yt-wrap iframe').forEach(function (f) {
-        var m = f.src.match(/embed\/([\w-]{6,})/); if (!m) return;
-        var id = m[1], wrap = f.parentElement, src = f.src;
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'yt-play';
-        var hd = wrap.closest('.p-section') && wrap.closest('.p-section').querySelector('h3'); var label = hd ? hd.textContent : 'project video';
-        b.setAttribute('aria-label', 'Play video: ' + label);
-        var im = new Image(); im.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 360;
-        var l = document.createElement('span'); l.className = 'yt-play__label'; l.textContent = 'Play video';
-        b.appendChild(im); b.appendChild(l); f.remove(); wrap.appendChild(b);
-        b.addEventListener('click', function () { var n = document.createElement('iframe'); n.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1'; n.title = 'Video: ' + label; n.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; n.allowFullscreen = true; wrap.replaceChild(n, b); n.focus(); });
-      });
-      // injected media: lazy, async, and titled
-      document.querySelectorAll('#p-sections img, #p-media img').forEach(function (im) { if (!im.loading) im.loading = 'lazy'; im.decoding = 'async'; });
-      document.querySelectorAll('#p-sections iframe:not([title])').forEach(function (f) { var hd = f.closest('.p-section') && f.closest('.p-section').querySelector('h3'); f.title = 'Embedded media: ' + (hd ? hd.textContent : 'project'); f.removeAttribute('frameborder'); });
-      // the robots built from their own CAD get their point cloud above the cover
-      var MODEL = { 'pico-revo2': ['revo2', 'Red marks the fingertip touch pads. Assembled from BrainCo\'s open revo2_description URDF (Apache-2.0).'], 'sim2real-quad': ['quadruped', 'Red marks where the four feet meet the ground.'], 'isaaclab-so-arm': ['so-arm', 'Red marks the gripper jaws. Assembled from so_arm100.urdf at its zero pose.'], 'rl-balance': ['balance', 'Red marks the two wheels it balances on, placed as the MuJoCo model places them.'], 'slam-turtlebot-ros': ['turtlebot', 'Red marks the LDS 360° lidar the EKF SLAM reads.'] };
-      var pid = new URLSearchParams(location.search).get('id') || 'rl-balance';
-      if (MODEL[pid] && window.PointCloud) {
-        var key = MODEL[pid][0];
-        var fig = document.createElement('figure'); fig.className = 'frame p-model'; fig.dataset.model = key;
-        fig.innerHTML = '<div class="frame__view ticks"><canvas role="img"></canvas><img class="cloud-still" src="assets/clouds/' + key + '.png" width="1200" height="900" alt=""></div><figcaption class="frame__foot"><p></p></figcaption>';
-        var cv = fig.querySelector('canvas'), stl = fig.querySelector('img'), cap = fig.querySelector('p');
-        var nm = (document.getElementById('p-title').textContent || 'robot');
-        cv.setAttribute('aria-label', 'Point cloud of the ' + nm + ', assembled from its own CAD files. Drag or use the arrow keys to spin it.');
-        stl.alt = 'Point cloud of the ' + nm;
-        cap.textContent = MODEL[pid][1] + ' Drag to spin it any way.';
-        var cover = document.getElementById('p-img'); cover.parentNode.insertBefore(fig, cover);
-        var pc = window.PointCloud(cv, { pitch: 0.38, period: 60000 });
-        window.PointCloud.load('assets/clouds/' + key + '.json').then(function (d) { pc.setData(d); }).catch(function () { document.documentElement.classList.add('no-cloud'); });
-      }
-      var t = document.getElementById('p-title');
-      // next project, in the home page's order
-      var order = ['drone-swarm','rl-balance','sim2real-quad','isaaclab-so-arm','picar-x-f1','smart-waste','chameleon-sre','slam-turtlebot-ros','searchrescue','dobot-pickplace','alphamini-bricklaying','handsign','esd','fcb-prediction','zigbee-communication','sensor-signal-processing','shibuya-traffic-light'];
-      var cur = new URLSearchParams(location.search).get('id') || 'rl-balance', i = order.indexOf(cur), nx = document.getElementById('p-next');
-      if (i > -1 && nx && window.PROJECTS) { var nid = order[(i + 1) % order.length], np = window.PROJECTS[nid]; if (np) { nx.href = 'project.html?id=' + nid; nx.textContent = 'Next: ' + np.title; nx.hidden = false; } }
-      if (t && t.textContent !== 'Project') { var og = document.querySelector('meta[property="og:title"]'); if (og) og.content = t.textContent + ', Kyaw Linn Khant'; }
-      if (t && t.textContent === 'Project not found') { var a = document.createElement('a'); a.className = 'btn btn--line'; a.href = 'index.html#projects'; a.textContent = 'See all projects'; t.insertAdjacentElement('afterend', a); a.style.marginTop = 'var(--space-lg)'; document.querySelector('.p-body').hidden = true; }
-      if (t && t.textContent !== 'Project') document.title = t.textContent + ', Kyaw Linn Khant';
-      var toggle = document.querySelector('.nav__toggle'), links = document.getElementById('nav-links');
-      if (toggle && links) toggle.addEventListener('click', function () { var o = !links.classList.contains('is-open'); links.classList.toggle('is-open', o); toggle.setAttribute('aria-expanded', String(o)); });
-    })();
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+    const id = new URLSearchParams(location.search).get('id');
+    const p = (window.PROJECTS || {})[id];
+    const meta = (window.SITE.projects || []).find((x) => x.id === id) || {};
+    if (!p) { $('pg-title').textContent = 'Project not found'; return; }
+
+    document.title = `${meta.name || p.title}, Kyaw Linn Khant`;
+    $('pg-title').textContent = '';
+    if (meta.thumb) { const t = document.createElement('img'); t.className = 'thumb'; t.src = meta.thumb; t.alt = ''; $('pg-title').appendChild(t); }
+    else if (meta.emoji) { const t = document.createElement('span'); t.className = 'thumb'; t.textContent = meta.emoji; $('pg-title').appendChild(t); }
+    $('pg-title').appendChild(document.createTextNode(meta.name || p.title));
+
+    const cover = $('pg-cover'); cover.src = meta.cover || p.cover; cover.hidden = false;
+
+    if (p.status) {
+      const s = document.createElement('span'); s.className = 'status' + (/progress|draft/i.test(p.status) ? ' wip' : '');
+      s.textContent = p.status; $('pg-meta').appendChild(s);
+    }
+    (p.tags || []).forEach((t) => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; $('pg-meta').appendChild(s); });
+    $('pg-desc').textContent = p.desc || '';
+
+    if (meta.code) {
+      const a = document.createElement('a'); a.className = 'btn'; a.href = meta.code; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="">Code on GitHub';
+      $('pg-links').appendChild(a);
+    }
+
+    const ytId = (url) => { try { const u = new URL(url); if (u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+      const v = u.searchParams.get('v'); if (v) return v; const parts = u.pathname.split('/').filter(Boolean);
+      for (const k of ['shorts', 'embed']) { const i = parts.indexOf(k); if (i >= 0 && parts[i + 1]) return parts[i + 1]; } } catch (e) {} return null; };
+    const body = $('pg-body');
+    (p.sections || []).forEach((sec) => {
+      if (/^github$/i.test(sec.heading || '') && meta.code) return;   // the Code button already covers it
+      if (sec.heading) { const h = document.createElement('h2'); h.textContent = sec.heading.replace(/^⚡\s*/, ''); body.appendChild(h); }
+      const vids = sec.video ? [sec.video] : (sec.videos || []);
+      vids.forEach((v) => { const k = ytId(v); if (!k) return; const w = document.createElement('div'); w.className = 'yt';
+        w.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${k}?rel=0" title="${(sec.heading || 'Video').replace(/"/g, '')}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+        body.appendChild(w); });
+      if (sec.content) { const c = document.createElement('div'); c.innerHTML = sec.content; body.appendChild(c); }
+      if (sec.img) { const i = document.createElement('img'); i.src = sec.img; i.alt = sec.heading || ''; i.loading = 'lazy'; body.appendChild(i); }
+    });
+  })();
   </script>
 </body>
 </html>
