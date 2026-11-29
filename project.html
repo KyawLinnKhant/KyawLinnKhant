@@ -39,8 +39,7 @@
 
     document.title = `${meta.name || p.title}, Kyaw Linn Khant`;
     $('pg-title').textContent = '';
-    if (meta.thumb) { const t = document.createElement('img'); t.className = 'thumb'; t.src = meta.thumb; t.alt = ''; $('pg-title').appendChild(t); }
-    else if (meta.emoji) { const t = document.createElement('span'); t.className = 'thumb'; t.textContent = meta.emoji; $('pg-title').appendChild(t); }
+    if (meta.thumb || meta.cover) { const t = document.createElement('img'); t.className = 'thumb'; t.src = meta.thumb || meta.cover; t.alt = ''; $('pg-title').appendChild(t); }
     $('pg-title').appendChild(document.createTextNode(meta.name || p.title));
 
     const cover = $('pg-cover'); cover.src = meta.cover || p.cover; cover.hidden = false;

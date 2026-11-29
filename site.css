@@ -3,8 +3,8 @@
   --bg: #ffffff;
   --panel: #f7f7f5;
   --panel-2: #ffffff;
-  --line: #e9e9e7;
-  --line-2: #e3e2e0;
+  --line: #d5d4d0;
+  --line-2: #cfcdc9;
   --ink: #37352f;
   --ink-strong: #191919;
   --muted: #787774;
@@ -39,6 +39,7 @@ a:hover { text-decoration-color: currentColor; }
 /* Section panel: the grey Notion callout */
 .panel {
   background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--pad);
 }
@@ -72,7 +73,7 @@ a:hover { text-decoration-color: currentColor; }
   width: 40px; height: 40px; display: grid; place-items: center;
   border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line);
 }
-.socials a:hover { border-color: #c7c6c4; }
+.socials a:hover { border-color: #9f9e9a; }
 .socials img, .socials svg { width: 20px; height: 20px; }
 
 /* Interactive point clouds */
@@ -82,7 +83,7 @@ a:hover { text-decoration-color: currentColor; }
 .clouds canvas:active { cursor: grabbing; }
 .clouds__bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; padding: 12px var(--pad) 16px; }
 .clouds__caption { color: var(--muted); font-size: .85rem; margin: 0; }
-.clouds__progress { height: 2px; background: var(--line); }
+.clouds__progress { height: 3px; background: var(--line); flex: none; }
 .clouds__progress span { display: block; height: 100%; width: 0; background: var(--ink); }
 
 /* Tabs (Notion database views) */
@@ -107,7 +108,7 @@ a:hover { text-decoration-color: currentColor; }
   background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: 9px 11px; text-decoration: none; color: var(--ink);
 }
-a.skill:hover { border-color: #c7c6c4; }
+a.skill:hover { border-color: #9f9e9a; }
 .skill .ico { width: 20px; height: 20px; flex: none; display: grid; place-items: center; font-size: 16px; line-height: 1; }
 .skill .ico img { width: 20px; height: 20px; border-radius: 4px; }
 .skill .name { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -128,7 +129,7 @@ a.skill:hover { border-color: #c7c6c4; }
   background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
   text-decoration: none; color: var(--ink);
 }
-.card:hover { border-color: #c7c6c4; }
+.card:hover { border-color: #9f9e9a; }
 .card__img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: #f1f1ef; }
 .card__body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card__title { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; color: var(--ink-strong); line-height: 1.35; }
@@ -190,7 +191,7 @@ a.skill:hover { border-color: #c7c6c4; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .p-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-2); text-decoration: none; color: var(--ink); font-size: .92rem; }
-.btn:hover { border-color: #c7c6c4; }
+.btn:hover { border-color: #9f9e9a; }
 .btn img { width: 16px; height: 16px; }
 
 footer.foot { color: var(--muted); font-size: .85rem; padding: 0 var(--gutter) 40px; max-width: 1600px; margin: 0 auto; }
@@ -205,3 +206,8 @@ footer.foot { color: var(--muted); font-size: .85rem; padding: 0 var(--gutter) 4
   .table td { border: 0; padding: 4px 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Letter tile for items without a logo */
+.mono { width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; font-size: .7rem; font-weight: 600; color: var(--muted); background: #efefed; line-height: 1; }
+.entry .mono { width: 24px; height: 24px; border-radius: 5px; font-size: .8rem; }
+.entry .ico img.thumb { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; }

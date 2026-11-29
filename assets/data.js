@@ -22,7 +22,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://spinningup.openai.com/en/latest/",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "Computer Vision",
@@ -30,7 +30,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Computer_vision",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "Prompt Engineering",
@@ -38,7 +38,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "ONNX / TFLite / TensorRT",
@@ -62,7 +62,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Sensor_fusion",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "Edge AI Deployment",
@@ -78,7 +78,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Domain_adaptation",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "TensorFlow",
@@ -94,7 +94,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/Large_language_model",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "LangGraph Agentic AI",
@@ -126,7 +126,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "ChromaDB",
@@ -166,7 +166,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/Multi-agent_reinforcement_learning",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "Imitation Learning",
@@ -174,7 +174,7 @@ window.SITE = {
    "lv": "Familiar",
    "url": "https://en.wikipedia.org/wiki/Imitation_learning",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "Continual Learning",
@@ -182,7 +182,7 @@ window.SITE = {
    "lv": "Familiar",
    "url": "https://en.wikipedia.org/wiki/Continual_learning",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "Multi-Modal AI",
@@ -190,7 +190,7 @@ window.SITE = {
    "lv": "Familiar",
    "url": "https://en.wikipedia.org/wiki/Multi-modal_learning",
    "logo": null,
-   "emoji": "🧠"
+   "emoji": null
   },
   {
    "n": "IsaacLab",
@@ -294,7 +294,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Sensor_fusion",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "SLAM",
@@ -302,7 +302,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "Sim2Real Transfer",
@@ -310,7 +310,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Sim-to-real_transfer",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "EKF / State Estimation",
@@ -318,7 +318,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Extended_Kalman_filter",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "ROS2 Nav2",
@@ -334,7 +334,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/Motion_planning",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "Swarm Autonomy",
@@ -342,7 +342,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/Swarm_robotics",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "UAV / Drone Control",
@@ -350,7 +350,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle",
    "logo": null,
-   "emoji": "🤖"
+   "emoji": null
   },
   {
    "n": "MediaPipe",
@@ -542,7 +542,7 @@ window.SITE = {
    "lv": "Proficient",
    "url": "https://en.wikipedia.org/wiki/MLOps",
    "logo": null,
-   "emoji": "⚙️"
+   "emoji": null
   },
   {
    "n": "GitHub Copilot",
@@ -574,7 +574,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/3D_printing",
    "logo": null,
-   "emoji": "🧩"
+   "emoji": null
   },
   {
    "n": "Rapid Prototyping",
@@ -582,7 +582,7 @@ window.SITE = {
    "lv": "Expert",
    "url": "https://en.wikipedia.org/wiki/Rapid_prototyping",
    "logo": null,
-   "emoji": "🧩"
+   "emoji": null
   },
   {
    "n": "Siemens NX",
@@ -606,7 +606,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Systems Thinking",
@@ -614,7 +614,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Rapid Iteration",
@@ -622,7 +622,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Client Delivery",
@@ -630,7 +630,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Technical Communication",
@@ -638,7 +638,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Cross-Functional Collaboration",
@@ -646,7 +646,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Stakeholder Reporting",
@@ -654,7 +654,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Problem Decomposition",
@@ -662,7 +662,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Precision and Reliability",
@@ -670,7 +670,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🧭"
+   "emoji": null
   },
   {
    "n": "Burmese (native)",
@@ -678,7 +678,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🇲🇲"
+   "emoji": null
   },
   {
    "n": "English (professional)",
@@ -686,7 +686,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🇬🇧"
+   "emoji": null
   },
   {
    "n": "Japanese (beginner)",
@@ -694,7 +694,7 @@ window.SITE = {
    "lv": null,
    "url": null,
    "logo": null,
-   "emoji": "🇯🇵"
+   "emoji": null
   },
   {
    "n": "Onshape",
@@ -974,7 +974,7 @@ window.SITE = {
    "code": "https://github.com/KyawLinnKhant/Chameleon_SRE",
    "cover": "assets/cards/chameleon-sre.jpg",
    "thumb": null,
-   "emoji": "🦎",
+   "emoji": null,
    "featured": false
   },
   {
@@ -1054,7 +1054,7 @@ window.SITE = {
    "code": "https://github.com/KyawLinnKhant/hrc-arms",
    "cover": "assets/cards/hrc-arms.jpg",
    "thumb": null,
-   "emoji": "🦾",
+   "emoji": null,
    "featured": false
   },
   {
@@ -1070,7 +1070,7 @@ window.SITE = {
    "code": "https://github.com/KyawLinnKhant/TicTag_DataScienceTT",
    "cover": "assets/cards/dfine-deepsort.jpg",
    "thumb": null,
-   "emoji": "👥",
+   "emoji": null,
    "featured": false
   },
   {
@@ -1086,7 +1086,7 @@ window.SITE = {
    "code": "https://github.com/KyawLinnKhant/KyawLinnKhant_ARAP",
    "cover": "assets/cards/cifar10-webots.jpg",
    "thumb": null,
-   "emoji": "🧠",
+   "emoji": null,
    "featured": false
   }
  ],
@@ -1155,7 +1155,7 @@ window.SITE = {
    "role": "Robotics Systems Engineer (R&D)",
    "org": "Freelance, self-employed",
    "when": "Jan 2024 to Dec 2025",
-   "emoji": "🛠️",
+   "emoji": null,
    "points": [
     "Conceptualised, designed and delivered 10+ end-to-end robotic systems from prototype to deployment, spanning legged robots, manipulators, UAV swarms and mobile robots.",
     "Developed and deployed sim-to-real RL policies using Isaac Lab PPO on a 12-joint quadruped, integrating ROS 2 closed-loop control and reaching 85% sim-to-real transfer efficiency.",
@@ -1168,7 +1168,7 @@ window.SITE = {
    "role": "Workshop Technician",
    "org": "U Thein Han Car Workshop, Yangon, Myanmar",
    "when": "Jun 2021 to Aug 2021",
-   "emoji": "🔧",
+   "emoji": null,
    "points": [
     "Fabricated custom mechanical assemblies and vehicle modifications using welding, drilling and grinding tools: hands-on hardware build experience that carries straight into robot prototyping.",
     "Performed component-level diagnostics on complex electrical systems with multimeters and oscilloscopes, the foundation of electronics debugging and fault isolation.",
@@ -1275,7 +1275,7 @@ window.SITE = {
    "role": "Peer Support Leader",
    "org": "Mental Health and Peer Support Programme",
    "when": "Jun 2024 to Dec 2024",
-   "emoji": "🤝",
+   "emoji": null,
    "points": [
     "Provided peer-to-peer emotional support and mental wellness resources to fellow students in a structured programme.",
     "Developed active listening, empathy and crisis-referral skills through formal peer support training."

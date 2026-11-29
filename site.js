@@ -4,7 +4,8 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const logo = (domain) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
-  const icon = (o) => o.logo ? `<img src="${logo(o.logo)}" alt="" loading="lazy">` : `<span aria-hidden="true">${o.emoji || ''}</span>`;
+  /* Logo when there is one, otherwise a plain letter tile (no emoji) */
+  const icon = (o, name) => o.logo ? `<img src="${logo(o.logo)}" alt="" loading="lazy">` : `<span class="mono" aria-hidden="true">${esc((name || '?').trim().charAt(0).toUpperCase())}</span>`;
   $('year').textContent = new Date().getFullYear();
 
   /* Tabs helper: a row of buttons that switches what a render function shows */
@@ -32,7 +33,7 @@
     $('skill-list').innerHTML = list.map((s) => {
       const tag = s.url ? 'a' : 'div';
       const href = s.url ? ` href="${esc(s.url)}" target="_blank" rel="noopener"` : '';
-      return `<${tag} class="skill"${href}><span class="ico">${icon(s)}</span><span class="name">${esc(s.n)}</span>${s.lv ? `<span class="lvl lvl--${esc(s.lv.toLowerCase())}">${esc(s.lv)}</span>` : ''}</${tag}>`;
+      return `<${tag} class="skill"${href}><span class="ico">${icon(s, s.n)}</span><span class="name">${esc(s.n)}</span>${s.lv ? `<span class="lvl lvl--${esc(s.lv.toLowerCase())}">${esc(s.lv)}</span>` : ''}</${tag}>`;
     }).join('');
   });
 
@@ -41,7 +42,7 @@
     <a class="card" href="project.html?id=${encodeURIComponent(p.id)}">
       <img class="card__img" src="${esc(p.cover)}" alt="" loading="lazy">
       <div class="card__body">
-        <div class="card__title">${p.thumb ? `<img class="thumb" src="${esc(p.thumb)}" alt="" loading="lazy">` : `<span class="thumb" aria-hidden="true">${p.emoji || ''}</span>`}<span>${esc(p.name)}</span></div>
+        <div class="card__title">${p.thumb ? `<img class="thumb" src="${esc(p.thumb)}" alt="" loading="lazy">` : `<img class="thumb" src="${esc(p.cover)}" alt="" loading="lazy">`}<span>${esc(p.name)}</span></div>
         <p class="card__text">${esc(p.text)}</p>
         <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       </div>
@@ -56,9 +57,10 @@
   });
 
   /* Papers */
+  const thumbOf = (id) => { const q = S.projects.find((x) => x.id === id) || {}; return q.thumb || q.cover || ''; };
   $('paper-list').innerHTML = S.papers.map((p) => `
     <article class="entry paper">
-      <div class="ico">📄</div>
+      <div class="ico"><img class="thumb" src="${esc(thumbOf(p.project))}" alt="" loading="lazy"></div>
       <div>
         <h3><a href="project.html?id=${encodeURIComponent(p.project)}">${esc(p.title)}</a></h3>
         <p class="when">${esc(p.status)}, ${esc(p.year)}${p.areas ? `<span class="tag">${esc(p.areas)}</span>` : ''}</p>
@@ -69,7 +71,7 @@
   /* Experience, education, activities */
   const entry = (e) => `
     <article class="entry">
-      <div class="ico">${icon(e)}</div>
+      <div class="ico">${icon(e, e.org)}</div>
       <div>
         <h3>${esc(e.role)}</h3>
         <p class="org">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.org)}</a>` : esc(e.org)}</p>
@@ -99,7 +101,7 @@
   const ctx = canvas.getContext('2d');
   const cache = {};
   let slide = 0, elapsed = 0, shown = -1;
-  const SLIDE_MS = 8000;
+  const SLIDE_MS = 5000;
   let cur = null, yaw = 0.6, pitch = 0.42, drag = null, idle = 2000, last = performance.now(), visible = true;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
