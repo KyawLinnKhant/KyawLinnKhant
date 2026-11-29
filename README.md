@@ -2,8 +2,6 @@
   <img src="./assets/network.svg?v=7" width="100%" alt="Animated map of Kyaw Linn Khant's repositories and languages" />
 </p>
 
-<p align="center"><sub>Auto-generated daily from my public repos. Language size shows how much code I write in it.</sub></p>
-
 <h3 align="center">Skills</h3>
 
 <table width="100%">
