@@ -13,8 +13,8 @@
 /* Hallmark · dismissed 28a · the lazy image at index.html:56 is a 64px row thumbnail shown only on touch screens; the hero's largest paint is the canvas and its still, which carries fetchpriority high */
 /* Hallmark · answered F20 · the skill chips are a wrapping list of the owner's tools, not a grid; a short last row is how a tag cloud wraps */
 /* Hallmark · dismissed 77 · project.html is a detail template; its sections come from projects.js at runtime, not from the static file */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=202611291911");
+@import url("./base.css?v=202611291911");
 
 :root {
   --nav-h: 64px;
