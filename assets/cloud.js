@@ -5,11 +5,11 @@
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let palette = null;
-  function readPalette() {
-    if (palette) return palette;
+  function readPalette(host) {
+    if (palette && !host) return palette;
     const probe = document.createElement('span');
     probe.style.display = 'none';
-    document.body.appendChild(probe);
+    (host || document.body).appendChild(probe);
     const steps = [];
     const N = 12;
     for (let i = 0; i < N; i++) {
@@ -22,6 +22,7 @@
     probe.style.color = 'var(--cloud-mark, var(--color-accent))';
     const lime = getComputedStyle(probe).color;
     probe.remove();
+    if (host) return { steps, lime };   // colours scoped to this cloud's container
     palette = { steps, lime };
     return palette;
   }
@@ -54,7 +55,7 @@
     let data = null, zMin = 0, zMax = 1, span = 1, W = 0, H = 0, dpr = 1;
     let yaw = o.yaw0, pitch = o.pitch, dragging = false, lastX = 0, lastY = 0, raf = 0, last = 0, t0 = 0, clock = 0, vy = 0, vp = 0;
     const st = { seen: false, held: reduce.matches };
-    const pal = readPalette();
+    let pal = readPalette(canvas.parentElement);
     const buckets = Array.from({ length: pal.steps.length }, () => []);
     const lime = [];
 
@@ -162,7 +163,8 @@
       setData,
       hold(v) { st.held = v; sync(); },
       get held() { return st.held; },
-      reset() { yaw = o.yaw0; pitch = o.pitch; draw(clock); }
+      reset() { yaw = o.yaw0; pitch = o.pitch; draw(clock); },
+      recolor() { pal = readPalette(canvas.parentElement); draw(clock); }
     };
   }
   PointCloud.load = load;

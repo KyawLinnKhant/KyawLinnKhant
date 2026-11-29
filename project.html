@@ -112,7 +112,7 @@
       var pid = new URLSearchParams(location.search).get('id') || 'rl-balance';
       if (MODEL[pid] && window.PointCloud) {
         var key = MODEL[pid][0];
-        var fig = document.createElement('figure'); fig.className = 'frame p-model';
+        var fig = document.createElement('figure'); fig.className = 'frame p-model'; fig.dataset.model = key;
         fig.innerHTML = '<div class="frame__view ticks"><canvas role="img"></canvas><img class="cloud-still" src="assets/clouds/' + key + '.png" width="1200" height="900" alt=""></div><figcaption class="frame__foot"><p></p></figcaption>';
         var cv = fig.querySelector('canvas'), stl = fig.querySelector('img'), cap = fig.querySelector('p');
         var nm = (document.getElementById('p-title').textContent || 'robot');

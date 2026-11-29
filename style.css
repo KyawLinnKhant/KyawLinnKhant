@@ -642,3 +642,13 @@ main > section[data-end]::after { color: color-mix(in oklab, var(--neon) 70%, va
 .groups .wall .card { box-shadow: none; }
 .groups .wall .card::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ac); z-index: 2; pointer-events: none; }
 .groups .wall .card:hover::before, .groups .wall .card:focus-within::before { height: 5px; }
+
+/* Each robot's point cloud in its own colour (red marks stay red) */
+[data-model="quadruped"] { --ac: var(--c-neon); }  [data-model="so-arm"] { --ac: var(--c-blue); }
+[data-model="balance"] { --ac: var(--c-green); }   [data-model="turtlebot"] { --ac: var(--c-gold); }
+[data-model="revo2"] { --ac: var(--c-violet); }
+:is(.models__stage, .p-model)[data-model] {
+  --point-lo: color-mix(in oklab, var(--ac) 40%, #1b2430);
+  --point-mid: color-mix(in oklab, var(--ac) 85%, #8a959c);
+  --point-hi: color-mix(in oklab, var(--ac) 35%, #ffffff); }
+.models__stage[data-model] .dim--w, .models__stage[data-model] .dim--h { --color-rule-2: color-mix(in oklab, var(--ac) 60%, transparent); }

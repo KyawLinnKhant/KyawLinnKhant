@@ -45,12 +45,14 @@
     const panel = document.getElementById('model-panel');
     const still = document.getElementById('model-still');
     const $ = (id) => document.getElementById(id);
+    const stage = mCanvas.closest('.models__stage');
     const cloud = window.PointCloud(mCanvas, { pitch: 0.38, period: 60000 });
     let current = null;
     const show = (key, focus) => {
       const m = MODELS[key]; if (!m || key === current) { if (focus) mTabs.find((t) => t.dataset.model === key).focus(); return; }
       current = key;
       mTabs.forEach((t) => { const on = t.dataset.model === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); } });
+      stage.dataset.model = key; cloud.recolor();
       $('model-size').innerHTML = m.size + '<span class="u">mm</span>';
       { const d = m.size.split('×').map((v) => v.trim()); $('dim-w').textContent = 'W ' + d[0] + ' mm'; $('dim-h').textContent = 'H ' + d[2] + ' mm'; }
       $('model-joints').textContent = m.joints;
@@ -69,7 +71,6 @@
     };
     /* show one, then the next: the shown tab's line fills, and when it is full the next robot loads.
        It holds while the pointer or focus is on the stage, while it is off screen, and never runs under reduced motion. */
-    const stage = mCanvas.closest('.models__stage');
     const hold = { hover: false, focus: false, off: true };
     const syncCycle = () => {
       stage.classList.toggle('is-cycling', !reduce.matches);
