@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/network.svg?v=3" width="100%" alt="Animated map of Kyaw Linn Khant's repositories and languages" />
+  <img src="./assets/network.svg?v=4" width="100%" alt="Animated map of Kyaw Linn Khant's repositories and languages" />
 </p>
 
 <p align="center"><sub>Auto-generated daily from my public repos. Language size shows how much code I write in it.</sub></p>
