@@ -270,3 +270,35 @@
   bar.addEventListener('click', (e) => { const b = e.target.closest('.filter'); if (b) apply(b.dataset.filter); });
   bar.hidden = false;
 })();
+
+/* Colour by value, not position: the same month is the same colour everywhere (every "Jan" matches),
+   and repeated issuers share one colour. */
+(() => {
+  const MONTH = { jan: '--c-neon', feb: '--c-blue', mar: '--c-green', apr: '--c-gold', may: '--c-coral', jun: '--c-teal',
+                  jul: '--c-violet', aug: '--c-red', sep: '--c-silver', oct: '--c-pink', nov: '--c-mint', dec: '--c-amber' };
+  const YEAR = ['--c-gold', '--c-violet', '--c-teal', '--c-coral', '--c-blue', '--c-green'];
+  const month = (t) => {
+    t = (t || '').trim();
+    const m = t.slice(0, 3).toLowerCase();
+    if (MONTH[m]) return `var(${MONTH[m]})`;
+    const y = t.match(/^(\d{4})/);            // entries dated by year only: the same year, the same colour
+    return y ? `var(${YEAR[Number(y[1]) % YEAR.length]})` : null;
+  };
+  document.querySelectorAll('.table--certs tbody tr').forEach((tr) => {
+    const c = month(tr.cells[2] && tr.cells[2].textContent);
+    if (c) tr.style.setProperty('--ac', c);
+  });
+  const ISSUER = ['--c-blue', '--c-gold', '--c-green', '--c-coral', '--c-violet', '--c-teal', '--c-pink', '--c-amber', '--c-mint'];
+  const seen = new Map();
+  document.querySelectorAll('.table--certs tbody tr').forEach((tr) => {
+    const key = (tr.cells[1] && tr.cells[1].textContent || '').trim().toLowerCase();
+    if (!key) return;
+    if (!seen.has(key)) seen.set(key, `var(${ISSUER[seen.size % ISSUER.length]})`);
+    tr.style.setProperty('--iss', seen.get(key));
+  });
+  document.querySelectorAll('#experience .entry, #papers .entry, #education .entry, #co-curricular .entry').forEach((e) => {
+    const w = e.querySelector('.when');
+    const c = w && month(w.textContent);
+    if (c) e.style.setProperty('--ac', c);
+  });
+})();
