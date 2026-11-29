@@ -711,6 +711,14 @@ window.SITE = {
    "url": "https://solidcraft.io/",
    "logo": "solidcraft.io",
    "emoji": null
+  },
+  {
+   "n": "Blender",
+   "t": "Design and fabrication",
+   "lv": "Proficient",
+   "url": "https://www.blender.org/",
+   "logo": "blender.org",
+   "emoji": null
   }
  ],
  "projects": [

@@ -32,7 +32,7 @@
     $('skill-list').innerHTML = list.map((s) => {
       const tag = s.url ? 'a' : 'div';
       const href = s.url ? ` href="${esc(s.url)}" target="_blank" rel="noopener"` : '';
-      return `<${tag} class="skill"${href}><span class="ico">${icon(s)}</span><span class="name">${esc(s.n)}</span>${s.lv ? `<span class="lvl">${esc(s.lv)}</span>` : ''}</${tag}>`;
+      return `<${tag} class="skill"${href}><span class="ico">${icon(s)}</span><span class="name">${esc(s.n)}</span>${s.lv ? `<span class="lvl lvl--${esc(s.lv.toLowerCase())}">${esc(s.lv)}</span>` : ''}</${tag}>`;
     }).join('');
   });
 
@@ -57,14 +57,14 @@
 
   /* Papers */
   $('paper-list').innerHTML = S.papers.map((p) => `
-    <a class="card" href="project.html?id=${encodeURIComponent(p.project)}">
-      <img class="card__img" src="${esc(p.cover)}" alt="" loading="lazy">
-      <div class="card__body">
-        <div class="card__title"><span>${esc(p.title)}</span></div>
-        <p class="card__text">${esc(p.summary)}</p>
-        <div class="tags"><span class="tag">${esc(p.status)}</span><span class="tag">${esc(p.year)}</span>${p.areas ? `<span class="tag">${esc(p.areas)}</span>` : ''}</div>
+    <article class="entry paper">
+      <div class="ico">📄</div>
+      <div>
+        <h3><a href="project.html?id=${encodeURIComponent(p.project)}">${esc(p.title)}</a></h3>
+        <p class="when">${esc(p.status)}, ${esc(p.year)}${p.areas ? `<span class="tag">${esc(p.areas)}</span>` : ''}</p>
+        <p class="org">${esc(p.summary)}</p>
       </div>
-    </a>`).join('');
+    </article>`).join('');
 
   /* Experience, education, activities */
   const entry = (e) => `
