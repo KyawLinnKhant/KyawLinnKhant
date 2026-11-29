@@ -24,7 +24,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = os.environ.get("OUT", "assets/network.svg")
 SPIN = 90               # seconds for one full turn of the map
 FRAMES = 72             # animation keyframes per turn
-CX, CY, RX, RY = 500, 300, 412, 212   # centre and radii of the elliptical orbit
+CX, CY, RX, RY = 500, 300, 402, 204   # centre and radii of the elliptical orbit
 MAX_LANGS = 12          # languages beyond this are merged into "Other"
 W, H, BOTTOM = 1000, 760, 80
 AVATAR = None  # data: URI of the profile picture, set in main()
@@ -379,7 +379,7 @@ def orbit_frames(nodes):
     for n in nodes:
         if n["kind"] == "lang":
             n["r"] *= 0.62
-    me["r"] = 24
+    me["r"] = 30
 
     def place(t):
         me["x"], me["y"] = CX, CY
@@ -451,6 +451,8 @@ text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
     o.append(f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>')
     o.append('<text x="28" y="32" fill="#58a6ff" font-size="10" letter-spacing="3">PROJECT MAP</text>')
     o.append('<text x="28" y="54" fill="#e6edf3" font-size="18" font-weight="700" font-family="system-ui,sans-serif">Everything I build, and how it connects</text>')
+    for ring in (0.4, 0.7, 1.0):
+        o.append(f'<ellipse cx="{CX}" cy="{CY}" rx="{RX * ring:.0f}" ry="{RY * ring:.0f}" fill="none" stroke="#8b9bb4" stroke-opacity="0.13" stroke-dasharray="3 5"/>')
     for k, (a, b, _, kind) in enumerate(edges):
         color = nodes[b]["color"] if kind == "hub" else nodes[a]["color"]
         op = {"hub": 0.55, "repo": 0.4, "topic": 0.45}[kind]
@@ -461,21 +463,39 @@ text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
         dur = 2.6 + (k * 0.37) % 2.4
         o.append(f'<path d="{paths[k][0]}" pathLength="100" fill="none" stroke="#ffffff" stroke-width="{3.6 if kind == "hub" else 2.8}" '
                  f'stroke-linecap="round" stroke-dasharray="0.1 99.9" style="animation:flow {dur:.2f}s linear infinite reverse">{move}</path>')
-    for i, n in enumerate(nodes):
-        x, y, r = n["x"], n["y"], n["r"]
-        steps = ";".join(f"{fx - x:.1f},{fy - y:.1f}" for fx, fy in [fr[i] for fr in frames + frames[:1]])
-        o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{steps}" {timing}/>')
-        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)"/>')
+    def planet(i, front):
+        """One node, drawn at the origin, that moves and resizes with its depth in the orbit."""
+        n = nodes[i]
+        loop = [fr[i] for fr in frames + frames[:1]]
+        depth = [max(-1.0, min(1.0, (y - CY) / RY)) for _, y in loop]  # -1 far (top), 1 near (bottom)
+        shown = ";".join("inline" if (y >= CY) == front else "none" for _, y in loop)
+        o.append(f'<g><animate attributeName="display" values="{shown}" calcMode="discrete" {timing}/>')
+        o.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(f"{x:.1f},{y:.1f}" for x, y in loop)}" {timing}/>')
+        o.append(f'<g><animateTransform attributeName="transform" type="scale" values="{";".join(f"{0.9 + 0.28 * d:.2f}" for d in depth)}" {timing}/>')
+        o.append(f'<animate attributeName="opacity" values="{";".join(f"{0.76 + 0.24 * d:.2f}" for d in depth)}" {timing}/>')
+        x, y = n["x"], n["y"]
+        n["x"] = n["y"] = 0
+        r = n["r"]
+        o.append(f'<circle r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)"/>')
         size, fill, weight = 8.5, "#9fb0c3", 400
-        if n["kind"] == "me":
-            size, fill, weight = 10, "#e6edf3", 700
-            if AVATAR:
-                o.append(f'<clipPath id="av"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 2:.1f}"/></clipPath>')
-                o.append(f'<image href="{AVATAR}" x="{x - r:.1f}" y="{y - r:.1f}" width="{r * 2:.1f}" height="{r * 2:.1f}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>')
-        elif n["kind"] == "lang":
+        if n["kind"] == "lang":
             size, fill, weight = 10, "#ffffff", 700
             o.append(glyph(n))
-        o.append(f'<text x="{x:.1f}" y="{y + r + 11:.1f}" text-anchor="middle" fill="{fill}" font-size="{size}" font-weight="{weight}">{escape(n["label"])}</text></g>')
+        o.append(f'<text y="{r + 11:.1f}" text-anchor="middle" fill="{fill}" font-size="{size}" font-weight="{weight}">{escape(n["label"])}</text></g></g>')
+        n["x"], n["y"] = x, y
+
+    for i in range(1, len(nodes)):  # far half of the orbit, behind the sun
+        planet(i, False)
+    me = nodes[0]
+    x, y, r = me["x"], me["y"], me["r"]
+    o.append(f'<circle cx="{x}" cy="{y}" r="{r + 14}" fill="#ffb347" opacity="0.14"/><circle cx="{x}" cy="{y}" r="{r + 6}" fill="#ffb347" opacity="0.28"/>')
+    o.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffb347" filter="url(#glow)"/>')
+    if AVATAR:
+        o.append(f'<clipPath id="av"><circle cx="{x}" cy="{y}" r="{r - 2}"/></clipPath>')
+        o.append(f'<image href="{AVATAR}" x="{x - r}" y="{y - r}" width="{r * 2}" height="{r * 2}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>')
+    o.append(f'<text x="{x}" y="{y + r + 14}" text-anchor="middle" fill="#e6edf3" font-size="10" font-weight="700">{escape(me["label"])}</text>')
+    for i in range(1, len(nodes)):  # near half, in front of the sun
+        planet(i, True)
     o.append("</svg>")
     return "\n".join(o)
 
