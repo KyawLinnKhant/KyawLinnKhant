@@ -583,3 +583,62 @@ main > section[data-end] + section { padding-top: var(--space-3xl); }
 .skills a.chip:hover { background: color-mix(in oklab, var(--sk) 40%, var(--color-paper-3)); color: #fff; box-shadow: inset 0 0 0 1px var(--sk); }
 .legend { --sk: #c4ccd0; }
 .skills .chip--plain { background: color-mix(in oklab, var(--sk) 14%, var(--color-paper-3)); color: var(--color-ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sk) 30%, transparent); }
+
+/* ══ Colour variation across the site: one accent per item wherever there's a set ══ */
+:root { --c-neon: #bff4ee; --c-blue: #7fb3d5; --c-red: #e0474c; --c-green: #a7b98a; --c-gold: #e3c77a;
+        --c-silver: #c4ccd0; --c-coral: #e58a6a; --c-teal: #8fd0c4; --c-violet: #b7a6e0; }
+
+/* Sections: the end-of-section line, its label and the nav underline share the section's colour */
+#about { --neon: var(--c-neon); }          .nav__links a[data-target="about"] { --se: var(--c-neon); }
+#skills { --neon: var(--c-silver); }       .nav__links a[data-target="skills"] { --se: var(--c-silver); }
+#projects { --neon: var(--c-blue); }       .nav__links a[data-target="projects"] { --se: var(--c-blue); }
+#models { --neon: var(--c-red); }
+#experience { --neon: var(--c-green); }    .nav__links a[data-target="experience"] { --se: var(--c-green); }
+#papers { --neon: var(--c-gold); }         .nav__links a[data-target="papers"] { --se: var(--c-gold); }
+#education { --neon: var(--c-coral); }     .nav__links a[data-target="education"] { --se: var(--c-coral); }
+#certifications { --neon: var(--c-teal); } .nav__links a[data-target="certifications"] { --se: var(--c-teal); }
+#co-curricular { --neon: var(--c-violet); } .nav__links a[data-target="co-curricular"] { --se: var(--c-violet); }
+main > section[data-end]::after { color: color-mix(in oklab, var(--neon) 70%, var(--color-muted)); }
+.nav__links a:not(.btn):hover, .nav__links a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--se, var(--color-accent)); }
+
+/* Project categories: heading rule, filter count and underline, tile edge */
+[data-cat="learning"], .filter[data-filter="learning"] { --ac: var(--c-neon); }
+[data-cat="swarms"], .filter[data-filter="swarms"] { --ac: var(--c-blue); }
+[data-cat="perception"], .filter[data-filter="perception"] { --ac: var(--c-gold); }
+[data-cat="embedded"], .filter[data-filter="embedded"] { --ac: var(--c-green); }
+[data-cat="manipulation"], .filter[data-filter="manipulation"] { --ac: var(--c-coral); }
+[data-cat="agents"], .filter[data-filter="agents"] { --ac: var(--c-violet); }
+.filter[data-filter="all"] { --ac: var(--c-silver); }
+.filter .num { color: var(--ac); }
+.filter[aria-pressed="true"] { border-bottom-color: var(--ac); }
+.groups .cat__head { border-top: 2px solid var(--ac); }
+.groups .cat__head p { color: color-mix(in oklab, var(--ac) 45%, var(--color-muted)); }
+.groups .wall .card { box-shadow: inset 0 -2px 0 var(--ac); }
+.groups .wall .card:hover, .groups .wall .card:focus-within { box-shadow: inset 0 0 0 1px var(--ac), inset 0 -2px 0 var(--ac); }
+.groups .wall .card__tags li { color: color-mix(in oklab, var(--ac) 60%, #fff); }
+
+/* The five robots: tab tick and selected tab */
+#model-quadruped { --ac: var(--c-neon); } #model-so-arm { --ac: var(--c-blue); } #model-balance { --ac: var(--c-green); }
+#model-turtlebot { --ac: var(--c-gold); } #model-revo2 { --ac: var(--c-violet); }
+.models__tabs button .models__tick { background: var(--ac, var(--color-accent)); }
+.models__tabs button[aria-selected="true"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ac) 50%, transparent); }
+
+/* Jobs, papers, schools, activities: each entry its own accent (top rule, dates, bullets) */
+:is(#experience, #papers, #education, #co-curricular) .entry:nth-of-type(5n+1) { --ac: var(--c-neon); }
+:is(#experience, #papers, #education, #co-curricular) .entry:nth-of-type(5n+2) { --ac: var(--c-blue); }
+:is(#experience, #papers, #education, #co-curricular) .entry:nth-of-type(5n+3) { --ac: var(--c-gold); }
+:is(#experience, #papers, #education, #co-curricular) .entry:nth-of-type(5n+4) { --ac: var(--c-coral); }
+:is(#experience, #papers, #education, #co-curricular) .entry:nth-of-type(5n+5) { --ac: var(--c-violet); }
+:is(#experience, #papers, #education, #co-curricular) .entry { border-top: 2px solid color-mix(in oklab, var(--ac) 70%, transparent); }
+:is(#experience, #papers, #education, #co-curricular) .entry .when { color: var(--ac); }
+:is(#experience, #papers, #education, #co-curricular) .entry li::marker { color: var(--ac); }
+
+/* Certificates: each row a colour on its date and on hover */
+.table--certs tbody tr:nth-child(6n+1) { --ac: var(--c-neon); }  .table--certs tbody tr:nth-child(6n+2) { --ac: var(--c-blue); }
+.table--certs tbody tr:nth-child(6n+3) { --ac: var(--c-gold); }  .table--certs tbody tr:nth-child(6n+4) { --ac: var(--c-green); }
+.table--certs tbody tr:nth-child(6n+5) { --ac: var(--c-coral); } .table--certs tbody tr:nth-child(6n+6) { --ac: var(--c-violet); }
+.table--certs tbody td:nth-child(3) { color: var(--ac); }
+.table--certs tbody tr:hover { background: color-mix(in oklab, var(--ac) 8%, transparent); }
+.groups .wall .card { box-shadow: none; }
+.groups .wall .card::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ac); z-index: 2; pointer-events: none; }
+.groups .wall .card:hover::before, .groups .wall .card:focus-within::before { height: 5px; }
