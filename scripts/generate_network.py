@@ -450,8 +450,6 @@ text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
 </style>""")
     o.append(f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>')
     o.append('<text x="28" y="54" fill="#e6edf3" font-size="18" font-weight="700" font-family="system-ui,sans-serif">PLANET HOTLINE</text>')
-    for ring in (0.4, 0.7, 1.0):
-        o.append(f'<ellipse cx="{CX}" cy="{CY}" rx="{RX * ring:.0f}" ry="{RY * ring:.0f}" fill="none" stroke="#8b9bb4" stroke-opacity="0.13" stroke-dasharray="3 5"/>')
     for k, (a, b, _, kind) in enumerate(edges):
         color = nodes[b]["color"] if kind == "hub" else nodes[a]["color"]
         op = {"hub": 0.55, "repo": 0.4, "topic": 0.45}[kind]
