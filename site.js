@@ -34,7 +34,10 @@
   const rank = { Expert: 0, Proficient: 1, Familiar: 2 };
   tabs($('skill-tabs'), skillGroups.map((g) => g[0]), (i) => {
     const list = S.skills.filter((s) => skillGroups[i][1].includes(s.t))
-      .sort((a, b) => (rank[a.lv] ?? 3) - (rank[b.lv] ?? 3));
+      .sort((a, b) => (rank[a.lv] ?? 3) - (rank[b.lv] ?? 3)
+        || (!a.lv && !b.lv ? skillGroups[i][1].indexOf(a.t) - skillGroups[i][1].indexOf(b.t) : 0)
+        || a.n.localeCompare(b.n, 'en', { sensitivity: 'base' }));
+    /* By proficiency, then A to Z; unrated items (ways of working, then languages) keep their sub-group */
     $('skill-list').innerHTML = list.map((s) => {
       const tag = s.url ? 'a' : 'div';
       const href = s.url ? ` href="${esc(s.url)}" target="_blank" rel="noopener"` : '';
