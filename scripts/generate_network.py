@@ -1,7 +1,8 @@
 """Generate assets/network.svg: an animated neural-network map of a GitHub user's repos and languages.
 
 Fully automatic, nothing to edit:
-  * language neurons show the share of repos whose main (largest) language it is, and are sized by it
+  * every language used in any repo gets a neuron; main languages (largest in at least one repo) are big and
+    show the share of repos whose main language they are, the rest are small and show just their name
   * a repo that uses several languages is coloured with an equal blend of those languages' colours
   * repos hang off the languages they use, sized by stars
   * repos that share topics are joined by extra curves
@@ -26,7 +27,6 @@ OUT = os.environ.get("OUT", "assets/network.svg")
 SPIN = 90               # seconds for one full turn of the map
 FRAMES = 72             # animation keyframes per turn
 CX, CY, RX, RY = 500, 300, 402, 204   # centre and radii of the elliptical orbit
-MAX_LANGS = 12          # languages beyond this are merged into "Other"
 W, H, BOTTOM = 1000, 760, 80
 AVATAR = None  # data: URI of the profile picture, set in main()
 
@@ -91,60 +91,65 @@ def fetch_languages(name):
 
 
 # ---------------------------------------------------------------- graph
+# Ball sizes (radius in px): main languages > other languages > repos, whatever the data.
+MAIN_R, OTHER_R, REPO_MAX_R = 20, 16, 13
 MIN_SLICE = 0.05  # a language needs this share of a repo's code to count for links and colour
 
 
 def build_graph(repos):
-    # Percentages count repos: each repo counts once, for its main (largest) language.
+    # Every language used in any repo gets a circle.
+    #   main languages (the largest language of at least one repo): big, labelled with the share of repos
+    #     whose main language it is, sized by that share
+    #   other languages (only ever a smaller part of a repo): small, labelled with the name only
     # Multi-language repos get an equal blend of their languages' colours.
-    mix, main = {}, {}
+    mix, main, used = {}, {}, Counter()
     for r in repos:
         tot = sum(r["langs"].values())
         if not tot:
             continue
+        used.update(r["langs"])
         parts = sorted(((l, b / tot) for l, b in r["langs"].items()), key=lambda x: -x[1])
         main[r["name"]] = parts[0][0]
         kept = [(l, f) for l, f in parts if f >= MIN_SLICE] or parts[:1]
         s = sum(f for _, f in kept)
         mix[r["name"]] = [(l, f / s) for l, f in kept]
     counts = Counter(main.values())
-    ranked = counts.most_common()
-    keep = [l for l, _ in ranked[:MAX_LANGS]]
-    hub_of = {l: (l if l in keep else "Other") for l, _ in ranked}
-    hub_count = Counter()
-    for l, c in ranked:
-        hub_count[hub_of[l]] += c
-    total = sum(hub_count.values()) or 1
-    top = max(hub_count.values()) if hub_count else 1
+    total = sum(counts.values()) or 1
+    top = max(counts.values()) if counts else 1
+    others = sorted((l for l in used if l not in counts), key=lambda l: -used[l])
 
     nodes = [{"id": "me", "kind": "me", "label": USER, "r": 30, "color": "#58a6ff"}]
     shares = []
-    for lang, c in hub_count.most_common():
+    for lang, c in counts.most_common():
         label = f"{lang} {c / total * 100:.1f}%"
         shares.append((label, lang_color(lang)))
         nodes.append({"id": f"L:{lang}", "kind": "lang", "label": label,
-                      "r": 12 + 31 * math.sqrt(c / top), "color": lang_color(lang), "lang": lang})
-    hubs = set(hub_count)
+                      "r": MAIN_R + 24 * math.sqrt(c / top), "color": lang_color(lang), "lang": lang})
+    for lang in others:
+        shares.append((lang, lang_color(lang)))
+        nodes.append({"id": f"L:{lang}", "kind": "lang", "label": lang,
+                      "r": OTHER_R, "color": lang_color(lang), "lang": lang})
+    hubs = set(counts) | set(others)
 
-    links = {}  # repo name -> hubs it connects to: its main language first, then other hub languages in its mix
+    links = {}  # repo name -> languages it connects to: main first, then the rest of its mix
     for r in repos:
         name = r["name"]
         if name not in main:
             links[name] = []
             continue
-        chosen = [hub_of[main[name]]]
-        for l, _ in mix[name]:
-            h = hub_of.get(l, l)
-            if h in hubs and h not in chosen:
-                chosen.append(h)
-        links[name] = chosen[:3]
+        chosen = [main[name]] + [l for l, _ in mix[name] if l != main[name]]
+        links[name] = chosen[:4]
+    for lang in others:  # a language too small to make any repo's mix still links to the repo that uses it most
+        if not any(lang in v for v in links.values()):
+            best = max((r for r in repos if lang in r["langs"]), key=lambda r: r["langs"][lang])
+            links[best["name"]].append(lang)
 
     for r in repos:
         name = r["name"]
         slices = [(lang_color(l), f) for l, f in mix.get(name, [])]
         nodes.append({"id": name, "kind": "repo", "label": name,
                       "color": slices[0][0] if slices else "#6e7681", "slices": slices,
-                      "r": 7 + min(8, math.sqrt(r["stargazers_count"]) * 2.5),
+                      "r": 7 + min(REPO_MAX_R - 7, math.sqrt(r["stargazers_count"]) * 2.5),
                       "topics": set(r.get("topics") or [])})
     idx = {n["id"]: i for i, n in enumerate(nodes)}
 
