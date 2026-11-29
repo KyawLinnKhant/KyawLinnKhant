@@ -252,6 +252,83 @@ def layout(nodes, edges):
     separate(nodes)
 
 
+# ---------------------------------------------------------------- keep lines clear of nodes
+CLEAR = 14  # minimum gap between a line and any node (or label) it does not connect
+
+
+def curve(nodes, a, b, bend, steps=48):
+    """Control point and sample points of the quadratic curve from node a to node b."""
+    na, nb = nodes[a], nodes[b]
+    dx, dy = nb["x"] - na["x"], nb["y"] - na["y"]
+    d = math.hypot(dx, dy) or 1
+    cx = (na["x"] + nb["x"]) / 2 - dy * bend
+    cy = (na["y"] + nb["y"]) / 2 + dx * bend
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        u = 1 - t
+        pts.append((u * u * na["x"] + 2 * u * t * cx + t * t * nb["x"],
+                    u * u * na["y"] + 2 * u * t * cy + t * t * nb["y"]))
+    return (cx, cy), pts
+
+
+def gap(n, px, py):
+    """Distance from a point to a node's circle or label, and the direction away from it."""
+    dx, dy = n["x"] - px, n["y"] - py
+    d = math.hypot(dx, dy) or 0.01
+    best = (d - n["r"], dx / d, dy / d)
+    hw = len(n["label"]) * (3.1 if n["kind"] == "repo" else 3.7)
+    qx = min(max(px, n["x"] - hw), n["x"] + hw)
+    qy = min(max(py, n["y"] + n["r"] + 3), n["y"] + n["r"] + 17)
+    ld = math.hypot(qx - px, qy - py)
+    if ld < best[0]:
+        best = (ld, dx / d, dy / d)
+    return best
+
+
+def choose_bends(nodes, edges):
+    """Give each line the curvature that stays furthest from unrelated nodes."""
+    bends = []
+    for k, (a, b, _, kind) in enumerate(edges):
+        base = (0.3 if kind == "topic" else 0.22) * (1 if k % 2 == 0 else -1)
+
+        def cost(bend):
+            _, pts = curve(nodes, a, b, bend)
+            c = abs(bend - base) * 4
+            for i, n in enumerate(nodes):
+                if i in (a, b):
+                    continue
+                g = min(gap(n, x, y)[0] for x, y in pts)
+                c += max(0, CLEAR - g) ** 2
+            c += sum(100 for x, y in pts if not (10 < x < W - 10 and 90 < y < H - BOTTOM + 15))
+            return c
+
+        bends.append(min([base] + [j / 50 for j in range(-22, 23)], key=cost))
+    return bends
+
+
+def clear_lines(nodes, edges, rounds=150):
+    """Nudge nodes off lines they don't belong to, re-curving the lines as they move."""
+    for _ in range(rounds):
+        bends = choose_bends(nodes, edges)
+        moved = False
+        for (a, b, _, _), bend in zip(edges, bends):
+            _, pts = curve(nodes, a, b, bend)
+            for i, n in enumerate(nodes):
+                if i in (a, b) or n["kind"] == "me":
+                    continue
+                g, ux, uy = min(gap(n, x, y) for x, y in pts)
+                if g < CLEAR:
+                    step = min(6, (CLEAR - g) * 0.5)
+                    n["x"] = max(60, min(W - 60, n["x"] + ux * step))
+                    n["y"] = max(100, min(H - BOTTOM - 20, n["y"] + uy * step))
+                    moved = True
+        separate(nodes, 100)
+        if not moved:
+            break
+    return choose_bends(nodes, edges)
+
+
 # ---------------------------------------------------------------- render
 def legend_rows(shares):
     items, x, row = [], 40, 0
@@ -279,7 +356,7 @@ def glyph(n):
     return f'<text x="{x:.1f}" y="{y + r * 0.18:.1f}" text-anchor="middle" fill="{ink}" font-size="{r * 0.7:.1f}" font-weight="800">{escape(txt)}</text>'
 
 
-def render(nodes, edges, shares):
+def render(nodes, edges, shares, bends):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">']
     o.append("""<defs>
 <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -297,11 +374,7 @@ def render(nodes, edges, shares):
         color = nb["color"] if kind == "hub" else na["color"]
         op = {"hub": 0.6, "repo": 0.45, "topic": 0.5}[kind]
         sw = 1.8 if kind == "hub" else 1.1
-        mx, my = (na["x"] + nb["x"]) / 2, (na["y"] + nb["y"]) / 2
-        dx, dy = nb["x"] - na["x"], nb["y"] - na["y"]
-        d = math.hypot(dx, dy) or 1
-        bend = d * (0.22 if kind != "topic" else 0.3) * (1 if k % 2 == 0 else -1)
-        cxp, cyp = mx - dy / d * bend, my + dx / d * bend
+        (cxp, cyp), _ = curve(nodes, a, b, bends[k])
         path = f"M{na['x']:.1f},{na['y']:.1f} Q{cxp:.1f},{cyp:.1f} {nb['x']:.1f},{nb['y']:.1f}"
         o.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity="{op}" stroke-width="{sw}" stroke-linecap="round"/>')
         dur = 2.6 + (k * 0.37) % 2.4
@@ -347,9 +420,10 @@ def main():
         if not overlaps(nodes):
             break
         H += 70
+    bends = clear_lines(nodes, edges)
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(render(nodes, edges, shares))
+        f.write(render(nodes, edges, shares, bends))
     print(f"Wrote {OUT}: {len(repos)} repos, {len(shares)} languages, canvas {W}x{H}")
 
 
