@@ -22,7 +22,9 @@ from icons import ICONS
 USER = os.environ.get("GH_USER", "KyawLinnKhant")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = os.environ.get("OUT", "assets/network.svg")
-SPIN = 120              # seconds for one full turn of the map
+SPIN = 90               # seconds for one full turn of the map
+FRAMES = 72             # animation keyframes per turn
+CX, CY, RX, RY = 500, 300, 412, 212   # centre and radii of the elliptical orbit
 MAX_LANGS = 12          # languages beyond this are merged into "Other"
 W, H, BOTTOM = 1000, 760, 80
 AVATAR = None  # data: URI of the profile picture, set in main()
@@ -366,69 +368,114 @@ def glyph(n):
     return f'<text x="{x:.1f}" y="{y + r * 0.18:.1f}" text-anchor="middle" fill="{ink}" font-size="{r * 0.7:.1f}" font-weight="800">{escape(txt)}</text>'
 
 
-def render(nodes, edges, shares, bends):
-    global H
-    # The map turns around the avatar: size the canvas so every angle stays in frame.
+def orbit_frames(nodes):
+    """Positions of every node at each step of one turn around a wide ellipse (16:9 frame)."""
     me = nodes[0]
-    reach = max(math.hypot(n["x"] - me["x"], n["y"] - me["y"])
-                + max(n["r"] + 20, len(n["label"]) * (3.1 if n["kind"] == "repo" else 3.7)) for n in nodes)
-    scale = min(1.0, (W / 2 - 12) / reach)
-    mid = 100 + reach * scale
-    H = int(mid + reach * scale + BOTTOM + 10)
+    far = max(math.hypot(n["x"] - me["x"], n["y"] - me["y"]) for n in nodes) or 1
+    polar = []
+    for n in nodes[1:]:
+        dx, dy = n["x"] - me["x"], n["y"] - me["y"]
+        polar.append([math.atan2(dy, dx), 0.2 + 0.8 * math.hypot(dx, dy) / far])
+    for n in nodes:
+        if n["kind"] == "lang":
+            n["r"] *= 0.62
+    me["r"] = 24
 
-    def turn(x, y, start, end):
-        return (f'<animateTransform attributeName="transform" type="rotate" from="{start} {x:.1f} {y:.1f}" '
-                f'to="{end} {x:.1f} {y:.1f}" dur="{SPIN}s" repeatCount="indefinite"/>')
+    def place(t):
+        me["x"], me["y"] = CX, CY
+        for n, (a, rho) in zip(nodes[1:], polar):
+            n["x"] = CX + RX * rho * math.cos(a + t)
+            n["y"] = CY + RY * rho * math.sin(a + t)
 
+    # spread nodes so they collide as little as possible at any angle
+    for it in range(500):
+        t = (it % 24) / 24 * math.tau
+        place(t)
+        for i in range(len(nodes)):
+            for j in range(i + 1, len(nodes)):
+                a, b = nodes[i], nodes[j]
+                l1, r1, t1, b1 = box(a)
+                l2, r2, t2, b2 = box(b)
+                if min(r1, r2) <= max(l1, l2) or min(b1, b2) <= max(t1, t2):
+                    continue
+                dx, dy = (b["x"] - a["x"]) or 0.1, (b["y"] - a["y"]) or 0.1
+                d = math.hypot(dx, dy)
+                for k, sign in ((i, -1), (j, 1)):
+                    if k == 0:
+                        continue
+                    ang, rho = polar[k - 1]
+                    c, sn = math.cos(ang + t), math.sin(ang + t)
+                    px, py = sign * dx / d * 2.0, sign * dy / d * 2.0
+                    polar[k - 1][1] = max(0.2, min(1.0, rho + px / RX * c + py / RY * sn))
+                    polar[k - 1][0] = ang + (-px / RX * sn + py / RY * c) / max(rho, 0.2) * 0.6
+    frames = []
+    for f in range(FRAMES):
+        place(f / FRAMES * math.tau)
+        frames.append([(n["x"], n["y"]) for n in nodes])
+    return frames
+
+
+def render(nodes, edges, shares):
+    global H, BOTTOM
+    H, BOTTOM = 563, 20
+    frames = orbit_frames(nodes)
+    bends = []
+    for frame in frames:
+        for n, (x, y) in zip(nodes, frame):
+            n["x"], n["y"] = x, y
+        bends.append(choose_bends(nodes, edges))
+    # average neighbouring frames so lines bend smoothly instead of jumping
+    smooth = [[sum(bends[(f + d) % FRAMES][k] for d in range(-3, 4)) / 7 for k in range(len(edges))]
+              for f in range(FRAMES)]
+    paths = [[] for _ in edges]
+    for f, frame in enumerate(frames):
+        for n, (x, y) in zip(nodes, frame):
+            n["x"], n["y"] = x, y
+        for k, (a, b, _, _) in enumerate(edges):
+            (qx, qy), _ = curve(nodes, a, b, smooth[f][k], 1)
+            na, nb = nodes[a], nodes[b]
+            paths[k].append(f'M{na["x"]:.1f},{na["y"]:.1f} Q{qx:.1f},{qy:.1f} {nb["x"]:.1f},{nb["y"]:.1f}')
+    for n, (x, y) in zip(nodes, frames[0]):
+        n["x"], n["y"] = x, y
+
+    timing = f'dur="{SPIN}s" repeatCount="indefinite"'
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">']
     o.append("""<defs>
-<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#0a0e14"/></radialGradient>
 </defs>
 <style>
-g g text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
-@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
-.pulse{animation:pulse 3s ease-in-out infinite}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
 </style>""")
     o.append(f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>')
-    o.append('<text x="40" y="48" fill="#58a6ff" font-size="12" letter-spacing="3">PROJECT MAP</text>')
-    o.append('<text x="40" y="76" fill="#e6edf3" font-size="26" font-weight="700" font-family="system-ui,sans-serif">Everything I build, and how it connects</text>')
-    o.append(f'<g transform="translate({W / 2},{mid:.1f}) scale({scale:.3f}) translate({-me["x"]:.1f},{-me["y"]:.1f})"><g>')
-    o.append(turn(me["x"], me["y"], 0, 360))
+    o.append('<text x="28" y="32" fill="#58a6ff" font-size="10" letter-spacing="3">PROJECT MAP</text>')
+    o.append('<text x="28" y="54" fill="#e6edf3" font-size="18" font-weight="700" font-family="system-ui,sans-serif">Everything I build, and how it connects</text>')
     for k, (a, b, _, kind) in enumerate(edges):
-        na, nb = nodes[a], nodes[b]
-        color = nb["color"] if kind == "hub" else na["color"]
-        op = {"hub": 0.6, "repo": 0.45, "topic": 0.5}[kind]
-        sw = 1.8 if kind == "hub" else 1.1
-        (cxp, cyp), _ = curve(nodes, a, b, bends[k])
-        path = f"M{na['x']:.1f},{na['y']:.1f} Q{cxp:.1f},{cyp:.1f} {nb['x']:.1f},{nb['y']:.1f}"
-        o.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity="{op}" stroke-width="{sw}" stroke-linecap="round"/>')
+        color = nodes[b]["color"] if kind == "hub" else nodes[a]["color"]
+        op = {"hub": 0.55, "repo": 0.4, "topic": 0.45}[kind]
+        sw = 1.5 if kind == "hub" else 0.9
+        move = f'<animate attributeName="d" values="{";".join(paths[k] + paths[k][:1])}" {timing}/>'
+        o.append(f'<path d="{paths[k][0]}" fill="none" stroke="{color}" stroke-opacity="{op}" stroke-width="{sw}">{move}</path>')
+        # travelling pulse: one short dash that follows the moving line
         dur = 2.6 + (k * 0.37) % 2.4
-        begin = (k * 0.53) % 3
-        o.append(f'<circle r="{2.6 if kind == "hub" else 2}" fill="#ffffff" filter="url(#glow)" opacity="0"><animateMotion dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite" path="{path}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/></circle>')
-    for n in nodes:
+        o.append(f'<path d="{paths[k][0]}" pathLength="100" fill="none" stroke="#ffffff" stroke-width="{3.6 if kind == "hub" else 2.8}" '
+                 f'stroke-linecap="round" stroke-dasharray="0.1 99.9" style="animation:flow {dur:.2f}s linear infinite reverse">{move}</path>')
+    for i, n in enumerate(nodes):
         x, y, r = n["x"], n["y"], n["r"]
-        o.append("<g>" + turn(x, y, 360, 0))  # counter-turn so icons and labels stay upright
-        o.append(f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)" style="animation-delay:{random.random() * 3:.1f}s"/>')
+        steps = ";".join(f"{fx - x:.1f},{fy - y:.1f}" for fx, fy in [fr[i] for fr in frames + frames[:1]])
+        o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{steps}" {timing}/>')
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)"/>')
+        size, fill, weight = 8.5, "#9fb0c3", 400
         if n["kind"] == "me":
+            size, fill, weight = 10, "#e6edf3", 700
             if AVATAR:
                 o.append(f'<clipPath id="av"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 2:.1f}"/></clipPath>')
                 o.append(f'<image href="{AVATAR}" x="{x - r:.1f}" y="{y - r:.1f}" width="{r * 2:.1f}" height="{r * 2:.1f}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>')
-                o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 1:.1f}" fill="none" stroke="#58a6ff" stroke-width="2.5"/>')
-            else:
-                o.append(f'<text x="{x:.1f}" y="{y + 5:.1f}" text-anchor="middle" fill="#0a0e14" font-size="14" font-weight="800">{escape(USER[:2].upper())}</text>')
-            o.append(f'<text x="{x:.1f}" y="{y + r + 16:.1f}" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">{escape(n["label"])}</text>')
         elif n["kind"] == "lang":
+            size, fill, weight = 10, "#ffffff", 700
             o.append(glyph(n))
-            o.append(f'<text x="{x:.1f}" y="{y + r + 14:.1f}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">{escape(n["label"])}</text>')
-        else:
-            o.append(f'<text x="{x:.1f}" y="{y + r + 12:.1f}" text-anchor="middle" fill="#9fb0c3" font-size="10">{escape(n["label"])}</text>')
-        o.append("</g>")
-    o.append("</g></g>")
-    for x, row, txt, color in legend_rows(shares):
-        y = H - BOTTOM + 38 + row * 22
-        o.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"/>')
-        o.append(f'<text x="{x + 12}" y="{y + 4}" fill="#c9d1d9" font-size="11">{escape(txt)}</text>')
+        o.append(f'<text x="{x:.1f}" y="{y + r + 11:.1f}" text-anchor="middle" fill="{fill}" font-size="{size}" font-weight="{weight}">{escape(n["label"])}</text></g>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -441,18 +488,15 @@ def main():
         if "langs" not in r:
             r["langs"] = fetch_languages(r["name"])
     nodes, edges, shares = build_graph(repos)
-    rows = max(it[1] for it in legend_rows(shares)) + 1 if shares else 1
-    BOTTOM = 60 + rows * 22
     H = int(max(700, 380 + 12 * len(nodes) + BOTTOM))
-    for _ in range(8):  # grow the canvas until nothing overlaps
+    for _ in range(8):  # grow the working canvas until the starting layout has no overlaps
         layout(nodes, edges)
         if not overlaps(nodes):
             break
         H += 70
-    bends = clear_lines(nodes, edges)
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(render(nodes, edges, shares, bends))
+        f.write(render(nodes, edges, shares))
     print(f"Wrote {OUT}: {len(repos)} repos, {len(shares)} languages, canvas {W}x{H}")
 
 
