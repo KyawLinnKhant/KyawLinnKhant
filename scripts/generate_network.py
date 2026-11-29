@@ -1,8 +1,8 @@
 """Generate assets/network.svg: an animated neural-network map of a GitHub user's repos and languages.
 
 Fully automatic, nothing to edit:
-  * language neurons are sized by share of repos: each repo counts once, split by its own language mix;
-    labels also give how many repos have that language as their main one
+  * language neurons show the share of repos whose main (largest) language it is, and are sized by it
+  * a repo that uses several languages is drawn as a small pie chart of its language mix
   * repos hang off the languages they use, sized by stars
   * repos that share topics are joined by extra curves
   * canvas height and spacing adapt to how many repos/languages you have
@@ -34,7 +34,7 @@ LANG_COLORS = {
     "Python": "#3776ab", "Jupyter Notebook": "#f37626", "JavaScript": "#f1e05a",
     "TypeScript": "#3178c6", "C++": "#f34b7d", "C": "#8b8b8b", "HTML": "#e34c26",
     "CSS": "#8e5bd9", "Java": "#b07219", "Shell": "#89e051", "Go": "#00add8",
-    "Rust": "#dea584", "Lua": "#4f6fd8", "TeX": "#3d6117", "CMake": "#da3434",
+    "Rust": "#dea584", "Lua": "#8b6cf0", "TeX": "#3d6117", "CMake": "#da3434",
     "Makefile": "#427819", "Dockerfile": "#384d54", "Other": "#6e7681",
 }
 
@@ -91,68 +91,60 @@ def fetch_languages(name):
 
 
 # ---------------------------------------------------------------- graph
-def share_label(lang, share, n_main):
-    """e.g. "Python 47.3%, 12 repos": share of all repos (weighted), and repos where it is the main language."""
-    txt = f"{lang} {share * 100:.1f}%"
-    if n_main:
-        txt += f", {n_main} repo{'s' if n_main != 1 else ''}"
-    return txt
+MIN_SLICE = 0.05  # a language needs this share of a repo's code to get a link and a colour slice
 
 
 def build_graph(repos):
-    # Each repo counts once, split across its languages by its own byte mix (a 70% Python / 30% C++
-    # repo adds 0.7 to Python and 0.3 to C++), so one large notebook can't outweigh many small repos.
-    weights = {}
+    # Percentages count repos: each repo counts once, for its main (largest) language.
+    # Multi-language repos are drawn as small pie charts of their language mix.
+    mix, main = {}, {}
     for r in repos:
         tot = sum(r["langs"].values())
-        weights[r["name"]] = {l: b / tot for l, b in r["langs"].items()} if tot else {}
-    totals = Counter()
-    for w in weights.values():
-        totals.update(w)
-    ranked = totals.most_common()
+        if not tot:
+            continue
+        parts = sorted(((l, b / tot) for l, b in r["langs"].items()), key=lambda x: -x[1])
+        main[r["name"]] = parts[0][0]
+        kept = [(l, f) for l, f in parts if f >= MIN_SLICE] or parts[:1]
+        s = sum(f for _, f in kept)
+        mix[r["name"]] = [(l, f / s) for l, f in kept]
+    counts = Counter(main.values())
+    ranked = counts.most_common()
     keep = [l for l, _ in ranked[:MAX_LANGS]]
     hub_of = {l: (l if l in keep else "Other") for l, _ in ranked}
-    hub_bytes = Counter()  # summed repo weights per hub (name kept for the rest of the script)
-    for l, b in ranked:
-        hub_bytes[hub_of[l]] += b
-    main_count = Counter()  # repos whose largest language is this hub
-    for w in weights.values():
-        if w:
-            main_count[hub_of[max(w, key=w.get)]] += 1
-    total = sum(hub_bytes.values()) or 1
-    top = max(hub_bytes.values()) if hub_bytes else 1
+    hub_count = Counter()
+    for l, c in ranked:
+        hub_count[hub_of[l]] += c
+    total = sum(hub_count.values()) or 1
+    top = max(hub_count.values()) if hub_count else 1
 
     nodes = [{"id": "me", "kind": "me", "label": USER, "r": 30, "color": "#58a6ff"}]
     shares = []
-    for lang, b in hub_bytes.most_common():
-        share = b / total
-        label = share_label(lang, share, main_count[lang])
+    for lang, c in hub_count.most_common():
+        label = f"{lang} {c / total * 100:.1f}%"
         shares.append((label, lang_color(lang)))
         nodes.append({"id": f"L:{lang}", "kind": "lang", "label": label,
-                      "r": 12 + 31 * math.sqrt(b / top), "color": lang_color(lang), "lang": lang})
-    idx = {n["id"]: i for i, n in enumerate(nodes)}
+                      "r": 12 + 31 * math.sqrt(c / top), "color": lang_color(lang), "lang": lang})
+    hubs = set(hub_count)
 
-    links = {}  # repo name -> list of hub names it connects to
-    best = {}   # hub -> (bytes, repo) so every hub gets at least one repo
+    links = {}  # repo name -> hubs it connects to: its main language first, then other hub languages in its mix
     for r in repos:
-        per = Counter()
-        for l, b in r["langs"].items():
-            per[hub_of[l]] += b
-            h = hub_of[l]
-            if b > best.get(h, (0, None))[0]:
-                best[h] = (b, r["name"])
-        tot = sum(per.values())
-        chosen = [h for h, b in per.most_common() if tot and b / tot >= 0.05][:3]
-        links[r["name"]] = chosen
-    for h, (_, name) in best.items():
-        if h not in links[name]:
-            links[name].append(h)
+        name = r["name"]
+        if name not in main:
+            links[name] = []
+            continue
+        chosen = [hub_of[main[name]]]
+        for l, _ in mix[name]:
+            h = hub_of.get(l, l)
+            if h in hubs and h not in chosen:
+                chosen.append(h)
+        links[name] = chosen[:3]
 
     for r in repos:
-        chosen = links[r["name"]]
-        color = lang_color(chosen[0]) if chosen else "#6e7681"
-        nodes.append({"id": r["name"], "kind": "repo", "label": r["name"], "color": color,
-                      "r": 4 + min(9, math.sqrt(r["stargazers_count"]) * 2.5),
+        name = r["name"]
+        slices = [(lang_color(l), f) for l, f in mix.get(name, [])]
+        nodes.append({"id": name, "kind": "repo", "label": name,
+                      "color": slices[0][0] if slices else "#6e7681", "slices": slices,
+                      "r": 7 + min(8, math.sqrt(r["stargazers_count"]) * 2.5),
                       "topics": set(r.get("topics") or [])})
     idx = {n["id"]: i for i, n in enumerate(nodes)}
 
@@ -373,6 +365,22 @@ def legend_rows(shares):
     return items
 
 
+def disc(n, r):
+    """A node's circle; a repo with several languages becomes a pie chart of its language mix."""
+    sl = n.get("slices") or []
+    if len(sl) < 2:
+        return f'<circle r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)"/>'
+    out, a0 = ['<g filter="url(#glow)">'], -math.pi / 2
+    for color, f in sl:
+        a1 = a0 + f * 2 * math.pi
+        x0, y0, x1, y1 = r * math.cos(a0), r * math.sin(a0), r * math.cos(a1), r * math.sin(a1)
+        big = 1 if f > 0.5 else 0
+        out.append(f'<path d="M0,0 L{x0:.2f},{y0:.2f} A{r:.1f},{r:.1f} 0 {big} 1 {x1:.2f},{y1:.2f} Z" fill="{color}" stroke="#0d1420" stroke-width="0.7"/>')
+        a0 = a1
+    out.append("</g>")
+    return "".join(out)
+
+
 def glyph(n):
     """Language icon (or its first letters) drawn on top of the circle, light or dark for contrast."""
     x, y, r, col = n["x"], n["y"], n["r"], n["color"]
@@ -492,7 +500,7 @@ text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
         x, y = n["x"], n["y"]
         n["x"] = n["y"] = 0
         r = n["r"]
-        o.append(f'<circle r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)"/>')
+        o.append(disc(n, r))
         size, fill, weight = 8.5, "#9fb0c3", 400
         if n["kind"] == "lang":
             size, fill, weight = 10, "#ffffff", 700
