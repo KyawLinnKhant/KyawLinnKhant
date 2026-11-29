@@ -2,7 +2,7 @@
 
 Fully automatic, nothing to edit:
   * language neurons show the share of repos whose main (largest) language it is, and are sized by it
-  * a repo that uses several languages is drawn as a small pie chart of its language mix
+  * a repo that uses several languages is coloured with an equal blend of those languages' colours
   * repos hang off the languages they use, sized by stars
   * repos that share topics are joined by extra curves
   * canvas height and spacing adapt to how many repos/languages you have
@@ -91,12 +91,12 @@ def fetch_languages(name):
 
 
 # ---------------------------------------------------------------- graph
-MIN_SLICE = 0.05  # a language needs this share of a repo's code to get a link and a colour slice
+MIN_SLICE = 0.05  # a language needs this share of a repo's code to count for links and colour
 
 
 def build_graph(repos):
     # Percentages count repos: each repo counts once, for its main (largest) language.
-    # Multi-language repos are drawn as small pie charts of their language mix.
+    # Multi-language repos get an equal blend of their languages' colours.
     mix, main = {}, {}
     for r in repos:
         tot = sum(r["langs"].values())
@@ -365,20 +365,17 @@ def legend_rows(shares):
     return items
 
 
+def blend(colors):
+    """Equal mix of several hex colours (each language counts the same, whatever its share)."""
+    rgb = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in colors]
+    return "#" + "".join(f"{round(sum(x[k] for x in rgb) / len(rgb)):02x}" for k in range(3))
+
+
 def disc(n, r):
-    """A node's circle; a repo with several languages becomes a pie chart of its language mix."""
+    """A node's circle; a repo with several languages is filled with an equal blend of their colours."""
     sl = n.get("slices") or []
-    if len(sl) < 2:
-        return f'<circle r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)"/>'
-    out, a0 = ['<g filter="url(#glow)">'], -math.pi / 2
-    for color, f in sl:
-        a1 = a0 + f * 2 * math.pi
-        x0, y0, x1, y1 = r * math.cos(a0), r * math.sin(a0), r * math.cos(a1), r * math.sin(a1)
-        big = 1 if f > 0.5 else 0
-        out.append(f'<path d="M0,0 L{x0:.2f},{y0:.2f} A{r:.1f},{r:.1f} 0 {big} 1 {x1:.2f},{y1:.2f} Z" fill="{color}" stroke="#0d1420" stroke-width="0.7"/>')
-        a0 = a1
-    out.append("</g>")
-    return "".join(out)
+    color = blend([c for c, _ in sl]) if len(sl) > 1 else n["color"]
+    return f'<circle r="{r:.1f}" fill="{color}" filter="url(#glow)"/>'
 
 
 def glyph(n):
