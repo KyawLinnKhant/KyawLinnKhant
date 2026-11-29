@@ -52,6 +52,7 @@
       current = key;
       mTabs.forEach((t) => { const on = t.dataset.model === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); } });
       $('model-size').innerHTML = m.size + '<span class="u">mm</span>';
+      { const d = m.size.split('×').map((v) => v.trim()); $('dim-w').textContent = 'W ' + d[0] + ' mm'; $('dim-h').textContent = 'H ' + d[2] + ' mm'; }
       $('model-joints').textContent = m.joints;
       $('model-source').textContent = m.source;
       $('model-caption').textContent = m.caption;
