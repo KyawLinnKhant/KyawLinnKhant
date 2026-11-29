@@ -61,9 +61,10 @@ a:hover { text-decoration-color: currentColor; }
 }
 .hero__media { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
 .hero__media img { width: 100%; height: auto; border-radius: var(--radius); background: var(--panel-2); }
-.hero__media .gif { aspect-ratio: 16 / 10; object-fit: cover; }
+.hero__media .gif { aspect-ratio: 2 / 1; object-fit: cover; object-position: center bottom; }
 .hero__media .portrait { flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
 .hero__side { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+.intro__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .intro h1 { margin: 0; font-size: 1.15rem; font-weight: 650; color: var(--ink-strong); }
 .intro p { margin: 0 0 12px; }
 .intro p:last-of-type { margin-bottom: 0; }
@@ -78,7 +79,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Interactive point clouds */
 .clouds { display: flex; flex-direction: column; flex: 1 1 auto; padding: 0; overflow: hidden; min-height: 220px; }
-.clouds__stage { position: relative; flex: 1 1 auto; min-height: 180px; }
+.clouds__stage { position: relative; flex: 1 1 auto; min-height: 250px; }
 .clouds canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .clouds canvas:active { cursor: grabbing; }
 .clouds__bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; padding: 12px var(--pad) 16px; }
