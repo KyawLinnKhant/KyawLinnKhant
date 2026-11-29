@@ -69,7 +69,7 @@ window.PROJECTS["piperwipe"] = {
 ───────────────────────────────────────────────────────── */
 window.PROJECTS["hrc-arms"] = {
   title: "HRC-ARMS: Dual-Arm Collaborative Workcell",
-  status: "In progress (Phase 1)",
+  status: "Completed",
   cover: "assets/cards/hrc-arms.jpg",
   tags: ["ROS 2 Humble", "MoveIt 2", "MuJoCo", "UR5e", "PyTorch", "LSTM", "Moondream2", "Whisper", "Phi-3"],
   desc: "A dual-arm human-robot-collaboration workcell in ROS 2, MoveIt 2 and MuJoCo where two UR5e cobots perform a coordinated bimanual sort task while a human operator works alongside them. CPU-only and on-device, with no paid APIs or cloud calls.",
@@ -103,11 +103,11 @@ window.PROJECTS["hrc-arms"] = {
           <thead><tr><th>Phase</th><th>Scope</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td>0</td><td>Plan: hardware, stack, testable claims</td><td>Done</td></tr>
-            <tr><td>1</td><td>Workcell, MoveIt config, MuJoCo sidecar, 4-section stacking demo</td><td>In progress</td></tr>
-            <tr><td>2</td><td>Safety zones, e-stop, walking operator</td><td>Not started</td></tr>
-            <tr><td>3</td><td>Anticipatory safety with the LSTM predictor</td><td>Not started</td></tr>
-            <tr><td>4</td><td>Moondream2 grounding, Whisper and Phi-3 intent parser</td><td>Not started</td></tr>
-            <tr><td>5</td><td>Task planner and benchmark: anticipatory against reactive and halt-only</td><td>Not started</td></tr>
+            <tr><td>1</td><td>Workcell, MoveIt config, MuJoCo sidecar, 4-section stacking demo</td><td>Done</td></tr>
+            <tr><td>2</td><td>Safety zones, e-stop, walking operator</td><td>Future work</td></tr>
+            <tr><td>3</td><td>Anticipatory safety with the LSTM predictor</td><td>Future work</td></tr>
+            <tr><td>4</td><td>Moondream2 grounding, Whisper and Phi-3 intent parser</td><td>Future work</td></tr>
+            <tr><td>5</td><td>Task planner and benchmark: anticipatory against reactive and halt-only</td><td>Future work</td></tr>
           </tbody>
         </table>`
     },
@@ -149,7 +149,7 @@ window.PROJECTS["dfine-deepsort"] = {
           <li><strong>Corrupted metadata:</strong> when the video reports the wrong duration, timestamps can be rebuilt from frame index and nominal frame rate, then anchored to external logs or on-screen time overlays where available.</li>
         </ul>`
     },
-    { heading: "GitHub", content: `<p><a href="https://github.com/KyawLinnKhant/TicTag_DataScienceTT" target="_blank" rel="noopener">github.com/KyawLinnKhant/TicTag_DataScienceTT</a></p>` }
+    { heading: "GitHub", content: `<p><a href="https://github.com/KyawLinnKhant/D-FINE-DeepSORT" target="_blank" rel="noopener">github.com/KyawLinnKhant/D-FINE-DeepSORT</a></p>` }
   ]
 };
 
@@ -184,6 +184,6 @@ window.PROJECTS["cifar10-webots"] = {
           <li><strong>Obstacle escape:</strong> when something is directly ahead, it reverses and turns left before carrying on.</li>
         </ul>`
     },
-    { heading: "GitHub", content: `<p><a href="https://github.com/KyawLinnKhant/KyawLinnKhant_ARAP" target="_blank" rel="noopener">github.com/KyawLinnKhant/KyawLinnKhant_ARAP</a></p>` }
+    { heading: "GitHub", content: `<p><a href="https://github.com/KyawLinnKhant/CIFAR-10-CNN-Webots" target="_blank" rel="noopener">github.com/KyawLinnKhant/CIFAR-10-CNN-Webots</a></p>` }
   ]
 };

@@ -797,7 +797,7 @@ window.SITE = {
     "CoppeliaSim",
     "PyQt5"
    ],
-   "code": null,
+   "code": "https://github.com/KyawLinnKhant/Navigation_MobileRobot_Drone",
    "cover": "assets/cards/searchrescue.jpg",
    "thumb": "assets/work/rescue.jpg",
    "emoji": null,
@@ -877,7 +877,7 @@ window.SITE = {
     "Ultrasonic",
     "Embedded C"
    ],
-   "code": "https://github.com/KyawLinnKhant/esd",
+   "code": "https://github.com/KyawLinnKhant/Auto_Microcontroller_V",
    "cover": "assets/cards/esd.jpg",
    "thumb": "assets/work/vehicle.jpg",
    "emoji": null,
@@ -893,7 +893,7 @@ window.SITE = {
     "Zigbee",
     "AES-128"
    ],
-   "code": null,
+   "code": "https://github.com/KyawLinnKhant/RemoteControl_IMP",
    "cover": "assets/cards/zigbee-communication.jpg",
    "thumb": "assets/work/zigbee.jpg",
    "emoji": null,
@@ -939,7 +939,7 @@ window.SITE = {
     "CoppeliaSim",
     "Kinematics"
    ],
-   "code": null,
+   "code": "https://github.com/KyawLinnKhant/Industrial_Robotics-sim",
    "cover": "assets/cards/dobot-pickplace.jpg",
    "thumb": "assets/work/dobot.jpg",
    "emoji": null,
@@ -1045,7 +1045,7 @@ window.SITE = {
    "id": "hrc-arms",
    "name": "HRC-ARMS: dual-arm collaborative workcell",
    "cat": "Manipulation",
-   "text": "Two UR5e arms hand cubes across and stack them while a person works alongside, with anticipatory safety. In progress.",
+   "text": "Two UR5e arms hand coloured cubes across mid-air and stack them into a four-section cabinet, with cube contact simulated in MuJoCo.",
    "tags": [
     "ROS 2",
     "MoveIt 2",
@@ -1053,7 +1053,7 @@ window.SITE = {
    ],
    "code": "https://github.com/KyawLinnKhant/hrc-arms",
    "cover": "assets/cards/hrc-arms.jpg",
-   "thumb": null,
+   "thumb": "assets/work/hrc-arms.jpg",
    "emoji": null,
    "featured": false
   },
@@ -1067,7 +1067,7 @@ window.SITE = {
     "DeepSORT",
     "PyTorch"
    ],
-   "code": "https://github.com/KyawLinnKhant/TicTag_DataScienceTT",
+   "code": "https://github.com/KyawLinnKhant/D-FINE-DeepSORT",
    "cover": "assets/cards/dfine-deepsort.jpg",
    "thumb": null,
    "emoji": null,
@@ -1083,9 +1083,9 @@ window.SITE = {
     "CNN",
     "Webots"
    ],
-   "code": "https://github.com/KyawLinnKhant/KyawLinnKhant_ARAP",
+   "code": "https://github.com/KyawLinnKhant/CIFAR-10-CNN-Webots",
    "cover": "assets/cards/cifar10-webots.jpg",
-   "thumb": null,
+   "thumb": "assets/work/cifar10-webots.jpg",
    "emoji": null,
    "featured": false
   }

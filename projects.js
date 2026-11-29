@@ -516,6 +516,7 @@ window.PROJECTS["searchrescue"] = {
         </ul>
       `
     },
+    { heading: "GitHub", content: `<p><a href="https://github.com/KyawLinnKhant/Navigation_MobileRobot_Drone" target="_blank" rel="noopener">github.com/KyawLinnKhant/Navigation_MobileRobot_Drone</a> (final version: drone victim detection and navigation GUI)<br><a href="https://github.com/KyawLinnKhant/MobileRobot_Drone" target="_blank" rel="noopener">github.com/KyawLinnKhant/MobileRobot_Drone</a> (first version: BoomBot path planning and mission app)</p>` },
     {
       heading: "Demo Video",
       video: "https://www.youtube.com/embed/JOIw4MDWK8o"
@@ -789,7 +790,7 @@ window.PROJECTS["shibuya-traffic-light"] = {
 ───────────────────────────────────────────────────────── */
 window.PROJECTS["chameleon-sre"] = {
   title: "Chameleon-SRE",
-  status: "In Progress",
+  status: "Completed",
   cover: "src/chameleon/cover.png",
   tags: ["Python", "LangGraph", "Ollama", "Kubernetes", "RAG", "ChromaDB", "Docker", "LLM", "Apple Silicon", "LangSmith"],
   desc: "Autonomous Site Reliability Engineer — a Compound AI System that monitors, diagnoses, and self-heals Kubernetes clusters. Runs 100% locally on Apple Silicon via Ollama with a LangGraph state machine, RAG knowledge base, and direct kubectl access. Zero cloud costs.",

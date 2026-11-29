@@ -104,6 +104,7 @@
   const robots = [
     ['quadruped', 'Quadruped'], ['so-arm', 'SO-ARM'], ['balance', 'Balancing robot'],
     ['turtlebot', 'TurtleBot3'], ['revo2', 'Revo 2 hand'],
+    ['piper', 'Piper arm'], ['ur5e', 'UR5e'], ['dobot', 'Dobot Magician'], ['picar', 'PiCar-X'],
   ];
   const canvas = $('cloud');
   const ctx = canvas.getContext('2d');
@@ -136,7 +137,7 @@
   function pick(i) {
     slide = i; elapsed = 0;
     [...$('cloud-pick').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    canvas.setAttribute('aria-label', `Point cloud of the ${robots[i][1]}, rebuilt from its CAD. Drag to turn it.`);
+    canvas.setAttribute('aria-label', `Point cloud of the ${robots[i][1]}, rebuilt from its 3D model. Drag to turn it.`);
     load(robots[i][0]).then((d) => { cur = d; });
   }
   $('cloud-pick').innerHTML = robots.map((r) => `<button type="button" aria-pressed="false">${esc(r[1])}</button>`).join('');
