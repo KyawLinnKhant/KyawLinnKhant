@@ -25,9 +25,9 @@
     const step = async () => {
       if (document.hidden) { setTimeout(step, 1000); return; }
       const { image } = await dec.decode({ frameIndex: i });
-      const w = image.displayWidth, h = image.displayHeight, s = Math.min(w, h) * 0.9;
+      const w = image.displayWidth, h = image.displayHeight, s = Math.min(w, h) * 0.71; /* dog spans about 70% of the height */
       g.clearRect(0, 0, 64, 64);
-      g.drawImage(image, (w - s) / 2, h - s, s, s, 0, 0, 64, 64); /* square crop on the dog, bottom centre */
+      g.drawImage(image, (w - s) / 2, h - s, s, s, 0, 0, 64, 64); /* tight square on the dog, bottom centre */
       const ms = image.duration ? image.duration / 1000 : 100;
       image.close();
       link.type = 'image/png';
