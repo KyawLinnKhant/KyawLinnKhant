@@ -3,7 +3,7 @@
 Fully automatic, nothing to edit:
   * every language used in any repo gets a neuron; main languages (largest in at least one repo) are big and
     show the share of repos whose main language they are, the rest are small and show just their name
-  * a repo that uses several languages is coloured with an equal blend of those languages' colours
+  * each repo is a glowing orb split into equal swirled panels, one per language it uses
   * repos hang off the languages they use, sized by stars
   * repos that share topics are joined by extra curves
   * canvas height and spacing adapt to how many repos/languages you have
@@ -25,7 +25,7 @@ USER = os.environ.get("GH_USER", "KyawLinnKhant")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = os.environ.get("OUT", "assets/network.svg")
 SPIN = 90               # seconds for one full turn of the map
-FRAMES = 72             # animation keyframes per turn
+FRAMES = 96             # keyframes per turn for the links (nodes follow their exact ellipse)
 CX, CY, RX, RY = 500, 300, 402, 204   # centre and radii of the elliptical orbit
 W, H, BOTTOM = 1000, 760, 80
 AVATAR = None  # data: URI of the profile picture, set in main()
@@ -96,7 +96,7 @@ def fetch_languages(name):
 
 # ---------------------------------------------------------------- graph
 # Ball sizes (radius in px): main languages > other languages > repos, whatever the data.
-MAIN_R, OTHER_R, REPO_MAX_R = 20, 16, 13
+MAIN_R, OTHER_R, REPO_MAX_R = 20, 16, 9  # language balls are drawn at 0.62x, so on screen: >=12.4, 9.9, <=9
 MIN_SLICE = 0.05  # a language needs this share of a repo's code to count for links and colour
 
 
@@ -153,7 +153,7 @@ def build_graph(repos):
         slices = [(lang_color(l), f) for l, f in mix.get(name, [])]
         nodes.append({"id": name, "kind": "repo", "label": name,
                       "color": slices[0][0] if slices else "#6e7681", "slices": slices,
-                      "r": 7 + min(REPO_MAX_R - 7, math.sqrt(r["stargazers_count"]) * 2.5),
+                      "r": 7 + min(REPO_MAX_R - 7, math.sqrt(r["stargazers_count"]) * 1.0),
                       "topics": set(r.get("topics") or [])})
     idx = {n["id"]: i for i, n in enumerate(nodes)}
 
@@ -380,11 +380,39 @@ def blend(colors):
     return "#" + "".join(f"{round(sum(x[k] for x in rgb) / len(rgb)):02x}" for k in range(3))
 
 
+ORB_DEFS = """<radialGradient id="orb-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.75" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<radialGradient id="orb-shade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#05080d" stop-opacity="0"/><stop offset="1" stop-color="#05080d" stop-opacity="0.5"/></radialGradient>
+<radialGradient id="orb-hl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>"""
+
+
 def disc(n, r):
-    """A node's circle; a repo with several languages is filled with an equal blend of their colours."""
+    """A repo is a glowing orb split into equal swirled panels, one per language (two languages, two panels,
+    and so on); language balls stay a plain circle. All gradient fills, no blur, so it stays cheap to animate."""
     sl = n.get("slices") or []
-    color = blend([c for c, _ in sl]) if len(sl) > 1 else n["color"]
-    return f'<circle r="{r:.1f}" fill="{color}" filter="url(#glow)"/>'
+    halo_col = blend([c for c, _ in sl]) if sl else n["color"]
+    out = [f'<circle r="{r * 1.55:.1f}" fill="{halo_col}" opacity="0.10"/><circle r="{r * 1.25:.1f}" fill="{halo_col}" opacity="0.22"/>']
+    if n["kind"] != "repo":
+        out.append(f'<circle r="{r:.1f}" fill="{n["color"]}"/>')
+        return "".join(out)
+    colors = [c for c, _ in sl] or [n["color"]]
+    if len(colors) == 1:
+        out.append(f'<circle r="{r:.1f}" fill="{colors[0]}"/>')
+    else:
+        k = len(colors)
+        rot = int(hashlib.md5(n["id"].encode()).hexdigest()[:4], 16) / 65535 * math.tau  # each orb turned differently
+        swirl = 1.1  # how far each panel edge bends (radians)
+        P = lambda ang, rad: (rad * math.cos(ang), rad * math.sin(ang))
+        for i, col in enumerate(colors):
+            t0, t1 = rot + i * math.tau / k, rot + (i + 1) * math.tau / k
+            (x0, y0), (x1, y1) = P(t0, r), P(t1, r)
+            (c0x, c0y), (c1x, c1y) = P(t0 - swirl, 0.6 * r), P(t1 - swirl, 0.6 * r)
+            big = 1 if (t1 - t0) > math.pi else 0
+            out.append(f'<path d="M0,0 Q{c0x:.2f},{c0y:.2f} {x0:.2f},{y0:.2f} A{r:.2f},{r:.2f} 0 {big} 1 {x1:.2f},{y1:.2f} '
+                       f'Q{c1x:.2f},{c1y:.2f} 0,0 Z" fill="{col}"/>')
+    out.append(f'<circle r="{r:.1f}" fill="url(#orb-glow)"/><circle r="{r:.1f}" fill="url(#orb-shade)"/>'
+               f'<ellipse cx="{-0.34 * r:.2f}" cy="{-0.38 * r:.2f}" rx="{0.32 * r:.2f}" ry="{0.22 * r:.2f}" '
+               f'transform="rotate(-30 {-0.34 * r:.2f} {-0.38 * r:.2f})" fill="url(#orb-hl)"/>')
+    return "".join(out)
 
 
 def glyph(n):
@@ -448,6 +476,32 @@ def orbit_frames(nodes):
     return frames
 
 
+def orbit_motion(loop, timing):
+    """Move a node along its exact ellipse (no straight segments between keyframes), passing through
+    the same points at the same times as the links' keyframes so lines stay attached."""
+    (x0, y0) = loop[0]
+    ex, ey = (x0 - CX) / RX, (y0 - CY) / RY
+    rho, a = math.hypot(ex, ey), math.atan2(ey, ex)
+    if rho < 1e-6:
+        return f'<animateTransform attributeName="transform" type="translate" values="{x0:.1f},{y0:.1f}" {timing}/>'
+    rx, ry = RX * rho, RY * rho
+    pt = lambda t: (CX + rx * math.cos(a + t), CY + ry * math.sin(a + t))
+    steps = 2048  # arc length along the ellipse, to place each keyframe at the right point of the path
+    acc, cum, prev = 0.0, [0.0], pt(0)
+    for k in range(1, steps + 1):
+        q = pt(k / steps * math.tau)
+        acc += math.hypot(q[0] - prev[0], q[1] - prev[1])
+        cum.append(acc)
+        prev = q
+    keypoints = [cum[round(f / FRAMES * steps)] / acc for f in range(FRAMES)] + [1]
+    quarter = [pt(k * math.pi / 2) for k in range(5)]
+    d = f"M{quarter[0][0]:.2f},{quarter[0][1]:.2f}" + "".join(
+        f" A{rx:.2f},{ry:.2f} 0 0 1 {qx:.2f},{qy:.2f}" for qx, qy in quarter[1:])
+    times = ";".join(f"{f / FRAMES:.5f}" for f in range(FRAMES)) + ";1"
+    return (f'<animateMotion path="{d}" keyPoints="{";".join(f"{k:.5f}" for k in keypoints)}" keyTimes="{times}" '
+            f'calcMode="linear" {timing}/>')
+
+
 def render(nodes, edges, shares):
     global H, BOTTOM
     H, BOTTOM = 563, 20
@@ -475,6 +529,7 @@ def render(nodes, edges, shares):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">']
     o.append("""<defs>
 <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+""" + ORB_DEFS + """
 <radialGradient id="bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#0a0e14"/></radialGradient>
 </defs>
 <style>
@@ -502,7 +557,7 @@ text{paint-order:stroke;stroke:#0d1420;stroke-width:3px;stroke-linejoin:round}
         depth = [max(-1.0, min(1.0, (y - CY) / RY)) for _, y in loop]  # -1 far (top), 1 near (bottom)
         shown = ";".join("inline" if (y >= CY) == front else "none" for _, y in loop)
         o.append(f'<g><animate attributeName="display" values="{shown}" calcMode="discrete" {timing}/>')
-        o.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(f"{x:.1f},{y:.1f}" for x, y in loop)}" {timing}/>')
+        o.append(orbit_motion(loop, timing))
         o.append(f'<g><animateTransform attributeName="transform" type="scale" values="{";".join(f"{0.9 + 0.28 * d:.2f}" for d in depth)}" {timing}/>')
         o.append(f'<animate attributeName="opacity" values="{";".join(f"{0.76 + 0.24 * d:.2f}" for d in depth)}" {timing}/>')
         x, y = n["x"], n["y"]
