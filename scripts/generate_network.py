@@ -7,6 +7,7 @@ Fully automatic, nothing to edit:
   * canvas height and spacing adapt to how many repos/languages you have
 Pure standard library. Run by the GitHub Action, or locally: GH_USER=KyawLinnKhant python scripts/generate_network.py
 """
+import base64
 import hashlib
 import json
 import math
@@ -16,11 +17,14 @@ import urllib.request
 from collections import Counter
 from html import escape
 
+from icons import ICONS
+
 USER = os.environ.get("GH_USER", "KyawLinnKhant")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = os.environ.get("OUT", "assets/network.svg")
 MAX_LANGS = 12          # languages beyond this are merged into "Other"
 W, H, BOTTOM = 1000, 760, 80
+AVATAR = None  # data: URI of the profile picture, set in main()
 
 LANG_COLORS = {
     "Python": "#3776ab", "Jupyter Notebook": "#f37626", "JavaScript": "#f1e05a",
@@ -57,6 +61,24 @@ def fetch_repos():
     return [r for r in repos if not r["fork"] and r["name"].lower() != USER.lower()]
 
 
+def fetch_avatar():
+    """Profile picture as a base64 data URI so it works inside an SVG shown in a README."""
+    try:
+        path = os.environ.get("AVATAR_FILE")
+        if path:
+            with open(path, "rb") as f:
+                data, mime = f.read(), "image/png"
+        else:
+            url = api(f"https://api.github.com/users/{USER}")["avatar_url"]
+            url += ("&" if "?" in url else "?") + "s=120"
+            req = urllib.request.Request(url, headers={"User-Agent": "network-gen"})
+            with urllib.request.urlopen(req) as r:
+                data, mime = r.read(), r.headers.get_content_type()
+        return f"data:{mime};base64,{base64.b64encode(data).decode()}"
+    except Exception:
+        return None
+
+
 def fetch_languages(name):
     try:
         return api(f"https://api.github.com/repos/{USER}/{name}/languages")
@@ -78,13 +100,13 @@ def build_graph(repos):
     total = sum(hub_bytes.values()) or 1
     top = max(hub_bytes.values()) if hub_bytes else 1
 
-    nodes = [{"id": "me", "kind": "me", "label": USER, "r": 24, "color": "#58a6ff"}]
+    nodes = [{"id": "me", "kind": "me", "label": USER, "r": 30, "color": "#58a6ff"}]
     shares = []
     for lang, b in hub_bytes.most_common():
         share = b / total
         shares.append((lang, share, lang_color(lang)))
         nodes.append({"id": f"L:{lang}", "kind": "lang", "label": f"{lang} · {share * 100:.1f}%",
-                      "r": 9 + 34 * math.sqrt(b / top), "color": lang_color(lang)})
+                      "r": 12 + 31 * math.sqrt(b / top), "color": lang_color(lang), "lang": lang})
     idx = {n["id"]: i for i, n in enumerate(nodes)}
 
     links = {}  # repo name -> list of hub names it connects to
@@ -243,6 +265,20 @@ def legend_rows(shares):
     return items
 
 
+def glyph(n):
+    """Language icon (or its first letters) drawn on top of the circle, light or dark for contrast."""
+    x, y, r, col = n["x"], n["y"], n["r"], n["color"]
+    rr, gg, bb = (int(col[i:i + 2], 16) for i in (1, 3, 5))
+    ink = "#0a0e14" if (0.299 * rr + 0.587 * gg + 0.114 * bb) > 150 else "#ffffff"
+    path = ICONS.get(n["lang"])
+    if path:
+        size = r * 1.2
+        return (f'<g transform="translate({x - size / 2:.1f},{y - size / 2:.1f}) scale({size / 24:.3f})">'
+                f'<path d="{path}" fill="{ink}"/></g>')
+    txt = "..." if n["lang"] == "Other" else n["lang"][:2]
+    return f'<text x="{x:.1f}" y="{y + r * 0.18:.1f}" text-anchor="middle" fill="{ink}" font-size="{r * 0.7:.1f}" font-weight="800">{escape(txt)}</text>'
+
+
 def render(nodes, edges, shares):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">']
     o.append("""<defs>
@@ -275,9 +311,15 @@ def render(nodes, edges, shares):
         x, y, r = n["x"], n["y"], n["r"]
         o.append(f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{n["color"]}" filter="url(#glow)" style="animation-delay:{random.random() * 3:.1f}s"/>')
         if n["kind"] == "me":
-            o.append(f'<text x="{x:.1f}" y="{y + 5:.1f}" text-anchor="middle" fill="#0a0e14" font-size="14" font-weight="800">{escape(USER[:2].upper())}</text>')
+            if AVATAR:
+                o.append(f'<clipPath id="av"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 2:.1f}"/></clipPath>')
+                o.append(f'<image href="{AVATAR}" x="{x - r:.1f}" y="{y - r:.1f}" width="{r * 2:.1f}" height="{r * 2:.1f}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>')
+                o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 1:.1f}" fill="none" stroke="#58a6ff" stroke-width="2.5"/>')
+            else:
+                o.append(f'<text x="{x:.1f}" y="{y + 5:.1f}" text-anchor="middle" fill="#0a0e14" font-size="14" font-weight="800">{escape(USER[:2].upper())}</text>')
             o.append(f'<text x="{x:.1f}" y="{y + r + 16:.1f}" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">{escape(n["label"])}</text>')
         elif n["kind"] == "lang":
+            o.append(glyph(n))
             o.append(f'<text x="{x:.1f}" y="{y + r + 14:.1f}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">{escape(n["label"])}</text>')
         else:
             o.append(f'<text x="{x:.1f}" y="{y + r + 12:.1f}" text-anchor="middle" fill="#9fb0c3" font-size="10">{escape(n["label"])}</text>')
@@ -290,7 +332,8 @@ def render(nodes, edges, shares):
 
 
 def main():
-    global H, BOTTOM
+    global H, BOTTOM, AVATAR
+    AVATAR = fetch_avatar()
     repos = fetch_repos()
     for r in repos:
         if "langs" not in r:
