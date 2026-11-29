@@ -2,7 +2,7 @@
   <rect width="880" height="260" rx="14" fill="#05060a" stroke="#1b2438" stroke-width="1.5"/>
   <text x="32" y="36" fill="#f5b942" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2">PLANETS  ·  LANGUAGE USAGE</text>
   
-  <g transform="translate(36,62) scale(0.75)"><path d="M-10.5,-4.5 A11,6.2 0 0 1 10.5,-4.5 A11,3.6 0 0 0 -10.5,-4.5 Z" fill="#f37726"/><path d="M-10.5,4.5 A11,6.2 0 0 0 10.5,4.5 A11,3.6 0 0 1 -10.5,4.5 Z" fill="#f37726"/><circle cx="9.5" cy="-10" r="1.5" fill="#9e9e9e"/><circle cx="-9" cy="10.5" r="2" fill="#767677"/><circle cx="-8" cy="-10.5" r="1.1" fill="#bdbdbd"/></g>
+  <g transform="translate(36,62) scale(0.75)"><path d="M-11,-3.5 A11,8 0 0 1 11,-3.5 A11,3 0 0 0 -11,-3.5 Z" fill="#f37726"/><path d="M-11,3.5 A11,8 0 0 0 11,3.5 A11,3 0 0 1 -11,3.5 Z" fill="#f37726"/><circle cx="9.5" cy="-10" r="1.5" fill="#9e9e9e"/><circle cx="-9" cy="10.5" r="2" fill="#767677"/><circle cx="-8" cy="-10.5" r="1.1" fill="#bdbdbd"/></g>
   <text x="50" y="66" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Jupyter Notebook</text>
   <rect x="210" y="56" width="540" height="10" rx="5" fill="#131926"/>
   <rect x="210" y="56" width="449" height="10" rx="5" fill="#f37626"/>
