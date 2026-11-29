@@ -4,6 +4,7 @@
    Safari keeps a still dog. If dog.gif is missing, favicon.svg stays. */
 (async () => {
   const SRC = 'assets/dog.gif';
+  const SPEED = 2; /* play the tab icon twice as fast as the GIF */
   const link = document.querySelector('link[rel="icon"]');
   if (!link) return;
   let res;
@@ -32,7 +33,7 @@
       link.type = 'image/png';
       link.href = c.toDataURL('image/png');
       i = (i + 1) % n;
-      setTimeout(step, Math.max(ms, 60));
+      setTimeout(step, Math.max(ms / SPEED, 30));
     };
     step();
   } catch (e) { /* keep the plain GIF icon */ }
