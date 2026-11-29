@@ -96,7 +96,8 @@ def fetch_languages(name):
 
 # ---------------------------------------------------------------- graph
 # Ball sizes (radius in px): main languages > other languages > repos, whatever the data.
-MAIN_R, OTHER_R, REPO_MAX_R = 20, 16, 9  # language balls are drawn at 0.62x, so on screen: >=12.4, 9.9, <=9
+MAIN_R, OTHER_R, REPO_R, REPO_MAX_R = 20, 16, 9, 11
+LANG_SCALE = 0.8  # language balls are drawn at this scale, so on screen: main >=16, other 12.8, repos 9 to 11
 MIN_SLICE = 0.05  # a language needs this share of a repo's code to count for links and colour
 
 
@@ -153,7 +154,7 @@ def build_graph(repos):
         slices = [(lang_color(l), f) for l, f in mix.get(name, [])]
         nodes.append({"id": name, "kind": "repo", "label": name,
                       "color": slices[0][0] if slices else "#6e7681", "slices": slices,
-                      "r": 7 + min(REPO_MAX_R - 7, math.sqrt(r["stargazers_count"]) * 1.0),
+                      "r": REPO_R + min(REPO_MAX_R - REPO_R, math.sqrt(r["stargazers_count"]) * 1.0),
                       "topics": set(r.get("topics") or [])})
     idx = {n["id"]: i for i, n in enumerate(nodes)}
 
@@ -380,7 +381,9 @@ def blend(colors):
     return "#" + "".join(f"{round(sum(x[k] for x in rgb) / len(rgb)):02x}" for k in range(3))
 
 
-ORB_DEFS = """<radialGradient id="orb-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.75" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+ORB_SLIVERS = 36  # slices per multi-language orb; more = smoother borders, bigger file
+ORB_DEFS = """<clipPath id="orb-clip" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.5"/></clipPath>
+<radialGradient id="orb-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.75" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
 <radialGradient id="orb-shade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#05080d" stop-opacity="0"/><stop offset="1" stop-color="#05080d" stop-opacity="0.5"/></radialGradient>
 <radialGradient id="orb-hl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>"""
 
@@ -398,17 +401,34 @@ def disc(n, r):
     if len(colors) == 1:
         out.append(f'<circle r="{r:.1f}" fill="{colors[0]}"/>')
     else:
-        k = len(colors)
+        # many thin swirled slivers; colours stay solid in the middle of each language's panel and fade
+        # smoothly into the next one at the borders, so the joins melt together without a blur filter
+        k, n_sl, fade = len(colors), ORB_SLIVERS, 0.5  # fade: share of each panel spent blending
         rot = int(hashlib.md5(n["id"].encode()).hexdigest()[:4], 16) / 65535 * math.tau  # each orb turned differently
-        swirl = 1.1  # how far each panel edge bends (radians)
+        swirl = 1.1  # how far each sliver bends (radians)
+        rgb = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in colors]
         P = lambda ang, rad: (rad * math.cos(ang), rad * math.sin(ang))
-        for i, col in enumerate(colors):
-            t0, t1 = rot + i * math.tau / k, rot + (i + 1) * math.tau / k
+
+        def colour_at(u):  # u: position around the orb in panels, 0..k
+            i, f = int(u) % k, u - int(u)
+            if f < fade / 2:
+                a, b, t = rgb[i - 1], rgb[i], 0.5 + f / fade
+            elif f > 1 - fade / 2:
+                a, b, t = rgb[i], rgb[(i + 1) % k], (f - (1 - fade / 2)) / fade
+            else:
+                return "#%02x%02x%02x" % rgb[i]
+            t = t * t * (3 - 2 * t)  # smoothstep
+            return "#" + "".join(f"{round(a[j] + (b[j] - a[j]) * t):02x}" for j in range(3))
+
+        out.append('<g clip-path="url(#orb-clip)">')
+        for i in range(n_sl):
+            t0, t1 = rot + i * math.tau / n_sl, rot + (i + 1) * math.tau / n_sl + 0.004  # tiny overlap: no hairline gaps
             (x0, y0), (x1, y1) = P(t0, r), P(t1, r)
             (c0x, c0y), (c1x, c1y) = P(t0 - swirl, 0.6 * r), P(t1 - swirl, 0.6 * r)
-            big = 1 if (t1 - t0) > math.pi else 0
-            out.append(f'<path d="M0,0 Q{c0x:.2f},{c0y:.2f} {x0:.2f},{y0:.2f} A{r:.2f},{r:.2f} 0 {big} 1 {x1:.2f},{y1:.2f} '
-                       f'Q{c1x:.2f},{c1y:.2f} 0,0 Z" fill="{col}"/>')
+            col = colour_at((i + 0.5) / n_sl * k)
+            out.append(f'<path d="M0,0 Q{c0x:.2f},{c0y:.2f} {x0:.2f},{y0:.2f} A{r:.2f},{r:.2f} 0 0 1 {x1:.2f},{y1:.2f} '
+                       f'Q{c1x:.2f},{c1y:.2f} 0,0 Z" fill="{col}" stroke="{col}" stroke-width="0.5"/>')
+        out.append('</g>')
     out.append(f'<circle r="{r:.1f}" fill="url(#orb-glow)"/><circle r="{r:.1f}" fill="url(#orb-shade)"/>'
                f'<ellipse cx="{-0.34 * r:.2f}" cy="{-0.38 * r:.2f}" rx="{0.32 * r:.2f}" ry="{0.22 * r:.2f}" '
                f'transform="rotate(-30 {-0.34 * r:.2f} {-0.38 * r:.2f})" fill="url(#orb-hl)"/>')
@@ -439,7 +459,7 @@ def orbit_frames(nodes):
         polar.append([math.atan2(dy, dx), 0.2 + 0.8 * math.hypot(dx, dy) / far])
     for n in nodes:
         if n["kind"] == "lang":
-            n["r"] *= 0.62
+            n["r"] *= LANG_SCALE
     me["r"] = 30
 
     def place(t):
