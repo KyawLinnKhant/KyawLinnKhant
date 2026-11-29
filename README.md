@@ -1,4 +1,4 @@
-<img src="./solar_orbit.svg" width="100%" alt="Kyaw Linn Khant's spinning ASCII solar system" />
+<img src="./solar_orbit.svg" width="100%" alt="Kyaw Linn Khant's animated solar system" />
 
 <p align="center"><sub>I am the sun; my languages are the planets and my projects their moons.</sub></p>
 

@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="432" height="164" viewBox="0 0 432 164" fill="none">
   <rect width="432" height="164" rx="14" fill="#05060a" stroke="#1b2438" stroke-width="1.5"/>
-  <text x="340" y="34" fill="#2a3958" font-family="monospace" font-size="10">.</text>
-  <text x="392" y="128" fill="#2a3958" font-family="monospace" font-size="10">+</text>
+  <circle cx="342" cy="32" r="1.3" fill="#2a3958"/>
+  <circle cx="394" cy="126" r="1.3" fill="#2a3958"/>
 
   <text x="26" y="34" fill="#f5b942" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.6">MOON 01</text>
 
-  <!-- Mini ringed planet icon -->
-  <ellipse cx="386" cy="34" rx="15" ry="5" transform="rotate(-14 386 34)" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
-  <circle cx="386" cy="34" r="7" fill="#60a5fa"/>
 
   <text x="26" y="66" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700">mapf-cbs</text>
   <text x="26" y="92" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">MAPF: CBS optimal solver + MAPPO with</text>
@@ -16,4 +13,5 @@
   <text x="26" y="142" fill="#64748b" font-family="monospace" font-size="12">★ 2   ⑂ 0</text>
   <circle cx="118" cy="138" r="5" fill="#3776ab"/>
   <text x="130" y="142" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Python</text>
+  <g transform="translate(386,34) scale(0.95)"><g><path d="M-1,-12 C-7,-12 -8,-10 -8,-8 V-5 H0 V-4 H-9 C-11,-4 -12,-2 -12,1 C-12,4 -11,5 -9,5 H-7 V2 C-7,0 -6,-1 -4,-1 H3 C5,-1 6,-2 6,-4 V-8 C6,-11 4,-12 -1,-12 Z" fill="#3776ab"/><circle cx="-3.2" cy="-8.6" r="1.3" fill="#fff"/><path d="M1,12 C7,12 8,10 8,8 V5 H0 V4 H9 C11,4 12,2 12,-1 C12,-4 11,-5 9,-5 H7 V-2 C7,0 6,1 4,1 H-3 C-5,1 -6,2 -6,4 V8 C-6,11 -4,12 1,12 Z" fill="#ffd43b"/><circle cx="3.2" cy="8.6" r="1.3" fill="#fff"/></g></g>
 </svg>
